@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://iicrjm5qq3hi"]
+
+[ext_resource type="PackedScene" uid="uid://bjnuwqt2n1qwo" path="res://Scenes/player_1_side.tscn" id="1_tnbny"]
+[ext_resource type="PackedScene" uid="uid://cexmpifck4de1" path="res://Scenes/drag_container.tscn" id="1_uh3b8"]
+[ext_resource type="PackedScene" uid="uid://batvq4m2q3461" path="res://Scenes/player_2_side.tscn" id="2_2wvcj"]
+
+[node name="Board" type="Control" unique_id=1024507734]
+z_index = -5
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="DragContainer" parent="." unique_id=1884038257 instance=ExtResource("1_uh3b8")]
+layout_mode = 0
+
+[node name="Player1Side" parent="." unique_id=870676147 instance=ExtResource("1_tnbny")]
+layout_mode = 0
+
+[node name="Player2Side" parent="." unique_id=1490984840 instance=ExtResource("2_2wvcj")]
+layout_mode = 1

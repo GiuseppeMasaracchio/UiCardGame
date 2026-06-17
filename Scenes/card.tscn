@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://bk6omleni5tl0"]
+
+[ext_resource type="Script" uid="uid://r7v7obaqlmel" path="res://Scripts/Card.cs" id="1_0qqmn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nxf5b"]
+bg_color = Color(0, 0.6316791, 0.97211784, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kikvd"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rjlel"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0qqmn"]
+bg_color = Color(0.0649444, 0.4555434, 0.9496948, 1)
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[node name="Card" type="Control" unique_id=1903305518 node_paths=PackedStringArray("_nameLabel", "_attackLabel", "_healthLabel")]
+custom_minimum_size = Vector2(130, 180)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -65.0
+offset_top = -90.0
+offset_right = 65.0
+offset_bottom = 90.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0qqmn")
+_nameLabel = NodePath("Header/NameLabel")
+_attackLabel = NodePath("Body/AttackLabel")
+_healthLabel = NodePath("Body/HealthLabel")
+
+[node name="Background" type="Panel" parent="." unique_id=630849625]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 100.0
+scale = Vector2(1.3, 1.8)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nxf5b")
+
+[node name="Header" type="Panel" parent="." unique_id=1821998876]
+layout_mode = 0
+offset_right = 130.0
+offset_bottom = 30.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kikvd")
+
+[node name="NameLabel" type="Label" parent="Header" unique_id=269244156]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 130.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Token"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Body" type="Panel" parent="." unique_id=192567318]
+layout_mode = 0
+offset_top = 110.0
+offset_right = 130.0
+offset_bottom = 180.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rjlel")
+
+[node name="AttackLabel" type="Label" parent="Body" unique_id=235799419]
+layout_mode = 0
+offset_top = 30.0
+offset_right = 40.0
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HealthLabel" type="Label" parent="Body" unique_id=838710130]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 30.0
+offset_right = 130.0
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="." unique_id=1107935315]
+visible = false
+layout_mode = 0
+offset_left = 5.0
+offset_top = 174.76
+offset_right = 125.0
+offset_bottom = 179.76
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0qqmn")

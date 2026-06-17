@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cexmpifck4de1"]
+
+[ext_resource type="Script" uid="uid://dlfo3aqfv7op1" path="res://Scripts/DragContainer.cs" id="1_c2ssg"]
+
+[node name="DragContainer" type="Control" unique_id=1884038257]
+top_level = true
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("1_c2ssg")
