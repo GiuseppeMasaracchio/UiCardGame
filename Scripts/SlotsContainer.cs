@@ -28,6 +28,7 @@ public partial class SlotsContainer : BoxContainer
 
 	public void SwapSlotWithCard(int index, Card c)
 	{
+		_slots[index].QueueFree();
 		_slots[index] = c;
 		c.SetPosition(Vector2.Zero);
 		c.Reparent(this, false);

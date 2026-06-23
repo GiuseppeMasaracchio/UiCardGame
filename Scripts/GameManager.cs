@@ -240,14 +240,13 @@ public partial class GameManager : Node2D
 		{
 			if(kvp.Key.IsInGroup("P1"))
 			{
-				_p1Slots.Reparent(kvp.Key);
-				_p1Slots.MoveChild(kvp.Key, kvp.Value);
+				_p1Slots.SwapSlotWithCard(kvp.Value, kvp.Key);
+				
 			}
 
 			if (kvp.Key.IsInGroup("P2"))
 			{
-				_p2Slots.Reparent(kvp.Key);
-				_p2Slots.MoveChild(kvp.Key, kvp.Value);
+				_p2Slots.SwapSlotWithCard(kvp.Value, kvp.Key);
 			}
 		}
 
