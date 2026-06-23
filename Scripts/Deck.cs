@@ -14,7 +14,6 @@ public partial class Deck : Control
 	public override void _Ready()
 	{
 		InitTokensDeck();
-		ZIndex = 20;
 
 		GameManager.Instance.InitDecks(this);
 	}
@@ -27,7 +26,7 @@ public partial class Deck : Control
 			@event is InputEventScreenTouch st && st.Pressed)
 		{
 			GameManager.Instance.P1DrawsFromThisDeck(this);
-			
+			if(isRemovedDeck) GD.Print("Le carte rimosse sono: " + _deck);
 		}
 	}
 
@@ -40,7 +39,10 @@ public partial class Deck : Control
 		
 		_deck.Add(card);
 		card.UpdateStatus(GameManager.CardStates.inDeck);
-		AddChild(card);
+		card.SetPosition(Vector2.Zero);
+		
+		if(card.GetParent() != null) card.Reparent(this, false);
+		else AddChild(card);
 	}
 	
 	public Card GenerateCard(string name, Vector2 stats, int sacrifices, string group)
@@ -79,6 +81,7 @@ public partial class Deck : Control
 			if(IsInGroup("P2")) tempCard.AddToGroup("P2");
 			tempCard.UpdateName("Token");
 			tempCard.UpdateStatus(GameManager.CardStates.inDeck);
+			tempCard.sacrificesNeeded = 0;
 			
 			_deck.Add(tempCard);
 			tempCard.Position += Vector2.Up * i/2;

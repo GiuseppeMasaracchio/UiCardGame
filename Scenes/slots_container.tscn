@@ -16,7 +16,8 @@ mouse_filter = 2
 theme_override_constants/separation = 120
 alignment = 1
 script = ExtResource("1_5og3t")
-_slots = [NodePath("Slot"), NodePath("Slot2"), NodePath("Slot3"), NodePath("Slot4"), NodePath("Slot5"), null, null, null, null, null]
+_slots = [NodePath("Slot"), NodePath("Slot2"), NodePath("Slot3"), NodePath("Slot4"), NodePath("Slot5")]
+_slotPrefab = ExtResource("1_q3lsg")
 
 [node name="Slot" parent="." unique_id=1458910968 instance=ExtResource("1_q3lsg")]
 layout_mode = 2

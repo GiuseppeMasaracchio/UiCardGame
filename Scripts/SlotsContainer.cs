@@ -1,10 +1,11 @@
 using Godot;
 using System;
-using System.Linq;
+using Godot.Collections;
 
 public partial class SlotsContainer : BoxContainer
 {
 	[Export] public Control[] _slots;
+	[Export] public PackedScene _slotPrefab;
 	
 	private Godot.Collections.Array<int> stats = new Godot.Collections.Array<int>();
 	private int stat;
@@ -14,23 +15,39 @@ public partial class SlotsContainer : BoxContainer
 	{
 		GameManager.Instance.InitSlotsContainer(this);
 	}
-
-	public override void _GuiInput(InputEvent @event)
-	{
-		if (@event is InputEventMouseButton mb && mb.ButtonIndex == MouseButton.Left && mb.IsReleased())
-		{
-			GameManager.Instance.StartSummoning(this);
-		}
-	}
-
+	
 	public int GetCreaturesCount()
 	{
 		int counter = 0;
-		foreach (Control s in _slots)
-			if (s is Card)
+		for(int k = 0; k <= _slots.Length - 1; k++)
+			if (_slots[k] is Card)
 				counter++;
 		
 		return counter;
+	}
+
+	public void SwapSlotWithCard(int index, Card c)
+	{
+		_slots[index] = c;
+		c.SetPosition(Vector2.Zero);
+		c.Reparent(this, false);
+		MoveChild(c, index);
+	}
+
+
+	public void SwapCardWithSlot(int index)
+	{
+		_slots[index] = _slotPrefab.Instantiate<Slot>();
+		AddChild(_slots[index]);
+		MoveChild(_slots[index], index);
+	}
+	
+	public Godot.Collections.Array<Panel> GetSlots()
+	{
+		Godot.Collections.Array<Panel> temp = new Array<Panel>();
+		foreach(Panel s in _slots)
+			temp.Add(s);
+		return temp;
 	}
 
 	public Godot.Collections.Array<int> GetAttacks()

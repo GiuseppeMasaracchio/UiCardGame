@@ -1,6 +1,5 @@
 using Godot;
 using System;
-using System.Reflection.Metadata.Ecma335;
 
 public partial class GameManager : Node2D
 {
@@ -17,18 +16,10 @@ public partial class GameManager : Node2D
 	}
 
 	private Card _selectedCard;
-	private Slot _selectedSlot;
-	private bool isDragging = false;
-
-	private int sacrifices = 0;
-	private bool isSummoning = false;
-
-	private int activePlayer = 1;
-	private Control _dragContainer;
-	private bool hasDrawn = false;
+	private int sacrifices;
 	
-	private Vector2 _mouseUiPos;
-	private Vector2 dragOffset = new Vector2(65, 90);
+	private int activePlayer = 1;
+	private bool hasDrawn = false;
 
 	private Deck _p1Deck, _p1FusionsDeck, _p1RemovedDeck;
 	private Deck _p2Deck, _p2FusionsDeck, _p2RemovedDeck;
@@ -45,13 +36,6 @@ public partial class GameManager : Node2D
 
 	public override void _Process(double delta)
 	{
-		if(isDragging)
-		{
-			if(_selectedCard.GetCurrentStatus() != CardStates.dragged) _selectedCard.UpdateStatus(CardStates.dragged);
-			
-			_mouseUiPos = GetViewport().GetMousePosition() - dragOffset;
-			_dragContainer?.SetGlobalPosition(_mouseUiPos);
-		}
 	}
 
 	public override void _Input(InputEvent @event)
@@ -81,92 +65,98 @@ public partial class GameManager : Node2D
 		switch (c.GetCurrentStatus())
 		{
 			case CardStates.inHand:
-				DragThisCard(c);
+				SummonThisCard(c);
 				break;
 			
 			case CardStates.onBoard:
-				if (isSummoning) RemoveCard(c);
+				if (sacrifices > 0) SacrificeThisCreature(c);
 				else c.ActivateEffects();
 				break;
 		}
 	}
-	
-	public void DragThisCard(Card c)
-	{
-		 _selectedCard = c;
 
-		 if (c.IsInGroup("P1")) _p1Slots.MouseFilter = Control.MouseFilterEnum.Stop;
-		 if(c.IsInGroup("P2")) _p2Slots.MouseFilter = Control.MouseFilterEnum.Stop;
-		 
-		_selectedCard.SetScale(Vector2.One * .9f);
-		if(_dragContainer != null)
+
+	public void SummonThisCard(Card c)
+	{
+
+		if (c.IsInGroup("P1"))
 		{
-			_selectedCard.SetPosition(Vector2.Zero);
-			_selectedCard.Reparent(_dragContainer, false);
-		}
-		isDragging = true;
-	}
+			if (c.sacrificesNeeded > _p1Slots.GetCreaturesCount())
+			{
+				GD.Print(c.Name + " necessita sacrifici: " + c.sacrificesNeeded);
+				return;
+			}
 
-	public void StartSummoning(SlotsContainer container)
-	{
-		if (_selectedCard == null) return;
-		
-		if (container.GetGroups()[0] != _selectedCard.GetGroups()[0]) return;
-		if (_selectedCard.sacrificesNeeded > container.GetCreaturesCount()) return;
-		if (_selectedCard.sacrificesNeeded > 0) isSummoning = true;
-		
-		container.MouseFilter = Control.MouseFilterEnum.Ignore;
-	}
-
-	private void StartSacrificing(int sacrificesNeeded)
-	{
-		isSummoning = true;
-		sacrifices = sacrificesNeeded;
-	}
-
-	public void SummonInSlot(Slot s)
-	{
-		if (_selectedCard == null) return;
-		isDragging = false;
-		
-		if (s.GetParent() == _p1Slots)
-		{
-			_selectedCard.Reparent(_p1Slots);
-			_p1Slots._slots[_selectedCard.GetIndex()] = s;
-			_p1Slots._slots[s.GetIndex()] = _selectedCard;
-			_p1Slots.MoveChild(_selectedCard, s.GetIndex());
-		}
-
-		if (s.GetParent() == _p2Slots)
-		{
-			_selectedCard.Reparent(_p2Slots);
-			_p1Slots.MoveChild(_selectedCard, s.GetIndex());
-			_p2Slots._slots[s.GetIndex()] = _selectedCard;
-		}
-		
-		s.SetVisible(false);
-		_selectedCard = null;
-	}
-
-	public void RemoveCard(Card c)
-	{
-		if(c.IsInGroup("P1"))
-		{
-			c.Reparent(_p1RemovedDeck, false);
-			_p1RemovedDeck.AddToDeck(c);
+			foreach (Node n in _p1Hand.GetChildren())
+			{
+				if (n.GetIndex() != c.GetIndex())
+					((Control)n).SetVisible(false);
+			}
 		}
 
 		if (c.IsInGroup("P2"))
 		{
-			c.Reparent(_p2RemovedDeck, false);
+			if (c.sacrificesNeeded > _p2Slots.GetCreaturesCount())
+			{
+				GD.Print(c.Name + " necessita sacrifici: " + c.sacrificesNeeded);
+				return;
+			}
+
+			foreach (Node n in _p2Hand.GetChildren())
+			{
+				if (n.GetIndex() != c.GetIndex())
+					((Control)n).SetVisible(false);
+			}
+		}
+
+		_selectedCard = c;
+
+		sacrifices = c.sacrificesNeeded;
+	}
+
+
+	public void SummonInThisSlot(Slot s)
+	{
+		if (_selectedCard == null) return;
+		if (sacrifices > 0) return;
+		
+		if (s.GetParent() == _p1Slots)
+		{
+			_p1Slots.SwapSlotWithCard(s.GetIndex(), _selectedCard);
+			
+			foreach (Node c in _p1Hand.GetChildren())
+				((Control)c).SetVisible(true);
+		}
+
+		if (s.GetParent() == _p2Slots)
+		{
+			_p2Slots.SwapSlotWithCard(s.GetIndex(), _selectedCard);
+			
+			foreach(Node c in _p2Hand.GetChildren())
+				((Control)c).SetVisible(true);
+		}
+		
+		_selectedCard.UpdateStatus(CardStates.onBoard);
+		s.SetVisible(false);
+		_selectedCard = null; 
+	}
+
+	public void SacrificeThisCreature(Card c)
+	{
+		if (sacrifices <= 0) return;
+		
+		
+		if(c.IsInGroup("P1"))
+		{
+			_p1Slots.SwapCardWithSlot(c.GetIndex());
+			_p1RemovedDeck.AddToDeck(c);
+		}
+		if (c.IsInGroup("P2"))
+		{
 			_p2RemovedDeck.AddToDeck(c);
 		}
 
-		if (isSummoning)
-		{
-			sacrifices--;
-			if (sacrifices == 0) isSummoning = false;
-		}
+		sacrifices--;
 	}
 
 	public void P1DrawsFromThisDeck(Deck deck)
@@ -174,6 +164,7 @@ public partial class GameManager : Node2D
 		if (activePlayer != 1) return;
 		if (deck._deck.Count == 0) return;
 		//if (hasDrawn) return;
+		if(sacrifices > 0) return;
 
 		_selectedCard = deck.TakeFirst();
 		AddToPlayer1Hand(_selectedCard);
@@ -187,6 +178,7 @@ public partial class GameManager : Node2D
 		if (activePlayer != 2) return;
 		if (deck._deck.Count == 0) return;
 		if (hasDrawn) return;
+		if (sacrifices > 0) return;
 		
 		_selectedCard = deck.TakeFirst();
 		AddToPlayer2Hand(_selectedCard);
@@ -228,76 +220,66 @@ public partial class GameManager : Node2D
 		_p1Deck._deck.Shuffle();
 	}
 	
-
-	public void InitDecks(Deck deck)
-	{
-		if (deck.IsInGroup("P1"))
-		{
-			if (deck.isDeck)
-			{
-				_p1Deck = deck;
-				InitP1Deck();
-			}
-			if(deck.isFusionsDeck) _p1FusionsDeck = deck;
-			if (deck.isRemovedDeck) _p2RemovedDeck = deck;
-		}
-
-		if (deck.IsInGroup("P2"))
-		{
-			if (deck.isDeck) _p2Deck = deck;
-			if (deck.isFusionsDeck) _p2FusionsDeck = deck;
-			if (deck.isRemovedDeck) _p2RemovedDeck = deck;
-		}
-	}
-
 	public void CancelAction()
 	{
-		if(isDragging) StopDragging();
-
-	}
-
-	public void SelectCard(Card card)
-	{
-		if (_selectedCard != null) return;
-
-		if (card.IsInGroup("P1") && card.sacrificesNeeded > _p1Slots.GetCreaturesCount()) return;
-		if(card.IsInGroup("P2") && card.sacrificesNeeded > _p2Slots.GetCreaturesCount()) return;
+		if (sacrifices <= 0) return;
 		
-		card.SetScale(Vector2.One * 1.3f);
-		_selectedCard = card;
-	}
+		sacrifices = 0;
 
-	public void StopDragging()
-	{
-		if (!isDragging) return;
+		if (_selectedCard.IsInGroup("P1"))
+		{
+			foreach(Node c in _p1Hand.GetChildren())
+				((Control)c).SetVisible(true);
+		}
+
+		if (_selectedCard.IsInGroup("P2"))
+		{
+			foreach(Node c in _p2Hand.GetChildren())
+				((Control)c).SetVisible(true);
+		}
 		
-		isDragging = false;
-		AddToPlayer1Hand(_selectedCard);
 		_selectedCard = null;
 	}
 
-	public void InitSlotsContainer(SlotsContainer s)
-	{
-		if (s.IsInGroup("P1")) _p1Slots = s;
-		if (s.IsInGroup("P2")) _p2Slots = s;
-	}
-
-	public void InitHand(Hand h)
-	{
-		if(h.IsInGroup("P1"))
+	#region InitMethods
+		public void InitDecks(Deck deck)
 		{
-			_p1Hand = h;
-			_p1Hand._slotsContainer = _p1Slots;
-		}
-		if(h.IsInGroup("P2"))
-		{
-			_p2Hand = h;
-			_p2Hand._slotsContainer = _p2Slots;
-		}
-	}
+			if (deck.IsInGroup("P1"))
+			{
+				if (deck.isDeck)
+				{
+					_p1Deck = deck;
+					InitP1Deck();
+				}
+				if(deck.isFusionsDeck) _p1FusionsDeck = deck;
+				if (deck.isRemovedDeck) _p1RemovedDeck = deck;
+			}
 
-	public void InitDragCotainer(DragContainer c)
-	{
-		_dragContainer = c;
-	}
+			if (deck.IsInGroup("P2"))
+			{
+				if (deck.isDeck) _p2Deck = deck;
+				if (deck.isFusionsDeck) _p2FusionsDeck = deck;
+				if (deck.isRemovedDeck) _p2RemovedDeck = deck;
+			}
+		}
+
+		public void InitSlotsContainer(SlotsContainer s)
+		{
+			if (s.IsInGroup("P1")) _p1Slots = s;
+			if (s.IsInGroup("P2")) _p2Slots = s;
+		}
+
+		public void InitHand(Hand h)
+		{
+			if(h.IsInGroup("P1"))
+			{
+				_p1Hand = h;
+			}
+			if(h.IsInGroup("P2"))
+			{
+				_p2Hand = h;
+			}
+		}
+		
+	#endregion
 }

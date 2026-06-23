@@ -5,9 +5,9 @@ public partial class Slot : Panel
 {
 	public override void _GuiInput(InputEvent @event)
 	{
-		if (@event is InputEventMouseButton mb && mb.ButtonIndex == MouseButton.Left && mb.IsReleased())
+		if (@event is InputEventMouseButton mb && mb.ButtonIndex == MouseButton.Left && mb.Pressed)
 		{
-			GameManager.Instance.SummonInSlot(this);
+			GameManager.Instance.SummonInThisSlot(this);
 		}
 	}
 }

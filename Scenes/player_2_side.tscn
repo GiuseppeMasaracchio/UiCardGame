@@ -80,13 +80,20 @@ offset_bottom = 180.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_4ersx")
 
-[node name="RemovedDeck" type="Panel" parent="AspectRatioContainer" unique_id=899557545 groups=["P2"]]
-layout_mode = 0
+[node name="RemovedDeck" type="Control" parent="AspectRatioContainer" unique_id=1223856907 groups=["P2"]]
+anchors_preset = 0
 offset_left = 1885.0
 offset_top = 675.0
-offset_right = 2015.0
-offset_bottom = 855.0
+offset_right = 1925.0
+offset_bottom = 715.0
 rotation = 1.5707964
+script = ExtResource("2_ypfgn")
+isRemovedDeck = true
+
+[node name="background" type="Panel" parent="AspectRatioContainer/RemovedDeck" unique_id=899557545 groups=["P2"]]
+layout_mode = 0
+offset_right = 130.0
+offset_bottom = 180.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_4ersx")
 

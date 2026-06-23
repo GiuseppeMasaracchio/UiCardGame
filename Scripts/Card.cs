@@ -1,6 +1,5 @@
 using Godot;
 using System;
-using Vector2 = Godot.Vector2;
 
 public partial class Card : Control
 {
@@ -13,7 +12,7 @@ public partial class Card : Control
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		if (status == GameManager.CardStates.inDeck) MouseFilter = MouseFilterEnum.Ignore;
+		//if (status == GameManager.CardStates.inDeck) MouseFilter = MouseFilterEnum.Ignore;
 	}
 	
 	public override void _GuiInput(InputEvent @event)
