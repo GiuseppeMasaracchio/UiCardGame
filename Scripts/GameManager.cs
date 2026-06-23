@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Collections.Generic;
 
 public partial class GameManager : Node2D
 {
@@ -17,6 +18,9 @@ public partial class GameManager : Node2D
 
 	private Card _selectedCard;
 	private int sacrifices;
+	private Dictionary<Card, int> removedQueue = new Dictionary<Card, int>();
+
+	
 	
 	private int activePlayer = 1;
 	private bool hasDrawn = false;
@@ -69,7 +73,7 @@ public partial class GameManager : Node2D
 				break;
 			
 			case CardStates.onBoard:
-				if (sacrifices > 0) SacrificeThisCreature(c);
+				if (_selectedCard.sacrificesNeeded > 0) SacrificeThisCreature(c);
 				else c.ActivateEffects();
 				break;
 		}
@@ -111,7 +115,7 @@ public partial class GameManager : Node2D
 
 		_selectedCard = c;
 
-		sacrifices = c.sacrificesNeeded;
+		//sacrifices = c.sacrificesNeeded;
 	}
 
 
@@ -139,11 +143,15 @@ public partial class GameManager : Node2D
 		_selectedCard.UpdateStatus(CardStates.onBoard);
 		s.SetVisible(false);
 		_selectedCard = null; 
+		
+		removedQueue.Clear();
 	}
 
 	public void SacrificeThisCreature(Card c)
 	{
-		if (sacrifices <= 0) return;
+		//if (sacrifices <= 0) return;
+		
+		removedQueue.Add(c, c.GetIndex());
 		
 		
 		if(c.IsInGroup("P1"))
@@ -156,7 +164,7 @@ public partial class GameManager : Node2D
 			_p2RemovedDeck.AddToDeck(c);
 		}
 
-		sacrifices--;
+		//sacrifices--;
 	}
 
 	public void P1DrawsFromThisDeck(Deck deck)
@@ -164,8 +172,10 @@ public partial class GameManager : Node2D
 		if (activePlayer != 1) return;
 		if (deck._deck.Count == 0) return;
 		//if (hasDrawn) return;
-		if(sacrifices > 0) return;
-
+		//if(sacrifices > 0) return;
+		if(removedQueue.Count > 0) return;
+		
+		
 		_selectedCard = deck.TakeFirst();
 		AddToPlayer1Hand(_selectedCard);
 		hasDrawn = true;
@@ -178,7 +188,8 @@ public partial class GameManager : Node2D
 		if (activePlayer != 2) return;
 		if (deck._deck.Count == 0) return;
 		if (hasDrawn) return;
-		if (sacrifices > 0) return;
+		//if (sacrifices > 0) return;
+		if (removedQueue.Count > 0) return;
 		
 		_selectedCard = deck.TakeFirst();
 		AddToPlayer2Hand(_selectedCard);
@@ -222,9 +233,24 @@ public partial class GameManager : Node2D
 	
 	public void CancelAction()
 	{
-		if (sacrifices <= 0) return;
-		
-		sacrifices = 0;
+		//if (sacrifices <= 0) return; 
+		//sacrifices = 0;
+
+		foreach (KeyValuePair<Card, int> kvp in removedQueue)
+		{
+			if(kvp.Key.IsInGroup("P1"))
+			{
+				_p1Slots.Reparent(kvp.Key);
+				_p1Slots.MoveChild(kvp.Key, kvp.Value);
+			}
+
+			if (kvp.Key.IsInGroup("P2"))
+			{
+				_p2Slots.Reparent(kvp.Key);
+				_p2Slots.MoveChild(kvp.Key, kvp.Value);
+			}
+		}
+
 
 		if (_selectedCard.IsInGroup("P1"))
 		{
