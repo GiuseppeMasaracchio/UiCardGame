@@ -17,8 +17,9 @@ public partial class GameManager : Node2D
 	private int sacrifices;
 	private Dictionary<Card, int> removedQueue = new Dictionary<Card, int>();
 
+	private Godot.Collections.Array<int> attackers, defenders;
 
-	private PassButton _passButton;
+
 	private int activePlayer = 1;
 	private bool hasDrawn = false;
 
@@ -45,21 +46,6 @@ public partial class GameManager : Node2D
 		if(Input.IsActionJustPressed("Right Click")) CancelAction();
 	}
 	
-	public void StartGame()
-	{
-		int startingPlayer = GD.RandRange(1, 2);
-
-		if (startingPlayer == 1)
-		{
-			hasDrawn = false;
-			
-		}
-
-		if (startingPlayer == 2)
-		{
-			
-		}
-	}
 
 	public void OnThisCardClick(Card c)
 	{
@@ -151,8 +137,11 @@ public partial class GameManager : Node2D
 	{
 		//coda nell'eventualità di cancellare l'azione
 		removedQueue.Add(c, c.GetIndex());
-		
-		//Aggiunta carte al mazzo removed dei rispettivi giocatori
+		RemoveCard(c);
+	}
+
+	private void RemoveCard(Card c)
+	{
 		if(c.IsInGroup("P1"))
 		{
 			_p1Slots.SwapCardWithSlot(c.GetIndex());
@@ -257,13 +246,78 @@ public partial class GameManager : Node2D
 		
 		_selectedCard = null;
 	}
+	
+	#region TurnMechanics
+	public void StartGame()
+	{
+		activePlayer = GD.RandRange(1, 2);
+
+		if (activePlayer == 1)
+		{
+			hasDrawn = false;
+			
+		}
+
+		if (activePlayer == 2)
+		{
+			
+		}
+	}
+	private void Battle()
+	{
+		if (activePlayer == 1)
+		{
+			attackers = _p1Slots.GetAttacks();
+			defenders = _p2Slots.GetHealthPoints();
+			
+			for(int i = 0; i <= _p1Slots._slots.Length; i++)
+			{
+				if(defenders[i] == 0) GoFace(2, attackers[i]);
+				else defenders[i] -= attackers[i];
+				if(_p2Slots._slots[i] is Card && defenders[i] <= 0) RemoveCard(_p2Slots._slots[i] as Card);
+			}
+		}
+
+		if (activePlayer == 2)
+		{
+			attackers = _p2Slots.GetAttacks();
+			defenders = _p1Slots.GetHealthPoints();
+
+			for (int i = 0; i <= _p2Slots._slots.Length; i++)
+			{
+				if(defenders[i] == 0) GoFace(2, attackers[i]);
+				else defenders[i] -= attackers[i];
+				if(_p1Slots._slots[i] is Card && defenders[i] <= 0) RemoveCard(_p1Slots._slots[i] as Card);
+			}
+		}
+	}
+
+	private void GoFace(int playerId, int dmg)
+	{
+		
+	}
 
 	public void EndTurn()
 	{
 		if (_selectedCard != null) return;
+
+
+		if (activePlayer == 1)
+		{
+			hasDrawn = false;
+			//_p1Manabar.AddMana();
+		}
+
+		if (activePlayer == 2)
+		{
+			//_p2Manabar.AddMana();
+			
+		}
+		Battle();
 		
-		
+		activePlayer = (activePlayer == 1) ? activePlayer + 1 : activePlayer - 1;
 	}
+	#endregion
 
 	#region InitMethods
 		public void InitDecks(Deck deck)
@@ -304,11 +358,5 @@ public partial class GameManager : Node2D
 				_p2Hand = h;
 			}
 		}
-
-		public void InitManabar(PassButton pb)
-		{
-			_passButton = pb;
-		}
-		
 	#endregion
 }

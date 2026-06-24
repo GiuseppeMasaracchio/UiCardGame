@@ -13,7 +13,7 @@ public partial class PassButton : Control
 
 	public override void _Ready()
 	{
-		GameManager.Instance.InitManabar(this);
+		//GameManager.Instance.InitManabar(this);
 	}
 	
 	public override void _GuiInput(InputEvent @event)

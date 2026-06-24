@@ -5,7 +5,7 @@ using Godot.Collections;
 public partial class SlotsContainer : BoxContainer
 {
 	[Export] public Control[] _slots;
-	[Export] public PackedScene _slotPrefab;
+	[Export] private PackedScene _slotPrefab;
 	
 	private Godot.Collections.Array<int> stats = new Godot.Collections.Array<int>();
 	private int stat;
