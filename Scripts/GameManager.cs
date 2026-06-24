@@ -9,19 +9,16 @@ public partial class GameManager : Node2D
 	{
 		inDeck,
 		inHand,
-		dragged,
 		onBoard,
-		removed,
-		notSelectable,
-		playable
+		removed
 	}
 
 	private Card _selectedCard;
 	private int sacrifices;
 	private Dictionary<Card, int> removedQueue = new Dictionary<Card, int>();
 
-	
-	
+
+	private PassButton _passButton;
 	private int activePlayer = 1;
 	private bool hasDrawn = false;
 
@@ -48,7 +45,7 @@ public partial class GameManager : Node2D
 		if(Input.IsActionJustPressed("Right Click")) CancelAction();
 	}
 	
-	public void StartTurn()
+	public void StartGame()
 	{
 		int startingPlayer = GD.RandRange(1, 2);
 
@@ -82,7 +79,7 @@ public partial class GameManager : Node2D
 
 	public void SummonThisCard(Card c)
 	{
-
+		//Controllo esistenza dei sacrifici necessari P1
 		if (c.IsInGroup("P1"))
 		{
 			if (c.sacrificesNeeded > _p1Slots.GetCreaturesCount())
@@ -98,6 +95,7 @@ public partial class GameManager : Node2D
 			}
 		}
 
+		//Controllo esistenza dei sacrifici necessari P2
 		if (c.IsInGroup("P2"))
 		{
 			if (c.sacrificesNeeded > _p2Slots.GetCreaturesCount())
@@ -114,8 +112,6 @@ public partial class GameManager : Node2D
 		}
 
 		_selectedCard = c;
-
-		//sacrifices = c.sacrificesNeeded;
 	}
 
 
@@ -124,6 +120,7 @@ public partial class GameManager : Node2D
 		if (_selectedCard == null) return;
 		if (sacrifices > 0) return;
 		
+		//Nascondere il resto delle carte in mano per evidenziare la carta selezionata P1
 		if (s.GetParent() == _p1Slots)
 		{
 			_p1Slots.SwapSlotWithCard(s.GetIndex(), _selectedCard);
@@ -132,6 +129,7 @@ public partial class GameManager : Node2D
 				((Control)c).SetVisible(true);
 		}
 
+		//Nascondere il resto delle carte in mano per evidenziare la carta selezionata P2
 		if (s.GetParent() == _p2Slots)
 		{
 			_p2Slots.SwapSlotWithCard(s.GetIndex(), _selectedCard);
@@ -140,20 +138,21 @@ public partial class GameManager : Node2D
 				((Control)c).SetVisible(true);
 		}
 		
+		//Aggiunta della carta selezionata alla board
 		_selectedCard.UpdateStatus(CardStates.onBoard);
 		s.SetVisible(false);
 		_selectedCard = null; 
 		
+		//Liberare la queue per altre evocazioni
 		removedQueue.Clear();
 	}
 
 	public void SacrificeThisCreature(Card c)
 	{
-		//if (sacrifices <= 0) return;
-		
+		//coda nell'eventualità di cancellare l'azione
 		removedQueue.Add(c, c.GetIndex());
 		
-		
+		//Aggiunta carte al mazzo removed dei rispettivi giocatori
 		if(c.IsInGroup("P1"))
 		{
 			_p1Slots.SwapCardWithSlot(c.GetIndex());
@@ -163,16 +162,13 @@ public partial class GameManager : Node2D
 		{
 			_p2RemovedDeck.AddToDeck(c);
 		}
-
-		//sacrifices--;
 	}
 
 	public void P1DrawsFromThisDeck(Deck deck)
 	{
 		if (activePlayer != 1) return;
 		if (deck._deck.Count == 0) return;
-		//if (hasDrawn) return;
-		//if(sacrifices > 0) return;
+		if (hasDrawn) return;
 		if(removedQueue.Count > 0) return;
 		
 		
@@ -187,8 +183,6 @@ public partial class GameManager : Node2D
 	{
 		if (activePlayer != 2) return;
 		if (deck._deck.Count == 0) return;
-		if (hasDrawn) return;
-		//if (sacrifices > 0) return;
 		if (removedQueue.Count > 0) return;
 		
 		_selectedCard = deck.TakeFirst();
@@ -233,9 +227,7 @@ public partial class GameManager : Node2D
 	
 	public void CancelAction()
 	{
-		//if (sacrifices <= 0) return; 
-		//sacrifices = 0;
-
+		//Ri-aggiunta delle carte sacrificate
 		foreach (KeyValuePair<Card, int> kvp in removedQueue)
 		{
 			if(kvp.Key.IsInGroup("P1"))
@@ -250,7 +242,7 @@ public partial class GameManager : Node2D
 			}
 		}
 
-
+		//Ri-mostra la mano
 		if (_selectedCard.IsInGroup("P1"))
 		{
 			foreach(Node c in _p1Hand.GetChildren())
@@ -264,6 +256,13 @@ public partial class GameManager : Node2D
 		}
 		
 		_selectedCard = null;
+	}
+
+	public void EndTurn()
+	{
+		if (_selectedCard != null) return;
+		
+		
 	}
 
 	#region InitMethods
@@ -304,6 +303,11 @@ public partial class GameManager : Node2D
 			{
 				_p2Hand = h;
 			}
+		}
+
+		public void InitManabar(PassButton pb)
+		{
+			_passButton = pb;
 		}
 		
 	#endregion

@@ -35,7 +35,7 @@ public partial class SlotsContainer : BoxContainer
 		MoveChild(c, index);
 	}
 
-
+	//Temp
 	public void SwapCardWithSlot(int index)
 	{
 		_slots[index] = _slotPrefab.Instantiate<Slot>();

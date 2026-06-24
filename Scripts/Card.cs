@@ -32,10 +32,6 @@ public partial class Card : Control
 				MouseFilter = MouseFilterEnum.Ignore;
 				break;
 			
-			case GameManager.CardStates.dragged:
-				MouseFilter = MouseFilterEnum.Ignore;
-				break;
-			
 			case GameManager.CardStates.removed:
 				MouseFilter = MouseFilterEnum.Ignore;
 				break;
