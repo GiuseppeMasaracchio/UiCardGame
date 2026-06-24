@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://dkllkriu7a04u"]
+
+[ext_resource type="PackedScene" uid="uid://nvoqrdqtt5ch" path="res://Scenes/pass_button.tscn" id="1_tf5nl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tf5nl"]
+bg_color = Color(0, 0, 1, 1)
+corner_radius_top_left = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h01rg"]
+bg_color = Color(0, 0, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lv6lw"]
+bg_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b70uk"]
+bg_color = Color(1, 0, 0, 1)
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+
+[node name="Healthbar & PassButton" type="Control" unique_id=428129464]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ManaBar" parent="." unique_id=93198101 instance=ExtResource("1_tf5nl")]
+layout_mode = 1
+offset_left = -76.0
+offset_top = -34.0
+offset_right = -76.0
+offset_bottom = -34.0
+
+[node name="HealthbarP1" type="HBoxContainer" parent="." unique_id=519831626]
+custom_minimum_size = Vector2(890, 100)
+layout_mode = 0
+offset_top = 540.0
+offset_right = 890.0
+offset_bottom = 640.0
+mouse_filter = 2
+theme_override_constants/separation = 40
+alignment = 2
+
+[node name="Panel" type="Panel" parent="HealthbarP1" unique_id=2035549162]
+custom_minimum_size = Vector2(70, 100)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tf5nl")
+
+[node name="Panel2" type="Panel" parent="HealthbarP1" unique_id=74240603]
+custom_minimum_size = Vector2(70, 100)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_h01rg")
+
+[node name="Panel3" type="Panel" parent="HealthbarP1" unique_id=1855392333]
+custom_minimum_size = Vector2(70, 100)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_h01rg")
+
+[node name="Panel4" type="Panel" parent="HealthbarP1" unique_id=536348087]
+custom_minimum_size = Vector2(70, 100)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_h01rg")
+
+[node name="Panel5" type="Panel" parent="HealthbarP1" unique_id=401799963]
+custom_minimum_size = Vector2(70, 100)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_h01rg")
+
+[node name="HealthbarP2" type="HBoxContainer" parent="." unique_id=56162396]
+custom_minimum_size = Vector2(890, 100)
+layout_mode = 0
+offset_left = 1030.0
+offset_top = 540.0
+offset_right = 1920.0
+offset_bottom = 640.0
+mouse_filter = 2
+theme_override_constants/separation = 40
+
+[node name="Panel" type="Panel" parent="HealthbarP2" unique_id=676507061]
+custom_minimum_size = Vector2(70, 100)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lv6lw")
+
+[node name="Panel2" type="Panel" parent="HealthbarP2" unique_id=226205567]
+custom_minimum_size = Vector2(70, 100)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lv6lw")
+
+[node name="Panel3" type="Panel" parent="HealthbarP2" unique_id=786009281]
+custom_minimum_size = Vector2(70, 100)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lv6lw")
+
+[node name="Panel4" type="Panel" parent="HealthbarP2" unique_id=1184330448]
+custom_minimum_size = Vector2(70, 100)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lv6lw")
+
+[node name="Panel5" type="Panel" parent="HealthbarP2" unique_id=1417895172]
+custom_minimum_size = Vector2(70, 100)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_b70uk")
