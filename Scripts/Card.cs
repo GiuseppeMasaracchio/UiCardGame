@@ -8,6 +8,7 @@ public partial class Card : Control
 	private Vector2 stats;
 	private GameManager.CardStates status;
 	public int sacrificesNeeded;
+	public bool isToken = false;
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()

@@ -9,8 +9,19 @@ public partial class Hand : HBoxContainer
 		GameManager.Instance.InitHand(this);
 	}
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
+	public void CardSelected(Card c)
 	{
+		foreach (Node n in GetChildren())
+		{
+			if (n.GetIndex() != c.GetIndex())
+				((Control)n).SetVisible(false);
+		}
+	}
+	
+
+	public void ShowHand(bool b)
+	{
+		foreach(Node n in GetChildren())
+			((Control)n).SetVisible(b);
 	}
 }

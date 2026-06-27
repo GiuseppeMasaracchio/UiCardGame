@@ -77,11 +77,7 @@ public partial class GameManager : Node2D
 				return;
 			}
 
-			foreach (Node n in _p1Hand.GetChildren())
-			{
-				if (n.GetIndex() != c.GetIndex())
-					((Control)n).SetVisible(false);
-			}
+			_p1Hand.CardSelected(c);
 		}
 
 		//Controllo esistenza dei sacrifici necessari P2
@@ -93,11 +89,7 @@ public partial class GameManager : Node2D
 				return;
 			}
 
-			foreach (Node n in _p2Hand.GetChildren())
-			{
-				if (n.GetIndex() != c.GetIndex())
-					((Control)n).SetVisible(false);
-			}
+			_p2Hand.CardSelected(c);
 		}
 
 		_selectedCard = c;
@@ -117,18 +109,14 @@ public partial class GameManager : Node2D
 		if (s.GetParent() == _p1Slots)
 		{
 			_p1Slots.SwapSlotWithCard(s.GetIndex(), _selectedCard);
-			
-			foreach (Node c in _p1Hand.GetChildren())
-				((Control)c).SetVisible(true);
+			_p1Hand.ShowHand(true);
 		}
 
 		//Nascondere il resto delle carte in mano per evidenziare la carta selezionata P2
 		if (s.GetParent() == _p2Slots)
 		{
 			_p2Slots.SwapSlotWithCard(s.GetIndex(), _selectedCard);
-			
-			foreach(Node c in _p2Hand.GetChildren())
-				((Control)c).SetVisible(true);
+			_p2Hand.ShowHand(true);
 		}
 		
 		//Aggiunta della carta selezionata alla board
@@ -138,8 +126,6 @@ public partial class GameManager : Node2D
 		
 		//Liberare la queue per altre evocazioni
 		removedQueue.Clear();
-		
-		_communicationLabel.UpdateText("", true);
 	}
 	
 	
@@ -157,11 +143,12 @@ public partial class GameManager : Node2D
 		if(c.IsInGroup("P1"))
 		{
 			_p1Slots.SwapCardWithSlot(c.GetIndex());
-			_p1RemovedDeck.AddToDeck(c);
+			if(!c.isToken)	_p1RemovedDeck.AddToDeck(c);
 		}
 		if (c.IsInGroup("P2"))
 		{
-			_p2RemovedDeck.AddToDeck(c);
+			_p2Slots.SwapCardWithSlot(c.GetIndex());
+			if(!c.isToken)	_p2RemovedDeck.AddToDeck(c);
 		}
 	}
 
@@ -227,7 +214,6 @@ public partial class GameManager : Node2D
 			if(kvp.Key.IsInGroup("P1"))
 			{
 				_p1Slots.SwapSlotWithCard(kvp.Value, kvp.Key);
-				
 			}
 
 			if (kvp.Key.IsInGroup("P2"))
@@ -237,17 +223,8 @@ public partial class GameManager : Node2D
 		}
 
 		//Ri-mostra la mano
-		if (_selectedCard.IsInGroup("P1"))
-		{
-			foreach(Node c in _p1Hand.GetChildren())
-				((Control)c).SetVisible(true);
-		}
-
-		if (_selectedCard.IsInGroup("P2"))
-		{
-			foreach(Node c in _p2Hand.GetChildren())
-				((Control)c).SetVisible(true);
-		}
+		if (_selectedCard.IsInGroup("P1")) _p1Hand.ShowHand(true);
+		if (_selectedCard.IsInGroup("P2")) _p2Hand.ShowHand(true);
 		
 		_selectedCard = null;
 	}

@@ -80,12 +80,9 @@ public partial class Deck : Control
 			if(IsInGroup("P2"))  playerGroup = "P2";
 			
 			 tempCard = GenerateCard("Token", Vector2.One, 0, playerGroup);
-			
-			//_deck.Add(tempCard);
-			//AddChild(tempCard);
-			
+			 tempCard.isToken = true;
+			 
 			AddToDeck(tempCard);
-			tempCard.Position += Vector2.Up * i/2;
 		}
 	}
 
@@ -100,7 +97,6 @@ public partial class Deck : Control
 				if (i == 0) tempCard = GenerateCard("Lvl " + i, Vector2.Right, i, "P1");
 				else tempCard = GenerateCard("Lvl " + i, Vector2.One * i, i, "P1");
 				
-				tempCard.Position += Vector2.Up * i/2;
 				AddToDeck(tempCard);
 			}
 		}
