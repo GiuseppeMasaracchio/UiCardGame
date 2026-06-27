@@ -73,7 +73,7 @@ public partial class GameManager : Node2D
 		{
 			if (c.sacrificesNeeded > _p1Slots.GetCreaturesCount())
 			{
-				GD.Print(c.Name + " necessita sacrifici: " + c.sacrificesNeeded);
+				_communicationLabel.UpdateText("Mancano le creature\nda sacrificare", true);
 				return;
 			}
 
@@ -89,7 +89,7 @@ public partial class GameManager : Node2D
 		{
 			if (c.sacrificesNeeded > _p2Slots.GetCreaturesCount())
 			{
-				GD.Print(c.Name + " necessita sacrifici: " + c.sacrificesNeeded);
+				GD.Print("Mancano le creature da sacrificare");
 				return;
 			}
 
@@ -101,6 +101,10 @@ public partial class GameManager : Node2D
 		}
 
 		_selectedCard = c;
+		if (_selectedCard.sacrificesNeeded - removedQueue.Count == 0) 
+			_communicationLabel.UpdateText("Seleziona lo slot per evocare", true);
+		else
+			_communicationLabel.UpdateText("Ancora " + (_selectedCard.sacrificesNeeded - removedQueue.Count).ToString() + " sacrifici", false);
 	}
 
 
@@ -134,13 +138,17 @@ public partial class GameManager : Node2D
 		
 		//Liberare la queue per altre evocazioni
 		removedQueue.Clear();
+		
+		_communicationLabel.UpdateText("", true);
 	}
-
+	
+	
 	public void SacrificeThisCreature(Card c)
 	{
 		//coda nell'eventualità di cancellare l'azione
 		removedQueue.Add(c, c.GetIndex());
 		RemoveCard(c);
+		_communicationLabel.UpdateText("Ancora " + (_selectedCard.sacrificesNeeded - removedQueue.Count).ToString() + " sacrifici", false);
 	}
 	#endregion
 	
@@ -160,8 +168,11 @@ public partial class GameManager : Node2D
 	public void DrawForTheTurn(Deck deck)
 	{
 		if (hasDrawn) return;
+		
 		if(deck.IsInGroup("P1") && activePlayer == 1) P1DrawsFromThisDeck(deck);
 		if(activePlayer == 2) P2DrawsFromThisDeck(deck);
+		
+		_communicationLabel.UpdateText("Seleziona la carta da evocare", true);
 		
 		hasDrawn = false;
 	}
@@ -247,16 +258,14 @@ public partial class GameManager : Node2D
 		activePlayer = GD.RandRange(1, 2);
 
 
-		for (int i = 0; i <= 4; i++)
-		{
-			P1DrawsFromThisDeck(_p1Deck);
-			P2DrawsFromThisDeck(_p2Deck);
-		}
+		
 	}
 
 	private void ChangeTurn()
 	{
-		if(isStartingTurn) isStartingTurn = false;
+		if(isStartingTurn) isStartingTurn = false; //Segnala fine del primo turno (per potere attaccare)
+		
+		_communicationLabel.UpdateText("Seleziona il mazzo da cui pescare", false);
 		
 		if (activePlayer == 1)
 		{
@@ -350,10 +359,14 @@ public partial class GameManager : Node2D
 			if(h.IsInGroup("P1"))
 			{
 				_p1Hand = h;
+				for (int i = 0; i <= 3; i++)
+					P1DrawsFromThisDeck(_p1Deck);
 			}
 			if(h.IsInGroup("P2"))
 			{
 				_p2Hand = h;
+				for (int i = 0; i <= 3; i++)
+					P2DrawsFromThisDeck(_p2Deck);
 			}
 		}
 

@@ -76,6 +76,7 @@ offset_left = 1576.0
 offset_top = 835.0
 offset_right = 1706.0
 offset_bottom = 1015.0
+theme_override_constants/separation = -184
 script = ExtResource("2_ypfgn")
 isTokensDeck = true
 _cardScene = ExtResource("3_s8wrk")
@@ -93,7 +94,7 @@ offset_top = 675.0
 offset_right = 2015.0
 offset_bottom = 855.0
 rotation = 1.5707964
-theme_override_constants/separation = -184
+theme_override_constants/separation = -135
 script = ExtResource("2_ypfgn")
 isRemovedDeck = true
 

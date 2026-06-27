@@ -4,9 +4,9 @@ using System.Threading.Tasks;
 
 public partial class CommunicationLabel : Control
 {
-	[Export] private Label _label;
-
+	[Export] private Label _label; 
 	[Export] private Timer _timer;
+	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -18,12 +18,22 @@ public partial class CommunicationLabel : Control
 	{
 	}
 
-	public async void UpdateText(string newText)
+	public async void UpdateText(string newText, bool fadeout)
 	{
+		_label.Text = "";
+		
 		foreach (Char c in newText)
 		{
-			await ToSignal(GetTree().CreateTimer(0.3f), SceneTreeTimer.SignalName.Timeout);
+			_timer.Start(.01f);
+			await ToSignal(_timer, Timer.SignalName.Timeout);
 			_label.Text += c;
+		
+			if(!IsVisible()) SetVisible(true);
 		}
+
+		if (!fadeout) return;
+		_timer.Start(.3f);
+		await ToSignal(_timer,  Timer.SignalName.Timeout);
+		SetVisible(false);
 	}
 }

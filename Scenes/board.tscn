@@ -6,6 +6,13 @@
 [ext_resource type="PackedScene" uid="uid://dkllkriu7a04u" path="res://Scenes/healthbar.tscn" id="4_shhme"]
 [ext_resource type="Script" uid="uid://ci6h082sybk0j" path="res://Scripts/CommunicationLabel.cs" id="5_s4i1f"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s4i1f"]
+bg_color = Color(0.20990813, 0.20990813, 0.20990801, 1)
+corner_radius_top_left = 500
+corner_radius_top_right = 500
+corner_radius_bottom_right = 500
+corner_radius_bottom_left = 500
+
 [node name="Board" type="Control" unique_id=1024507734]
 z_index = -5
 custom_minimum_size = Vector2(1920, 1080)
@@ -37,21 +44,25 @@ offset_right = 188.0
 offset_bottom = 138.0
 scale = Vector2(0.8, 0.7)
 
-[node name="CommunicationLabel" type="Control" parent="." unique_id=1667736995]
+[node name="CommunicationLabel" type="Control" parent="." unique_id=1667736995 node_paths=PackedStringArray("_label", "_timer")]
 anchors_preset = 0
-offset_left = 960.0
+offset_left = 890.0
 offset_top = 150.0
-offset_right = 1000.0
+offset_right = 930.0
 offset_bottom = 190.0
 script = ExtResource("5_s4i1f")
+_label = NodePath("Label")
+_timer = NodePath("Timer")
 
 [node name="Label" type="Label" parent="CommunicationLabel" unique_id=2095613345]
 layout_mode = 0
-offset_left = -153.99998
-offset_right = 2617.0
+offset_left = -361.99997
+offset_right = 2409.0
 offset_bottom = 1362.0
 scale = Vector2(0.1, 0.1)
-theme_override_font_sizes/font_size = 1000
+theme_override_font_sizes/font_size = 800
+theme_override_styles/normal = SubResource("StyleBoxFlat_s4i1f")
 text = "Prova"
 horizontal_alignment = 1
-vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="CommunicationLabel" unique_id=2092367157]
