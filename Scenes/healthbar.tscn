@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dkllkriu7a04u"]
 
-[ext_resource type="PackedScene" uid="uid://nvoqrdqtt5ch" path="res://Scenes/pass_button.tscn" id="1_tf5nl"]
+[ext_resource type="Script" uid="uid://ccbw37a3x0pvl" path="res://Scripts/Healthbar.cs" id="1_k4tqu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tf5nl"]
 bg_color = Color(0, 0, 1, 1)
@@ -18,7 +18,7 @@ bg_color = Color(1, 0, 0, 1)
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 
-[node name="Healthbar & PassButton" type="Control" unique_id=428129464]
+[node name="Healthbar" type="Control" unique_id=428129464 node_paths=PackedStringArray("_p1Hp", "_p2Hp")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -26,13 +26,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-
-[node name="ManaBar" parent="." unique_id=93198101 instance=ExtResource("1_tf5nl")]
-layout_mode = 1
-offset_left = -76.0
-offset_top = -34.0
-offset_right = -76.0
-offset_bottom = -34.0
+script = ExtResource("1_k4tqu")
+_p1Hp = NodePath("HealthbarP1")
+_p2Hp = NodePath("HealthbarP2")
 
 [node name="HealthbarP1" type="HBoxContainer" parent="." unique_id=519831626]
 custom_minimum_size = Vector2(890, 100)

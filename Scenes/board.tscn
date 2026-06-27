@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bjnuwqt2n1qwo" path="res://Scenes/player_1_side.tscn" id="1_tnbny"]
 [ext_resource type="PackedScene" uid="uid://batvq4m2q3461" path="res://Scenes/player_2_side.tscn" id="2_2wvcj"]
+[ext_resource type="PackedScene" uid="uid://nvoqrdqtt5ch" path="res://Scenes/pass_button.tscn" id="3_uh3b8"]
 
 [node name="Board" type="Control" unique_id=1024507734]
 z_index = -5
@@ -17,3 +18,11 @@ layout_mode = 0
 
 [node name="Player2Side" parent="." unique_id=1490984840 instance=ExtResource("2_2wvcj")]
 layout_mode = 1
+
+[node name="PassButton" parent="." unique_id=93198101 instance=ExtResource("3_uh3b8")]
+layout_mode = 1
+offset_left = -60.0
+offset_top = -49.99997
+offset_right = -60.0
+offset_bottom = -49.99997
+scale = Vector2(2.9, 2.9)

@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://bjyk3sokfrpl3"]
+
+[ext_resource type="Texture2D" uid="uid://cogqoitcbdp3g" path="res://Sprites/ArcoDiCirconferenza1-5.png" id="1_1cx43"]
+[ext_resource type="Script" uid="uid://pyboxl3g5p8p" path="res://Scripts/Manabar.cs" id="1_sxu6q"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sxu6q"]
+texture = ExtResource("1_1cx43")
+
+[node name="Manabar" type="Control" unique_id=599140721 node_paths=PackedStringArray("_bars", "_label")]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sxu6q")
+_bars = [NodePath("BarsContainer/Panel"), NodePath("BarsContainer/Panel2"), NodePath("BarsContainer/Panel3"), NodePath("BarsContainer/Panel4"), NodePath("BarsContainer/Panel5")]
+_label = NodePath("Label")
+
+[node name="Label" type="Label" parent="." unique_id=1066821259]
+layout_mode = 0
+offset_left = 8.63
+offset_top = 4.435
+offset_right = 231.63
+offset_bottom = 359.435
+scale = Vector2(0.1, 0.1)
+theme_override_font_sizes/font_size = 180
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="BarsContainer" type="Control" parent="." unique_id=577093606]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="BarsContainer" unique_id=1053617447]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_sxu6q")
+
+[node name="Panel2" type="Panel" parent="BarsContainer" unique_id=1336369702]
+layout_mode = 0
+offset_left = 34.5
+offset_top = -4.0
+offset_right = 74.49994
+offset_bottom = 36.0
+rotation = 1.2566371
+theme_override_styles/panel = SubResource("StyleBoxTexture_sxu6q")
+
+[node name="Panel3" type="Panel" parent="BarsContainer" unique_id=2073088636]
+layout_mode = 0
+offset_left = 49.0
+offset_top = 27.78
+offset_right = 89.0
+offset_bottom = 67.7799
+rotation = 2.5132742
+theme_override_styles/panel = SubResource("StyleBoxTexture_sxu6q")
+
+[node name="Panel4" type="Panel" parent="BarsContainer" unique_id=963128723]
+layout_mode = 0
+offset_left = 23.29
+offset_top = 51.43
+offset_right = 63.29
+offset_bottom = 91.42993
+rotation = 3.7699113
+theme_override_styles/panel = SubResource("StyleBoxTexture_sxu6q")
+
+[node name="Panel5" type="Panel" parent="BarsContainer" unique_id=565881927]
+layout_mode = 0
+offset_left = -7.0
+offset_top = 34.5
+offset_right = 33.0
+offset_bottom = 74.50003
+rotation = 5.0265484
+theme_override_styles/panel = SubResource("StyleBoxTexture_sxu6q")

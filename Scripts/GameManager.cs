@@ -22,6 +22,8 @@ public partial class GameManager : Node2D
 
 	private int activePlayer = 1;
 	private bool hasDrawn = false;
+	private Manabar _p1Manabar, _p2Manabar;
+	private Healthbar _healthbar;
 
 	private Deck _p1Deck, _p1FusionsDeck, _p1RemovedDeck;
 	private Deck _p2Deck, _p2FusionsDeck, _p2RemovedDeck;
@@ -61,8 +63,8 @@ public partial class GameManager : Node2D
 				break;
 		}
 	}
-
-
+	
+	#region Summoning Mechanic
 	public void SummonThisCard(Card c)
 	{
 		//Controllo esistenza dei sacrifici necessari P1
@@ -139,7 +141,8 @@ public partial class GameManager : Node2D
 		removedQueue.Add(c, c.GetIndex());
 		RemoveCard(c);
 	}
-
+	#endregion
+	
 	private void RemoveCard(Card c)
 	{
 		if(c.IsInGroup("P1"))
@@ -251,18 +254,24 @@ public partial class GameManager : Node2D
 	public void StartGame()
 	{
 		activePlayer = GD.RandRange(1, 2);
+		ChangeTurn();
+	}
 
+	private void ChangeTurn()
+	{
 		if (activePlayer == 1)
 		{
 			hasDrawn = false;
-			
+			_p1Manabar.AddMana();
 		}
 
 		if (activePlayer == 2)
 		{
+			_p2Manabar.AddMana();
 			
 		}
 	}
+	
 	private void Battle()
 	{
 		if (activePlayer == 1)
@@ -301,21 +310,11 @@ public partial class GameManager : Node2D
 	{
 		if (_selectedCard != null) return;
 
-
-		if (activePlayer == 1)
-		{
-			hasDrawn = false;
-			//_p1Manabar.AddMana();
-		}
-
-		if (activePlayer == 2)
-		{
-			//_p2Manabar.AddMana();
-			
-		}
 		Battle();
-		
+
 		activePlayer = (activePlayer == 1) ? activePlayer + 1 : activePlayer - 1;
+		
+		ChangeTurn();
 	}
 	#endregion
 
@@ -357,6 +356,17 @@ public partial class GameManager : Node2D
 			{
 				_p2Hand = h;
 			}
+		}
+
+		public void InitManabar(Manabar mb)
+		{
+			if(mb.IsInGroup("P1")) _p1Manabar = mb;
+			if(mb.IsInGroup("P2")) _p2Manabar = mb;
+		}
+
+		public void InitHealthbar(Healthbar hb)
+		{
+			_healthbar = hb;
 		}
 	#endregion
 }

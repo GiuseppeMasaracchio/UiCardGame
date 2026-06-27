@@ -1,0 +1,28 @@
+using Godot;
+using System;
+
+public partial class Manabar : Control
+{
+	[Export] private Panel[] _bars;
+	[Export] private Label _label;
+
+	public int mana = 0;
+	
+	// Called when the node enters the scene tree for the first time.
+	public override void _Ready()
+	{
+		GameManager.Instance.InitManabar(this);
+	}
+	
+	public void AddMana()
+	{
+		_bars[mana].SetVisible(true);
+		if(mana <= 4) mana++;
+	}
+
+	public void RemoveMana()
+	{
+		_bars[mana].SetVisible(false);
+		if(mana >= 0) mana--;
+	}
+}

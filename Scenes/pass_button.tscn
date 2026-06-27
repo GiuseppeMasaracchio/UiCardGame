@@ -43,11 +43,13 @@ autowrap_mode = 2
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 1
 
 [node name="Panel" type="Panel" parent="BarsContainer" unique_id=1990218802]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_bdjsf")
 
 [node name="Panel2" type="Panel" parent="BarsContainer" unique_id=64904164]
@@ -57,6 +59,7 @@ offset_top = -7.65
 offset_right = 56.4
 offset_bottom = 32.35
 rotation = 0.62831855
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_bdjsf")
 
 [node name="Panel3" type="Panel" parent="BarsContainer" unique_id=844458661]
@@ -66,6 +69,7 @@ offset_top = -4.5
 offset_right = 74.0
 offset_bottom = 35.5
 rotation = 1.2566371
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_bdjsf")
 
 [node name="Panel4" type="Panel" parent="BarsContainer" unique_id=203098862]
@@ -75,6 +79,7 @@ offset_top = 8.5
 offset_right = 86.29999
 offset_bottom = 48.5
 rotation = 1.8849556
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_bdjsf")
 
 [node name="Panel5" type="Panel" parent="BarsContainer" unique_id=1346084988]
@@ -84,6 +89,7 @@ offset_top = 26.2
 offset_right = 88.56003
 offset_bottom = 66.19995
 rotation = 2.5132742
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_bdjsf")
 
 [node name="Panel6" type="Panel" parent="BarsContainer" unique_id=139988364]
@@ -93,6 +99,7 @@ offset_top = 42.475
 offset_right = 80.00003
 offset_bottom = 82.474915
 rotation = 3.1415927
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_bdjsf")
 
 [node name="Panel7" type="Panel" parent="BarsContainer" unique_id=137200029]
@@ -102,6 +109,7 @@ offset_top = 49.78
 offset_right = 63.64003
 offset_bottom = 89.779854
 rotation = 3.7699113
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_bdjsf")
 
 [node name="Panel8" type="Panel" parent="BarsContainer" unique_id=226472146]
@@ -111,6 +119,7 @@ offset_top = 46.43
 offset_right = 45.78003
 offset_bottom = 86.4299
 rotation = 4.3982296
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_bdjsf")
 
 [node name="Panel9" type="Panel" parent="BarsContainer" unique_id=925512912]
@@ -120,6 +129,7 @@ offset_top = 33.275
 offset_right = 33.46503
 offset_bottom = 73.274864
 rotation = 5.0265484
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_bdjsf")
 
 [node name="Panel10" type="Panel" parent="BarsContainer" unique_id=1015937734]
@@ -129,6 +139,7 @@ offset_top = 15.64
 offset_right = 31.27503
 offset_bottom = 55.639862
 rotation = 5.6548667
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_bdjsf")
 
 [node name="Timer" type="Timer" parent="." unique_id=930282368]
