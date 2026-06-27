@@ -24,6 +24,7 @@ public partial class GameManager : Node2D
 	private bool hasDrawn = false;
 	private Manabar _p1Manabar, _p2Manabar;
 	private Healthbar _healthbar;
+	private CommunicationLabel _communicationLabel;
 
 	private Deck _p1Deck, _p1FusionsDeck, _p1RemovedDeck;
 	private Deck _p2Deck, _p2FusionsDeck, _p2RemovedDeck;
@@ -365,6 +366,11 @@ public partial class GameManager : Node2D
 		public void InitHealthbar(Healthbar hb)
 		{
 			_healthbar = hb;
+		}
+
+		public void InitCommunicationLabel(CommunicationLabel cl)
+		{
+			_communicationLabel = cl;
 		}
 	#endregion
 }

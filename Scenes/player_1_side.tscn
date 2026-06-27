@@ -41,56 +41,54 @@ offset_bottom = 752.0
 mouse_filter = 0
 _slots = [NodePath("Slot"), NodePath("Slot2"), NodePath("Slot3"), NodePath("Slot4"), NodePath("Slot5"), null, null, null, null, null]
 
-[node name="Deck" type="Control" parent="AspectRatioContainer" unique_id=12045487 groups=["P1"]]
-anchors_preset = 0
+[node name="Deck" type="VBoxContainer" parent="AspectRatioContainer" unique_id=224865584 groups=["P1"]]
+layout_mode = 0
 offset_left = 1732.0
 offset_top = 835.0
 offset_right = 1862.0
 offset_bottom = 1015.0
+theme_override_constants/separation = -184
 script = ExtResource("2_dt8a4")
 isDeck = true
 _cardScene = ExtResource("3_oc4ag")
 
 [node name="background" type="Panel" parent="AspectRatioContainer/Deck" unique_id=1112749967 groups=["P1"]]
 custom_minimum_size = Vector2(130, 180)
-layout_mode = 0
-offset_right = 130.0
-offset_bottom = 180.0
+layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mwb40")
 
-[node name="TokensDeck" type="Control" parent="AspectRatioContainer" unique_id=805170529 groups=["P1"]]
-anchors_preset = 0
+[node name="TokensDeck" type="VBoxContainer" parent="AspectRatioContainer" unique_id=207822853 groups=["P1"]]
+layout_mode = 0
 offset_left = 1576.0
 offset_top = 835.0
 offset_right = 1706.0
 offset_bottom = 1015.0
+theme_override_constants/separation = -184
 script = ExtResource("2_dt8a4")
 isTokensDeck = true
 _cardScene = ExtResource("3_oc4ag")
 
 [node name="background" type="Panel" parent="AspectRatioContainer/TokensDeck" unique_id=1325507215 groups=["P1"]]
 custom_minimum_size = Vector2(130, 180)
-layout_mode = 0
-offset_right = 130.0
-offset_bottom = 180.0
+layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mwb40")
 
-[node name="RemovedDeck" type="Control" parent="AspectRatioContainer" unique_id=26443823 groups=["P1"]]
-anchors_preset = 0
+[node name="RemovedDeck" type="HBoxContainer" parent="AspectRatioContainer" unique_id=134051216 groups=["P1"]]
+layout_mode = 0
 offset_left = 1885.0
 offset_top = 675.0
 offset_right = 2015.0
 offset_bottom = 855.0
 rotation = 1.5707964
+theme_override_constants/separation = -184
 script = ExtResource("2_dt8a4")
 isRemovedDeck = true
 
 [node name="background" type="Panel" parent="AspectRatioContainer/RemovedDeck" unique_id=1978408064 groups=["P1"]]
-layout_mode = 0
-offset_right = 130.0
-offset_bottom = 180.0
+custom_minimum_size = Vector2(130, 180)
+layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mwb40")
 
