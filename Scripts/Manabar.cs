@@ -18,11 +18,13 @@ public partial class Manabar : Control
 	{
 		_bars[mana].SetVisible(true);
 		if(mana <= 4) mana++;
+		_label.Text = mana.ToString();
 	}
 
 	public void RemoveMana()
 	{
 		_bars[mana].SetVisible(false);
 		if(mana >= 0) mana--;
+		_label.Text = mana.ToString();
 	}
 }

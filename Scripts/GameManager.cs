@@ -20,7 +20,8 @@ public partial class GameManager : Node2D
 	private Godot.Collections.Array<int> attackers, defenders;
 
 
-	private int activePlayer = 1;
+	private int activePlayer;
+	private bool isStartingTurn = true;
 	private bool hasDrawn = false;
 	private Manabar _p1Manabar, _p2Manabar;
 	private Healthbar _healthbar;
@@ -200,23 +201,6 @@ public partial class GameManager : Node2D
 		c.Reparent(_p2Hand, false);
 	}
 	
-	//TEMP
-	public void InitP1Deck()
-	{
-		for (int i = 0; i <= 7; i++)
-		{
-			for (int k = 0; k <= 1; k++)
-			{
-				Card tempCard;
-				if (i == 0) tempCard = _p1Deck.GenerateCard("Lvl " + i, Vector2.Right, i, "P1");
-				else tempCard = _p1Deck.GenerateCard("Lvl " + i, Vector2.One * i, i, "P1");
-				
-				_p1Deck.AddToDeck(tempCard);
-			}
-		}
-		_p1Deck._deck.Shuffle();
-	}
-	
 	public void CancelAction()
 	{
 		//Ri-aggiunta delle carte sacrificate
@@ -254,11 +238,19 @@ public partial class GameManager : Node2D
 	public void StartGame()
 	{
 		activePlayer = GD.RandRange(1, 2);
-		ChangeTurn();
+
+
+		for (int i = 0; i <= 4; i++)
+		{
+			P1DrawsFromThisDeck(_p1Deck);
+			P2DrawsFromThisDeck(_p2Deck);
+		}
 	}
 
 	private void ChangeTurn()
 	{
+		if(isStartingTurn) isStartingTurn = false;
+		
 		if (activePlayer == 1)
 		{
 			hasDrawn = false;
@@ -326,7 +318,7 @@ public partial class GameManager : Node2D
 				if (deck.isDeck)
 				{
 					_p1Deck = deck;
-					InitP1Deck();
+					_p1Deck.InitP1TestDeck();
 				}
 				if(deck.isFusionsDeck) _p1FusionsDeck = deck;
 				if (deck.isRemovedDeck) _p1RemovedDeck = deck;

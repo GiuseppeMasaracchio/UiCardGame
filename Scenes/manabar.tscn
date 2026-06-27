@@ -21,13 +21,13 @@ _label = NodePath("Label")
 
 [node name="Label" type="Label" parent="." unique_id=1066821259]
 layout_mode = 0
-offset_left = 8.63
-offset_top = 4.435
-offset_right = 231.63
-offset_bottom = 359.435
+offset_left = 8.999999
+offset_top = 3.9999998
+offset_right = 232.0
+offset_bottom = 359.0
 scale = Vector2(0.1, 0.1)
 theme_override_font_sizes/font_size = 180
-text = "5"
+text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
@@ -38,12 +38,14 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="Panel" type="Panel" parent="BarsContainer" unique_id=1053617447]
+visible = false
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_sxu6q")
 
 [node name="Panel2" type="Panel" parent="BarsContainer" unique_id=1336369702]
+visible = false
 layout_mode = 0
 offset_left = 34.5
 offset_top = -4.0
@@ -53,6 +55,7 @@ rotation = 1.2566371
 theme_override_styles/panel = SubResource("StyleBoxTexture_sxu6q")
 
 [node name="Panel3" type="Panel" parent="BarsContainer" unique_id=2073088636]
+visible = false
 layout_mode = 0
 offset_left = 49.0
 offset_top = 27.78
@@ -62,6 +65,7 @@ rotation = 2.5132742
 theme_override_styles/panel = SubResource("StyleBoxTexture_sxu6q")
 
 [node name="Panel4" type="Panel" parent="BarsContainer" unique_id=963128723]
+visible = false
 layout_mode = 0
 offset_left = 23.29
 offset_top = 51.43
@@ -71,6 +75,7 @@ rotation = 3.7699113
 theme_override_styles/panel = SubResource("StyleBoxTexture_sxu6q")
 
 [node name="Panel5" type="Panel" parent="BarsContainer" unique_id=565881927]
+visible = false
 layout_mode = 0
 offset_left = -7.0
 offset_top = 34.5
