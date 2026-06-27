@@ -14,7 +14,6 @@ public partial class GameManager : Node2D
 	}
 
 	private Card _selectedCard;
-	private int sacrifices;
 	private Dictionary<Card, int> removedQueue = new Dictionary<Card, int>();
 
 	private Godot.Collections.Array<int> attackers, defenders;
@@ -107,7 +106,7 @@ public partial class GameManager : Node2D
 	public void SummonInThisSlot(Slot s)
 	{
 		if (_selectedCard == null) return;
-		if (sacrifices > 0) return;
+		if (_selectedCard.sacrificesNeeded != removedQueue.Count) return;
 		
 		//Nascondere il resto delle carte in mano per evidenziare la carta selezionata P1
 		if (s.GetParent() == _p1Slots)
@@ -157,11 +156,18 @@ public partial class GameManager : Node2D
 		}
 	}
 
+	public void DrawForTheTurn(Deck deck)
+	{
+		if (hasDrawn) return;
+		if(deck.IsInGroup("P1") && activePlayer == 1) P1DrawsFromThisDeck(deck);
+		if(activePlayer == 2) P2DrawsFromThisDeck(deck);
+		
+		hasDrawn = false;
+	}
+
 	public void P1DrawsFromThisDeck(Deck deck)
 	{
-		if (activePlayer != 1) return;
 		if (deck._deck.Count == 0) return;
-		if (hasDrawn) return;
 		if(removedQueue.Count > 0) return;
 		
 		
@@ -174,13 +180,11 @@ public partial class GameManager : Node2D
 
 	public void P2DrawsFromThisDeck(Deck deck)
 	{
-		if (activePlayer != 2) return;
 		if (deck._deck.Count == 0) return;
 		if (removedQueue.Count > 0) return;
 		
 		_selectedCard = deck.TakeFirst();
 		AddToPlayer2Hand(_selectedCard);
-		hasDrawn = true;
 		
 		_selectedCard = null;
 	}
@@ -203,6 +207,8 @@ public partial class GameManager : Node2D
 	
 	public void CancelAction()
 	{
+		if (_selectedCard == null) return;
+		
 		//Ri-aggiunta delle carte sacrificate
 		foreach (KeyValuePair<Card, int> kvp in removedQueue)
 		{

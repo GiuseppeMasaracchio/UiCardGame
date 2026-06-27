@@ -26,8 +26,8 @@ public partial class Deck : Control
 		if (@event is InputEventMouseButton mb && mb.Pressed && mb.ButtonIndex == MouseButton.Left ||
 			@event is InputEventScreenTouch st && st.Pressed)
 		{
+			//GameManager.Instance.DrawForTheTurn(this);
 			GameManager.Instance.P1DrawsFromThisDeck(this);
-			if(isRemovedDeck) GD.Print("Le carte rimosse sono: " + _deck);
 		}
 	}
 
@@ -65,7 +65,6 @@ public partial class Deck : Control
 		tempCard.UpdateStats(stats);
 		tempCard.sacrificesNeeded = sacrifices;
 		tempCard.AddToGroup(group);
-		tempCard.UpdateStatus(GameManager.CardStates.inDeck);
 		
 		return tempCard;
 	}
@@ -82,9 +81,11 @@ public partial class Deck : Control
 			
 			 tempCard = GenerateCard("Token", Vector2.One, 0, playerGroup);
 			
-			_deck.Add(tempCard);
+			//_deck.Add(tempCard);
+			//AddChild(tempCard);
+			
+			AddToDeck(tempCard);
 			tempCard.Position += Vector2.Up * i/2;
-			AddChild(tempCard);
 		}
 	}
 
