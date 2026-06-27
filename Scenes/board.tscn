@@ -45,6 +45,7 @@ offset_bottom = 138.0
 scale = Vector2(0.8, 0.7)
 
 [node name="CommunicationLabel" type="Control" parent="." unique_id=1667736995 node_paths=PackedStringArray("_label", "_timer")]
+visible = false
 anchors_preset = 0
 offset_left = 890.0
 offset_top = 150.0

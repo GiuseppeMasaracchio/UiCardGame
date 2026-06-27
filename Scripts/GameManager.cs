@@ -121,7 +121,8 @@ public partial class GameManager : Node2D
 		
 		//Aggiunta della carta selezionata alla board
 		_selectedCard.UpdateStatus(CardStates.onBoard);
-		s.SetVisible(false);
+		//s.SetVisible(false);
+		s.QueueFree();
 		_selectedCard = null; 
 		
 		//Liberare la queue per altre evocazioni
@@ -295,7 +296,7 @@ public partial class GameManager : Node2D
 	{
 		if (_selectedCard != null) return;
 
-		Battle();
+		if(!isStartingTurn)	Battle();
 
 		activePlayer = (activePlayer == 1) ? activePlayer + 1 : activePlayer - 1;
 		
