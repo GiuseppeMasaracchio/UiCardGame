@@ -144,12 +144,14 @@ public partial class GameManager : Node2D
 		if(c.IsInGroup("P1"))
 		{
 			_p1Slots.SwapCardWithSlot(c.GetIndex());
-			if(!c.isToken)	_p1RemovedDeck.AddToDeck(c);
+			if(!c.isToken) _p1RemovedDeck.AddToDeck(c);
+			else c.QueueFree();
 		}
 		if (c.IsInGroup("P2"))
 		{
 			_p2Slots.SwapCardWithSlot(c.GetIndex());
-			if(!c.isToken)	_p2RemovedDeck.AddToDeck(c);
+			if(!c.isToken) _p2RemovedDeck.AddToDeck(c);
+			else c.QueueFree();
 		}
 	}
 
