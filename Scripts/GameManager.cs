@@ -65,7 +65,7 @@ public partial class GameManager : Node2D
 		}
 	}
 	
-	#region Summoning Mechanic
+#region Summoning Mechanic
 	public void SummonThisCard(Card c)
 	{
 		//Controllo esistenza dei sacrifici necessari P1
@@ -137,7 +137,7 @@ public partial class GameManager : Node2D
 		RemoveCard(c);
 		_communicationLabel.UpdateText("Ancora " + (_selectedCard.sacrificesNeeded - removedQueue.Count).ToString() + " sacrifici", false);
 	}
-	#endregion
+#endregion
 	
 	private void RemoveCard(Card c)
 	{
@@ -232,7 +232,7 @@ public partial class GameManager : Node2D
 		_selectedCard = null;
 	}
 	
-	#region TurnMechanics
+#region TurnMechanics
 	public void StartGame()
 	{
 		activePlayer = GD.RandRange(1, 2);
@@ -282,7 +282,7 @@ public partial class GameManager : Node2D
 
 			for (int i = 0; i <= _p2Slots._slots.Length; i++)
 			{
-				if(defenders[i] == 0) GoFace(2, attackers[i]);
+				if(defenders[i] == 0) GoFace(1, attackers[i]);
 				else defenders[i] -= attackers[i];
 				if(_p1Slots._slots[i] is Card && defenders[i] <= 0) RemoveCard(_p1Slots._slots[i] as Card);
 			}
@@ -291,7 +291,8 @@ public partial class GameManager : Node2D
 
 	private void GoFace(int playerId, int dmg)
 	{
-		
+		if (playerId == 1) _healthbar.P1TakesDamage(dmg);
+		if(playerId == 2) _healthbar.P2TakesDamage(dmg);
 	}
 
 	public void EndTurn()
@@ -304,9 +305,9 @@ public partial class GameManager : Node2D
 		
 		ChangeTurn();
 	}
-	#endregion
+#endregion
 
-	#region InitMethods
+#region InitMethods
 		public void InitDecks(Deck deck)
 		{
 			if (deck.IsInGroup("P1"))
@@ -365,5 +366,5 @@ public partial class GameManager : Node2D
 		{
 			_communicationLabel = cl;
 		}
-	#endregion
+#endregion
 }

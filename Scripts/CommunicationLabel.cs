@@ -32,7 +32,7 @@ public partial class CommunicationLabel : Control
 		}
 
 		if (!fadeout) return;
-		_timer.Start(.3f);
+		_timer.Start(.4f);
 		await ToSignal(_timer,  Timer.SignalName.Timeout);
 		SetVisible(false);
 	}
