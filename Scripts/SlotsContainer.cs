@@ -5,7 +5,6 @@ using Godot.Collections;
 public partial class SlotsContainer : BoxContainer
 {
 	[Export] public Control[] _slots;
-	[Export] private PackedScene _slotPrefab;
 	
 	private Godot.Collections.Array<int> stats = new Godot.Collections.Array<int>();
 	private int stat;
@@ -19,28 +18,26 @@ public partial class SlotsContainer : BoxContainer
 	public int GetCreaturesCount()
 	{
 		int counter = 0;
-		for(int k = 0; k <= _slots.Length - 1; k++)
-			if (_slots[k] is Card)
+		foreach (Node n in GetChildren())
+		{
+			if (n is Card)
 				counter++;
+		}
 		
 		return counter;
 	}
 
 	public void SwapSlotWithCard(int index, Card c)
 	{
-		_slots[index].QueueFree();
-		_slots[index] = c;
+		_slots[index].SetVisible(false);
 		c.SetPosition(Vector2.Zero);
 		c.Reparent(this, false);
 		MoveChild(c, index);
 	}
 
-	//Temp
 	public void SwapCardWithSlot(int index)
 	{
-		_slots[index] = _slotPrefab.Instantiate<Slot>();
-		AddChild(_slots[index]);
-		MoveChild(_slots[index], index);
+		_slots[index].SetVisible(true);
 	}
 	
 	public Godot.Collections.Array<Panel> GetSlots()

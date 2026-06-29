@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bk6omleni5tl0"]
 
 [ext_resource type="Script" uid="uid://r7v7obaqlmel" path="res://Scripts/Card.cs" id="1_0qqmn"]
+[ext_resource type="Texture2D" uid="uid://cvm07pwlmouwf" path="res://Sprites/CardBack.png" id="2_wf8id"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nxf5b"]
 bg_color = Color(0, 0.6316791, 0.97211784, 1)
@@ -19,12 +20,14 @@ bg_color = Color(1, 1, 1, 1)
 corner_radius_bottom_right = 15
 corner_radius_bottom_left = 15
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0qqmn"]
-bg_color = Color(0.0649444, 0.4555434, 0.9496948, 1)
-corner_radius_bottom_right = 15
-corner_radius_bottom_left = 15
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_brehn"]
+texture = ExtResource("2_wf8id")
+expand_margin_left = 13.0
+expand_margin_top = 10.0
+expand_margin_right = 13.0
+expand_margin_bottom = 10.0
 
-[node name="Card" type="Control" unique_id=1903305518 node_paths=PackedStringArray("_nameLabel", "_attackLabel", "_healthLabel")]
+[node name="Card" type="Control" unique_id=1903305518 node_paths=PackedStringArray("_nameLabel", "_attackLabel", "_healthLabel", "_cardBack")]
 custom_minimum_size = Vector2(130, 180)
 layout_mode = 3
 anchors_preset = 8
@@ -42,6 +45,7 @@ script = ExtResource("1_0qqmn")
 _nameLabel = NodePath("Header/NameLabel")
 _attackLabel = NodePath("Body/AttackLabel")
 _healthLabel = NodePath("Body/HealthLabel")
+_cardBack = NodePath("CardBack")
 
 [node name="Background" type="Panel" parent="." unique_id=630849625]
 layout_mode = 0
@@ -99,12 +103,10 @@ text = "1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Panel" type="Panel" parent="." unique_id=1107935315]
-visible = false
+[node name="CardBack" type="Panel" parent="." unique_id=1107935315]
+custom_minimum_size = Vector2(130, 180)
 layout_mode = 0
-offset_left = 5.0
-offset_top = 174.76
-offset_right = 125.0
-offset_bottom = 179.76
+offset_right = 130.0
+offset_bottom = 180.0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_0qqmn")
+theme_override_styles/panel = SubResource("StyleBoxTexture_brehn")

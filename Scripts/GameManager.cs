@@ -59,8 +59,8 @@ public partial class GameManager : Node2D
 				break;
 			
 			case CardStates.onBoard:
-				if (_selectedCard.sacrificesNeeded > 0) SacrificeThisCreature(c);
-				else c.ActivateEffects();
+				if(_selectedCard == null) c.ActivateEffects();
+				if (_selectedCard != null && _selectedCard.sacrificesNeeded > 0) SacrificeThisCreature(c);
 				break;
 		}
 	}
@@ -121,8 +121,6 @@ public partial class GameManager : Node2D
 		
 		//Aggiunta della carta selezionata alla board
 		_selectedCard.UpdateStatus(CardStates.onBoard);
-		//s.SetVisible(false);
-		s.QueueFree();
 		_selectedCard = null; 
 		
 		//Liberare la queue per altre evocazioni
@@ -135,7 +133,9 @@ public partial class GameManager : Node2D
 		//coda nell'eventualità di cancellare l'azione
 		removedQueue.Add(c, c.GetIndex());
 		RemoveCard(c);
-		_communicationLabel.UpdateText("Ancora " + (_selectedCard.sacrificesNeeded - removedQueue.Count).ToString() + " sacrifici", false);
+		if(_selectedCard.sacrificesNeeded - removedQueue.Count > 0)
+			_communicationLabel.UpdateText("Ancora " + (_selectedCard.sacrificesNeeded - removedQueue.Count).ToString() + " sacrifici", false);
+		else _communicationLabel.UpdateText("Seleziona lo slot", true);
 	}
 #endregion
 	
@@ -155,58 +155,32 @@ public partial class GameManager : Node2D
 		}
 	}
 
+	//OnDeckClick
+	public void DrawFromThisDeck(Deck deck)
+	{
+		if (deck._deck.Count <= 0) return;
+		if (removedQueue.Count > 0) return;
+		if (deck.isRemovedDeck) return;
+
+		_selectedCard = deck.TakeFirst();
+		
+		if(deck.IsInGroup("P1")) _p1Hand.AddThisCard(_selectedCard);
+		if(deck.IsInGroup("P2")) _p2Hand.AddThisCard(_selectedCard);
+
+		_selectedCard = null;
+	}
+
 	public void DrawForTheTurn(Deck deck)
 	{
 		if (hasDrawn) return;
 		
-		if(deck.IsInGroup("P1") && activePlayer == 1) P1DrawsFromThisDeck(deck);
-		if(activePlayer == 2) P2DrawsFromThisDeck(deck);
+		DrawFromThisDeck(deck);
 		
 		_communicationLabel.UpdateText("Seleziona la carta da evocare", true);
 		
 		hasDrawn = false;
 	}
 
-	public void P1DrawsFromThisDeck(Deck deck)
-	{
-		if (deck._deck.Count == 0) return;
-		if(removedQueue.Count > 0) return;
-		
-		
-		_selectedCard = deck.TakeFirst();
-		AddToPlayer1Hand(_selectedCard);
-		hasDrawn = true;
-		
-		_selectedCard = null;
-	}
-
-	public void P2DrawsFromThisDeck(Deck deck)
-	{
-		if (deck._deck.Count == 0) return;
-		if (removedQueue.Count > 0) return;
-		
-		_selectedCard = deck.TakeFirst();
-		AddToPlayer2Hand(_selectedCard);
-		
-		_selectedCard = null;
-	}
-
-	public void AddToPlayer1Hand(Card c)
-	{
-		c.SetPosition(Vector2.Zero);
-		c.SetScale(Vector2.One);
-		c.UpdateStatus(CardStates.inHand);
-		c.Reparent(_p1Hand, false);
-	}
-
-	public void AddToPlayer2Hand(Card c)
-	{
-		c.SetPosition(Vector2.Zero);
-		c.SetScale(Vector2.One);
-		c.UpdateStatus(CardStates.inHand);
-		c.Reparent(_p2Hand, false);
-	}
-	
 	public void CancelAction()
 	{
 		if (_selectedCard == null) return;
@@ -230,6 +204,7 @@ public partial class GameManager : Node2D
 		if (_selectedCard.IsInGroup("P2")) _p2Hand.ShowHand(true);
 		
 		_selectedCard = null;
+		_communicationLabel.UpdateText("", true);
 	}
 	
 #region TurnMechanics
@@ -239,6 +214,17 @@ public partial class GameManager : Node2D
 
 
 		
+	}
+	
+	public void EndTurn()
+	{
+		if (_selectedCard != null) return;
+
+		if(!isStartingTurn)	Battle();
+
+		activePlayer = (activePlayer == 1) ? activePlayer + 1 : activePlayer - 1;
+		
+		ChangeTurn();
 	}
 
 	private void ChangeTurn()
@@ -295,16 +281,7 @@ public partial class GameManager : Node2D
 		if(playerId == 2) _healthbar.P2TakesDamage(dmg);
 	}
 
-	public void EndTurn()
-	{
-		if (_selectedCard != null) return;
 
-		if(!isStartingTurn)	Battle();
-
-		activePlayer = (activePlayer == 1) ? activePlayer + 1 : activePlayer - 1;
-		
-		ChangeTurn();
-	}
 #endregion
 
 #region InitMethods
@@ -341,13 +318,13 @@ public partial class GameManager : Node2D
 			{
 				_p1Hand = h;
 				for (int i = 0; i <= 3; i++)
-					P1DrawsFromThisDeck(_p1Deck);
+					DrawFromThisDeck(_p1Deck);
 			}
 			if(h.IsInGroup("P2"))
 			{
 				_p2Hand = h;
 				for (int i = 0; i <= 3; i++)
-					P2DrawsFromThisDeck(_p2Deck);
+					DrawFromThisDeck(_p2Deck);
 			}
 		}
 

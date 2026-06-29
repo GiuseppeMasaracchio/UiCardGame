@@ -27,7 +27,7 @@ public partial class Deck : Control
 			@event is InputEventScreenTouch st && st.Pressed)
 		{
 			//GameManager.Instance.DrawForTheTurn(this);
-			GameManager.Instance.P1DrawsFromThisDeck(this);
+			GameManager.Instance.DrawFromThisDeck(this);
 		}
 	}
 
@@ -40,6 +40,7 @@ public partial class Deck : Control
 		
 		_deck.Add(card);
 		card.UpdateStatus(GameManager.CardStates.inDeck);
+		if(!isRemovedDeck) card.ShowBack(true);
 		
 		if(card.GetParent() != null) card.Reparent(this, false);
 		else AddChild(card);
@@ -94,7 +95,7 @@ public partial class Deck : Control
 		{
 			for (int k = 0; k <= 1; k++)
 			{
-				if (i == 0) tempCard = GenerateCard("Lvl " + i, Vector2.Right, i, "P1");
+				if (i == 0) tempCard = GenerateCard("Lvl " + i, Vector2.Down, i, "P1");
 				else tempCard = GenerateCard("Lvl " + i, Vector2.One * i, i, "P1");
 				
 				AddToDeck(tempCard);

@@ -4,6 +4,7 @@ using System;
 public partial class Card : Control
 {
 	[Export] private Label _nameLabel, _attackLabel, _healthLabel;
+	[Export] private Panel _cardBack;
 
 	private Vector2 stats;
 	private GameManager.CardStates status;
@@ -70,9 +71,15 @@ public partial class Card : Control
 		return status;
 	}
 
+	public void ShowBack(bool b)
+	{
+		_cardBack.SetVisible(b);
+	}
+
 	//To do effetti
 	public void ActivateEffects()
 	{
+		GD.Print("Effetti mancanti");
 		return;
 	}
 }
