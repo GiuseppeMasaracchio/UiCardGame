@@ -32,7 +32,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 mouse_filter = 2
 
-[node name="Manabar" parent="AspectRatioContainer" unique_id=599140721 instance=ExtResource("1_s8wrk")]
+[node name="Manabar" parent="AspectRatioContainer" unique_id=599140721 groups=["P2"] instance=ExtResource("1_s8wrk")]
 layout_mode = 1
 offset_left = 32.5
 offset_top = 680.0
@@ -40,7 +40,7 @@ offset_right = 32.5
 offset_bottom = 680.0
 scale = Vector2(3, 3)
 
-[node name="SlotsContainer2" parent="AspectRatioContainer" unique_id=1921379132 node_paths=PackedStringArray("_slots") instance=ExtResource("1_vt33v")]
+[node name="SlotsContainer" parent="AspectRatioContainer" unique_id=1921379132 node_paths=PackedStringArray("_slots") groups=["P2"] instance=ExtResource("1_vt33v")]
 layout_mode = 0
 anchors_preset = 0
 anchor_top = 0.0

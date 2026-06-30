@@ -30,6 +30,9 @@ public partial class GameManager : Node2D
 	private Deck _p2Deck, _p2FusionsDeck, _p2RemovedDeck;
 	private Hand _p1Hand, _p2Hand;
 	private SlotsContainer _p1Slots, _p2Slots;
+
+
+	private int testIndex = 0;
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -47,6 +50,12 @@ public partial class GameManager : Node2D
 	{
 		if(Input.IsActionJustPressed("Esc")) GetTree().Quit();
 		if(Input.IsActionJustPressed("Right Click")) CancelAction();
+
+		if (Input.IsPhysicalKeyPressed(Key.A))
+		{
+			((Card)_p2Hand.GetChild(testIndex)).ShowBack(false);
+			_p2Slots.SwapSlotWithCard(testIndex,_p2Hand.GetChild(testIndex) as Card);
+		}
 	}
 	
 
@@ -87,7 +96,7 @@ public partial class GameManager : Node2D
 		{
 			if (c.sacrificesNeeded > _p2Slots.GetCreaturesCount())
 			{
-				GD.Print("Mancano le creature da sacrificare");
+				GD.Print("Mancano le creature da sacrificare", true);
 				return;
 			}
 
@@ -132,9 +141,9 @@ public partial class GameManager : Node2D
 	
 	public void SacrificeThisCreature(Card c)
 	{
-		//coda nell'eventualità di cancellare l'evocazione
-		removedQueue.Add(c, c.GetIndex());
+		removedQueue.Add(c, c.GetIndex());	//coda nell'eventualità di cancellare l'evocazione
 		RemoveCard(c);
+		
 		if(_selectedCard.sacrificesNeeded - removedQueue.Count > 0)
 			_communicationLabel.UpdateText("Ancora " + (_selectedCard.sacrificesNeeded - removedQueue.Count).ToString() + " sacrifici", false);
 		else _communicationLabel.UpdateText("Seleziona lo slot", true);
@@ -143,17 +152,17 @@ public partial class GameManager : Node2D
 	
 	private void RemoveCard(Card c)
 	{
+		if(c.isToken) c.QueueFree();
+		
 		if(c.IsInGroup("P1"))
 		{
 			_p1Slots.SwapCardWithSlot(c.GetIndex());
-			if(!c.isToken) _p1RemovedDeck.AddToDeck(c);
-			else c.QueueFree();
+			_p1RemovedDeck.AddToDeck(c);
 		}
 		if (c.IsInGroup("P2"))
 		{
 			_p2Slots.SwapCardWithSlot(c.GetIndex());
-			if(!c.isToken) _p2RemovedDeck.AddToDeck(c);
-			else c.QueueFree();
+			_p2RemovedDeck.AddToDeck(c);
 		}
 	}
 
@@ -214,32 +223,23 @@ public partial class GameManager : Node2D
 	
 	public void EndTurn()
 	{
-		if (_selectedCard != null) return;
+		if (_selectedCard != null || !hasDrawn) return;
 
 		if(!isStartingTurn)	Battle();
 
-		activePlayer = (activePlayer == 1) ? activePlayer + 1 : activePlayer - 1;
-		
 		ChangeActivePlayer();
 	}
 
 	private void ChangeActivePlayer()
 	{
-		if(isStartingTurn) isStartingTurn = false; //Segnala fine del primo turno (per potere attaccare)
+		activePlayer = (activePlayer == 1) ? 2 :  1;
+		if (isStartingTurn) isStartingTurn = false;
+		
+		if(activePlayer == 1) _p1Manabar.AddMana();
+		else _p2Manabar.AddMana();
 		
 		_communicationLabel.UpdateText("Seleziona il mazzo da cui pescare", false);
-		
-		if (activePlayer == 1)
-		{
-			hasDrawn = false;
-			_p1Manabar.AddMana();
-		}
-
-		if (activePlayer == 2)
-		{
-			_p2Manabar.AddMana();
-			
-		}
+		hasDrawn = false;
 	}
 	
 
@@ -283,7 +283,7 @@ public partial class GameManager : Node2D
 				if (deck.isDeck)
 				{
 					_p1Deck = deck;
-					_p1Deck.InitP1TestDeck();
+					_p1Deck.InitTestDeck();
 				}
 				if(deck.isFusionsDeck) _p1FusionsDeck = deck;
 				if (deck.isRemovedDeck) _p1RemovedDeck = deck;
@@ -291,7 +291,11 @@ public partial class GameManager : Node2D
 
 			if (deck.IsInGroup("P2"))
 			{
-				if (deck.isDeck) _p2Deck = deck;
+				if (deck.isDeck)
+				{
+					_p2Deck = deck;
+					_p2Deck.InitTestDeck();
+				}
 				if (deck.isFusionsDeck) _p2FusionsDeck = deck;
 				if (deck.isRemovedDeck) _p2RemovedDeck = deck;
 			}

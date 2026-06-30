@@ -79,23 +79,21 @@ public partial class Deck : Control
 			if (IsInGroup("P1")) playerGroup = "P1";
 			if(IsInGroup("P2"))  playerGroup = "P2";
 			
-			 tempCard = GenerateCard("Token", Vector2.One, 0, playerGroup);
+			 tempCard = GenerateCard("Token", Vector2.Down, 0, playerGroup);
 			 tempCard.isToken = true;
 			 
 			AddToDeck(tempCard);
 		}
 	}
 
-	public void InitP1TestDeck()
+	public void InitTestDeck()
 	{
-		if (!isDeck || !IsInGroup("P1")) return;
-		
 		for (int i = 0; i <= 7; i++)
 		{
 			for (int k = 0; k <= 1; k++)
 			{
-				if (i == 0) tempCard = GenerateCard("Lvl " + i, Vector2.Down, i, "P1");
-				else tempCard = GenerateCard("Lvl " + i, Vector2.One * i, i, "P1");
+				if (i == 0) tempCard = GenerateCard("Lvl " + i, Vector2.Down, i, GetGroups()[0]);
+				else tempCard = GenerateCard("Lvl " + i, Vector2.One * i, i, GetGroups()[0]);
 				
 				AddToDeck(tempCard);
 			}

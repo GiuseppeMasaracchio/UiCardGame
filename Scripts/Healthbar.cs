@@ -15,7 +15,7 @@ public partial class Healthbar : Control
 	{
 		Godot.Collections.Array<Node> bars = (playerId == 1) ? _p1Hp.GetChildren() : _p2Hp.GetChildren();
 		int barsNumber = bars.Count - 1;
-		Node newParent;
+		Node newParent = null;
 
 		for (int i = 0; i < Mathf.Min(dmg, barsNumber); i++)
 		{
@@ -26,10 +26,10 @@ public partial class Healthbar : Control
 			}
 			if(playerId == 2)
 			{
-				((Panel)bars[i]).Modulate = Colors.White;
+				((Panel)bars[i]).Modulate = Colors.Blue;
 				newParent = _p1Hp;
 			}
-			bars[i].Reparent(_p2Hp);
+			bars[i].Reparent(newParent);
 		}
 	}
 }

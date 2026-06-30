@@ -25,7 +25,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 mouse_filter = 2
 
-[node name="Manabar" parent="AspectRatioContainer" unique_id=599140721 instance=ExtResource("1_syyrk")]
+[node name="Manabar" parent="AspectRatioContainer" unique_id=599140721 groups=["P1"] instance=ExtResource("1_syyrk")]
 layout_mode = 1
 offset_left = 32.5
 offset_top = 680.0

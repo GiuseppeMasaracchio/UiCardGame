@@ -39,12 +39,4 @@ public partial class SlotsContainer : BoxContainer
 	{
 		_slots[index].SetVisible(true);
 	}
-	
-	public Godot.Collections.Array<Panel> GetSlots()
-	{
-		Godot.Collections.Array<Panel> temp = new Array<Panel>();
-		foreach(Panel s in _slots)
-			temp.Add(s);
-		return temp;
-	}
 }

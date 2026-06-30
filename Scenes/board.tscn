@@ -39,9 +39,9 @@ scale = Vector2(2.9, 2.9)
 [node name="Healthbar" parent="." unique_id=428129464 instance=ExtResource("4_shhme")]
 layout_mode = 1
 offset_left = 188.0
-offset_top = 138.0
+offset_top = 154.5
 offset_right = 188.0
-offset_bottom = 138.0
+offset_bottom = 154.5
 scale = Vector2(0.8, 0.7)
 
 [node name="CommunicationLabel" type="Control" parent="." unique_id=1667736995 node_paths=PackedStringArray("_label", "_timer")]
