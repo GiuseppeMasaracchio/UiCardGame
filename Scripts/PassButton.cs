@@ -20,7 +20,8 @@ public partial class PassButton : Control
 	{
 		if (@event is InputEventMouseButton mb && mb.ButtonIndex == MouseButton.Left && mb.Pressed)
 		{
-			GameManager.Instance.EndTurn();
+			GameManager.Instance.Battle();
+			//GameManager.Instance.EndTurn();
 		}
 	}
 

@@ -19,7 +19,7 @@ public partial class GameManager : Node2D
 	private Godot.Collections.Array<int> attackers, defenders;
 
 
-	private int activePlayer;
+	private int activePlayer = 1;
 	private bool isStartingTurn = true;
 	private bool hasDrawn = false;
 	private Manabar _p1Manabar, _p2Manabar;
@@ -52,6 +52,8 @@ public partial class GameManager : Node2D
 
 	public void OnThisCardClick(Card c)
 	{
+		if (!hasDrawn) return;
+		
 		switch (c.GetCurrentStatus())
 		{
 			case CardStates.inHand:
@@ -130,7 +132,7 @@ public partial class GameManager : Node2D
 	
 	public void SacrificeThisCreature(Card c)
 	{
-		//coda nell'eventualità di cancellare l'azione
+		//coda nell'eventualità di cancellare l'evocazione
 		removedQueue.Add(c, c.GetIndex());
 		RemoveCard(c);
 		if(_selectedCard.sacrificesNeeded - removedQueue.Count > 0)
@@ -155,7 +157,18 @@ public partial class GameManager : Node2D
 		}
 	}
 
-	//OnDeckClick
+	
+	public void OnDeckClick(Deck deck)
+	{
+		if (hasDrawn) return;
+		
+		DrawFromThisDeck(deck);
+		
+		_communicationLabel.UpdateText("Seleziona la carta da evocare", true);
+		
+		hasDrawn = true;
+	}
+	
 	public void DrawFromThisDeck(Deck deck)
 	{
 		if (deck._deck.Count <= 0) return;
@@ -169,17 +182,7 @@ public partial class GameManager : Node2D
 
 		_selectedCard = null;
 	}
-
-	public void DrawForTheTurn(Deck deck)
-	{
-		if (hasDrawn) return;
-		
-		DrawFromThisDeck(deck);
-		
-		_communicationLabel.UpdateText("Seleziona la carta da evocare", true);
-		
-		hasDrawn = false;
-	}
+	
 
 	public void CancelAction()
 	{
@@ -188,15 +191,8 @@ public partial class GameManager : Node2D
 		//Ri-aggiunta delle carte sacrificate
 		foreach (KeyValuePair<Card, int> kvp in removedQueue)
 		{
-			if(kvp.Key.IsInGroup("P1"))
-			{
-				_p1Slots.SwapSlotWithCard(kvp.Value, kvp.Key);
-			}
-
-			if (kvp.Key.IsInGroup("P2"))
-			{
-				_p2Slots.SwapSlotWithCard(kvp.Value, kvp.Key);
-			}
+			if(kvp.Key.IsInGroup("P1")) _p1Slots.SwapSlotWithCard(kvp.Value, kvp.Key);
+			if (kvp.Key.IsInGroup("P2")) _p2Slots.SwapSlotWithCard(kvp.Value, kvp.Key);
 		}
 
 		//Ri-mostra la mano
@@ -224,10 +220,10 @@ public partial class GameManager : Node2D
 
 		activePlayer = (activePlayer == 1) ? activePlayer + 1 : activePlayer - 1;
 		
-		ChangeTurn();
+		ChangeActivePlayer();
 	}
 
-	private void ChangeTurn()
+	private void ChangeActivePlayer()
 	{
 		if(isStartingTurn) isStartingTurn = false; //Segnala fine del primo turno (per potere attaccare)
 		
@@ -246,40 +242,35 @@ public partial class GameManager : Node2D
 		}
 	}
 	
-	private void Battle()
+
+	public void Battle()
 	{
-		if (activePlayer == 1)
-		{
-			attackers = _p1Slots.GetAttacks();
-			defenders = _p2Slots.GetHealthPoints();
-			
-			for(int i = 0; i <= _p1Slots._slots.Length; i++)
-			{
-				if(defenders[i] == 0) GoFace(2, attackers[i]);
-				else defenders[i] -= attackers[i];
-				if(_p2Slots._slots[i] is Card && defenders[i] <= 0) RemoveCard(_p2Slots._slots[i] as Card);
-			}
-		}
+		int playerToAttack = (activePlayer == 1) ? 2 : 1;
+		Card attacker, defender;
 
-		if (activePlayer == 2)
+		for (int i = 0; i < 5; i++)
 		{
-			attackers = _p2Slots.GetAttacks();
-			defenders = _p1Slots.GetHealthPoints();
+			attacker = (activePlayer == 1) ? _p1Slots?.GetChild(i) as Card : _p2Slots?.GetChild(i) as Card;
+			defender = (activePlayer == 1) ? _p2Slots?.GetChild(i) as Card : _p1Slots?.GetChild(i) as Card;
 
-			for (int i = 0; i <= _p2Slots._slots.Length; i++)
+			//Se manca la carta passa avanti
+			if (attacker == null) continue;
+
+			if (defender != null)
 			{
-				if(defenders[i] == 0) GoFace(1, attackers[i]);
-				else defenders[i] -= attackers[i];
-				if(_p1Slots._slots[i] is Card && defenders[i] <= 0) RemoveCard(_p1Slots._slots[i] as Card);
+				//Combattimento effettivo
+				if (defender.GetHealth() - attacker.GetAttack() > 0)
+				{
+					Vector2 newStats = new Vector2(defender.GetAttack(), defender.GetHealth() - attacker.GetAttack());
+					defender.UpdateStats(newStats);
+				}
+				else RemoveCard(defender);
 			}
+			//Go face
+			else _healthbar.AttackPlayer(playerToAttack, attacker.GetAttack());
 		}
 	}
-
-	private void GoFace(int playerId, int dmg)
-	{
-		if (playerId == 1) _healthbar.P1TakesDamage(dmg);
-		if(playerId == 2) _healthbar.P2TakesDamage(dmg);
-	}
+	
 
 
 #endregion

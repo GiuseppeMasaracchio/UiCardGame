@@ -14,7 +14,6 @@ public partial class Card : Control
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		//if (status == GameManager.CardStates.inDeck) MouseFilter = MouseFilterEnum.Ignore;
 	}
 	
 	public override void _GuiInput(InputEvent @event)
@@ -61,9 +60,14 @@ public partial class Card : Control
 		_healthLabel.Text = stats.Y.ToString();
 	}
 
-	public Vector2 GetStats()
+	public int GetAttack()
 	{
-		return stats;
+		return (int)stats.X;
+	}
+
+	public int GetHealth()
+	{
+		return (int)stats.Y;
 	}
 
 	public GameManager.CardStates GetCurrentStatus()

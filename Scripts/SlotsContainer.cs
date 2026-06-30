@@ -47,25 +47,4 @@ public partial class SlotsContainer : BoxContainer
 			temp.Add(s);
 		return temp;
 	}
-
-	public Godot.Collections.Array<int> GetAttacks()
-	{
-		foreach (Control s in _slots)
-		{
-			stat = (s is Card) ? (int)((Card)s).GetStats().X : 0;
-			stats.Add(stat);
-		}
-
-		return stats;
-	}
-
-	public Godot.Collections.Array<int> GetHealthPoints()
-	{
-		foreach (Control s in _slots)
-		{
-			stat = (s is Card) ? (int)((Card)s).GetStats().Y : 0;
-			stats.Add(stat);
-		}
-		return stats;
-	}
 }

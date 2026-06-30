@@ -26,16 +26,15 @@ public partial class Deck : Control
 		if (@event is InputEventMouseButton mb && mb.Pressed && mb.ButtonIndex == MouseButton.Left ||
 			@event is InputEventScreenTouch st && st.Pressed)
 		{
-			//GameManager.Instance.DrawForTheTurn(this);
-			GameManager.Instance.DrawFromThisDeck(this);
+			GameManager.Instance.OnDeckClick(this);
 		}
 	}
 
 	public void AddToDeck(Card card)
 	{ 
-		if (isRemovedDeck && _deck.Count >= 9) return;
-		if (_deck.Count >= 7) return;
-		if(isFusionsDeck && _deck.Count >= 2) return;
+		if (isRemovedDeck && _deck.Count > 9) return;
+		if (_deck.Count > 7) return;
+		if(isFusionsDeck && _deck.Count > 2) return;
 
 		
 		_deck.Add(card);
