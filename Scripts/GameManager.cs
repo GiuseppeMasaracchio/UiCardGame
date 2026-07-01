@@ -53,8 +53,9 @@ public partial class GameManager : Node2D
 
 		if (Input.IsPhysicalKeyPressed(Key.A))
 		{
-			((Card)_p2Hand.GetChild(testIndex)).ShowBack(false);
-			_p2Slots.SwapSlotWithCard(testIndex,_p2Hand.GetChild(testIndex) as Card);
+			((Card)_p2Hand.GetChild(0)).ShowBack(false);
+			_p2Slots.SwapSlotWithCard(testIndex,_p2Hand.GetChild(0) as Card);
+			testIndex++;
 		}
 	}
 	
