@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://vs65j2rr0iis"]
 
 [ext_resource type="Script" uid="uid://d0sl6vwgvxmcp" path="res://Scripts/SlotsContainer.cs" id="1_5og3t"]
-[ext_resource type="PackedScene" uid="uid://cv2wq4fnmdqtn" path="res://Scenes/slot.tscn" id="1_q3lsg"]
+[ext_resource type="PackedScene" uid="uid://cv2wq4fnmdqtn" path="res://Scenes/empty_slot.tscn" id="1_q3lsg"]
 
-[node name="SlotsContainer" type="BoxContainer" unique_id=1921379132 node_paths=PackedStringArray("_slots")]
+[node name="SlotsContainer" type="BoxContainer" unique_id=1921379132]
 anchors_preset = 14
 anchor_top = 0.5
 anchor_right = 1.0
@@ -16,20 +16,18 @@ mouse_filter = 2
 theme_override_constants/separation = 120
 alignment = 1
 script = ExtResource("1_5og3t")
-_slots = [NodePath("Slot"), NodePath("Slot2"), NodePath("Slot3"), NodePath("Slot4"), NodePath("Slot5")]
-_slotPrefab = ExtResource("1_q3lsg")
 
-[node name="Slot" parent="." unique_id=1458910968 instance=ExtResource("1_q3lsg")]
+[node name="EmptySlot" parent="." unique_id=1458910968 instance=ExtResource("1_q3lsg")]
 layout_mode = 2
 
-[node name="Slot2" parent="." unique_id=789387739 instance=ExtResource("1_q3lsg")]
+[node name="EmptySlot2" parent="." unique_id=789387739 instance=ExtResource("1_q3lsg")]
 layout_mode = 2
 
-[node name="Slot3" parent="." unique_id=688355804 instance=ExtResource("1_q3lsg")]
+[node name="EmptySlot3" parent="." unique_id=688355804 instance=ExtResource("1_q3lsg")]
 layout_mode = 2
 
-[node name="Slot4" parent="." unique_id=678929493 instance=ExtResource("1_q3lsg")]
+[node name="EmptySlot4" parent="." unique_id=678929493 instance=ExtResource("1_q3lsg")]
 layout_mode = 2
 
-[node name="Slot5" parent="." unique_id=499882993 instance=ExtResource("1_q3lsg")]
+[node name="EmptySlot5" parent="." unique_id=499882993 instance=ExtResource("1_q3lsg")]
 layout_mode = 2

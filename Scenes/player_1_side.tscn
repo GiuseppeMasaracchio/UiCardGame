@@ -39,7 +39,6 @@ offset_top = 572.0
 offset_right = 1880.0
 offset_bottom = 752.0
 mouse_filter = 0
-_slots = [NodePath("Slot"), NodePath("Slot2"), NodePath("Slot3"), NodePath("Slot4"), NodePath("Slot5"), null, null, null, null, null]
 
 [node name="Deck" type="VBoxContainer" parent="AspectRatioContainer" unique_id=224865584 groups=["P1"]]
 layout_mode = 0

@@ -1,13 +1,14 @@
 using Godot;
 using System;
 
-public partial class Slot : Panel
+public partial class EmptySlot : Panel
 {
+	
 	public override void _GuiInput(InputEvent @event)
 	{
 		if (@event is InputEventMouseButton mb && mb.ButtonIndex == MouseButton.Left && mb.Pressed)
 		{
-			GameManager.Instance.SummonInThisSlot(this);
+			GameManager.Instance.TrySummonInThisSlot(this);
 		}
 	}
 }

@@ -51,7 +51,6 @@ offset_right = 1920.0
 offset_bottom = 752.0
 grow_horizontal = 1
 grow_vertical = 1
-_slots = [NodePath("Slot"), NodePath("Slot2"), NodePath("Slot3"), NodePath("Slot4"), NodePath("Slot5"), null, null, null, null, null]
 
 [node name="Deck" type="VBoxContainer" parent="AspectRatioContainer" unique_id=1225680526 groups=["P2"]]
 layout_mode = 0

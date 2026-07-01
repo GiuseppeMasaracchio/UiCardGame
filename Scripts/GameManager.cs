@@ -54,8 +54,12 @@ public partial class GameManager : Node2D
 		if (Input.IsPhysicalKeyPressed(Key.A))
 		{
 			//Test summon P2
-			((Card)_p2Hand.GetChild(0)).ShowBack(false);
-			_p2Slots.SwapSlotWithCard(testIndex,_p2Hand.GetChild(0) as Card);
+			var testCard = _p2Hand.GetChild(0) as Card;
+			
+			testCard.SetPosition(Vector2.Zero);
+			testCard.ShowBack(false);
+			testCard.Reparent(_p2Slots.GetChildren()[testIndex], false);
+			
 			testIndex++;
 		}
 	}
@@ -112,34 +116,25 @@ public partial class GameManager : Node2D
 			_communicationLabel.UpdateText("Ancora " + (_selectedCard.sacrificesNeeded - removedQueue.Count).ToString() + " sacrifici", false);
 	}
 
-
-	public void SummonInThisSlot(Slot s)
+	public void TrySummonInThisSlot(EmptySlot s)
 	{
-		if (_selectedCard == null) return;
-		if (_selectedCard.sacrificesNeeded != removedQueue.Count) return;
+		if (_selectedCard == null) return; //se non c'è la carta
+		if(_selectedCard.sacrificesNeeded != removedQueue.Count) return; //se non si sono sacrificate abbastanza carte
+		if (s.GetParent().GetGroups()[0] != _selectedCard.GetGroups()[0]) return; //Se non è dello stesso gruppo
 		
-		//Nascondere il resto delle carte in mano per evidenziare la carta selezionata P1
-		if (s.GetParent() == _p1Slots)
-		{
-			_p1Slots.SwapSlotWithCard(s.GetIndex(), _selectedCard);
-			_p1Hand.ShowHand(true);
-		}
-
-		//Nascondere il resto delle carte in mano per evidenziare la carta selezionata P2
-		if (s.GetParent() == _p2Slots)
-		{
-			_p2Slots.SwapSlotWithCard(s.GetIndex(), _selectedCard);
-			_p2Hand.ShowHand(true);
-		}
-		
-		//Aggiunta della carta selezionata alla board
+		//Carta reparentata allo slot
+		_selectedCard.SetPosition(Vector2.Zero);
+		_selectedCard.Reparent(s, false);
 		_selectedCard.UpdateStatus(CardStates.onBoard);
-		_selectedCard = null; 
 		
-		//Liberare la queue per altre evocazioni
+		//Ri-mostra la mano
+		if(_selectedCard.IsInGroup("P1")) _p1Hand.ShowHand(true);
+		if(_selectedCard.IsInGroup("P2")) _p2Hand.ShowHand(true);
+		
+		//Liberare le variabili per una nuova evocazione
+		_selectedCard = null;
 		removedQueue.Clear();
 	}
-	
 	
 	public void SacrificeThisCreature(Card c)
 	{
@@ -151,21 +146,16 @@ public partial class GameManager : Node2D
 		else _communicationLabel.UpdateText("Seleziona lo slot", true);
 	}
 #endregion
-	
-	private void RemoveCard(Card c)
+	public void RemoveCard(Card c)
 	{
-		if(c.isToken) c.QueueFree();
+		if (c.isToken)
+		{
+			c.QueueFree();
+			return;
+		}
 		
-		if(c.IsInGroup("P1"))
-		{
-			_p1Slots.SwapCardWithSlot(c.GetIndex());
-			_p1RemovedDeck.AddToDeck(c);
-		}
-		if (c.IsInGroup("P2"))
-		{
-			_p2Slots.SwapCardWithSlot(c.GetIndex());
-			_p2RemovedDeck.AddToDeck(c);
-		}
+		if(c.IsInGroup("P1")) _p1RemovedDeck.AddToDeck(c);
+		if(c.IsInGroup("P2")) _p2RemovedDeck.AddToDeck(c);
 	}
 
 	
@@ -202,8 +192,8 @@ public partial class GameManager : Node2D
 		//Ri-aggiunta delle carte sacrificate
 		foreach (KeyValuePair<Card, int> kvp in removedQueue)
 		{
-			if(kvp.Key.IsInGroup("P1")) _p1Slots.SwapSlotWithCard(kvp.Value, kvp.Key);
-			if (kvp.Key.IsInGroup("P2")) _p2Slots.SwapSlotWithCard(kvp.Value, kvp.Key);
+			if(kvp.Key.IsInGroup("P1")) kvp.Key.Reparent(_p1Slots.GetChildren()[kvp.Value], false);
+			if (kvp.Key.IsInGroup("P2")) kvp.Key.Reparent(_p2Slots.GetChildren()[kvp.Value], false);
 		}
 
 		//Ri-mostra la mano
@@ -252,11 +242,13 @@ public partial class GameManager : Node2D
 
 		for (int i = 0; i < 5; i++)
 		{
-			attacker = (activePlayer == 1) ? _p1Slots?.GetChild(i) as Card : _p2Slots?.GetChild(i) as Card;
-			defender = (activePlayer == 1) ? _p2Slots?.GetChild(i) as Card : _p1Slots?.GetChild(i) as Card;
+			attacker = (activePlayer == 1) ? _p1Slots?.GetChildren()[i].GetChildOrNull<Card>(0) : _p2Slots?.GetChildren()[i].GetChildOrNull<Card>(0);
+			defender = (activePlayer == 1) ? _p2Slots?.GetChildren()[i].GetChildOrNull<Card>(0) : _p1Slots?.GetChildren()[i].GetChildOrNull<Card>(0);
 
 			//Se manca la carta passa avanti
 			if (attacker == null) continue;
+			
+			//TO DO: Scelta della carta d'attaccare
 
 			if (defender != null)
 			{
