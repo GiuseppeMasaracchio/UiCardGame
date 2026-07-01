@@ -54,12 +54,18 @@ public partial class GameManager : Node2D
 			//Test summon P2
 			var testCard = _p2Hand.GetChild(0) as Card;
 			
-			testCard.SetPosition(Vector2.Zero);
-			testCard.ShowBack(false);
-			testCard.Reparent(_p2Slots.GetChildren()[testIndex], false);
+			testCard?.SetPosition(Vector2.Zero);
+			testCard?.ShowBack(false);
+			testCard?.Reparent(_p2Slots.GetChildren()[testIndex], false);
 			
 			testIndex++;
 		}
+
+		if (Input.IsPhysicalKeyPressed(Key.S))
+		{
+			_p2Deck.TakeFirst().Reparent(_p2Hand);
+		}
+		
 	}
 	
 
@@ -75,7 +81,8 @@ public partial class GameManager : Node2D
 			
 			case CardStates.onBoard:
 				if(_selectedCard == null) c.ActivateEffects();
-				if (_selectedCard != null && _selectedCard.sacrificesNeeded > 0) SacrificeThisCreature(c);
+				if (_selectedCard != null 
+				    && _selectedCard.sacrificesNeeded > 0) SacrificeThisCreature(c);
 				break;
 		}
 	}
@@ -118,7 +125,7 @@ public partial class GameManager : Node2D
 	{
 		if (_selectedCard == null) return; //se non c'è la carta
 		if(_selectedCard.sacrificesNeeded != removedQueue.Count) return; //se non si sono sacrificate abbastanza carte
-		if (s.GetParent().GetGroups()[0] != _selectedCard.GetGroups()[0]) return; //Se non è dello stesso gruppo
+		if (s.GetParent().GetGroups()[0] != _selectedCard.GetGroups()[0]) return; //Se la carta o lo slot non sono suoi
 		
 		//Carta reparentata allo slot
 		_selectedCard.SetPosition(Vector2.Zero);
@@ -140,7 +147,7 @@ public partial class GameManager : Node2D
 		RemoveCard(c);
 		
 		if(_selectedCard.sacrificesNeeded - removedQueue.Count > 0)
-			_communicationLabel.UpdateText("Ancora " + (_selectedCard.sacrificesNeeded - removedQueue.Count).ToString() + " sacrifici", false);
+			_communicationLabel.UpdateText("Ancora " + (_selectedCard.sacrificesNeeded - removedQueue.Count) + " sacrifici", false);
 		else _communicationLabel.UpdateText("Seleziona lo slot", true);
 	}
 #endregion
@@ -159,7 +166,7 @@ public partial class GameManager : Node2D
 	
 	public void OnDeckClick(Deck deck)
 	{
-		if (hasDrawn) return;
+		//if (hasDrawn) return;
 		
 		DrawFromThisDeck(deck);
 		
@@ -235,14 +242,16 @@ public partial class GameManager : Node2D
 	public void Battle()
 	{
 		int playerToAttack =  (activePlayer == 1) ? 2 : 1;
-		Godot.Collections.Array<Node> attackerSlots, defenderSlots;
+		Godot.Collections.Array<Node> attackerSlots = null, defenderSlots = null;
+		Card attacker = null, defender = null;
+		
 		attackerSlots = (activePlayer == 1) ? _p1Slots.GetChildren() : _p2Slots.GetChildren();
 		defenderSlots = (activePlayer == 1) ? _p2Slots.GetChildren() : _p1Slots.GetChildren();
 
 		for (int i = 0; i < 5; i++)
 		{
-			Card attacker = attackerSlots[i].GetChildOrNull<Card>(0);
-			Card defender = defenderSlots[i].GetChildOrNull<Card>(0);
+			attacker = attackerSlots[i].GetChildOrNull<Card>(0);
+			defender = defenderSlots[^(i+1)].GetChildOrNull<Card>(0);
 
 			if (attacker == null) continue;
 			
@@ -258,7 +267,7 @@ public partial class GameManager : Node2D
 				continue;
 			}
 			
-			defender.UpdateStats(new Vector2(defender.GetAttack(), defender.GetHealth() - attacker.GetAttack()) );
+			defender.UpdateStats(defender.GetAttack(), defender.GetHealth() - attacker.GetAttack() );
 		}
 	}
 

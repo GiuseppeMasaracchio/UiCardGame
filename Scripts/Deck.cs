@@ -58,11 +58,11 @@ public partial class Deck : Control
 		return temp;
 	}
 
-	public Card GenerateCard(string name, Vector2 stats, int sacrifices, string group)
+	public Card GenerateCard(string name, int attack, int health, int sacrifices, string group)
 	{
 		tempCard = _cardScene.Instantiate<Card>();
 		tempCard.UpdateName(name);
-		tempCard.UpdateStats(stats);
+		tempCard.UpdateStats(attack, health);
 		tempCard.sacrificesNeeded = sacrifices;
 		tempCard.AddToGroup(group);
 		
@@ -79,7 +79,7 @@ public partial class Deck : Control
 			if (IsInGroup("P1")) playerGroup = "P1";
 			if(IsInGroup("P2"))  playerGroup = "P2";
 			
-			 tempCard = GenerateCard("Token", Vector2.Down, 0, playerGroup);
+			 tempCard = GenerateCard("Token", 0, 1, 0, playerGroup);
 			 tempCard.isToken = true;
 			 
 			AddToDeck(tempCard);
@@ -92,8 +92,8 @@ public partial class Deck : Control
 		{
 			for (int k = 0; k <= 1; k++)
 			{
-				if (i == 0) tempCard = GenerateCard("Lvl " + i, Vector2.Down, i, GetGroups()[0]);
-				else tempCard = GenerateCard("Lvl " + i, Vector2.One * i, i, GetGroups()[0]);
+				if (i == 0) tempCard = GenerateCard("Lvl " + i, 0, 1, i, GetGroups()[0]);
+				else tempCard = GenerateCard("Lvl " + i, i, i, i, GetGroups()[0]);
 				
 				AddToDeck(tempCard);
 			}

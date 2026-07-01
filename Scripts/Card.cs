@@ -52,9 +52,9 @@ public partial class Card : Control
 		_nameLabel.Text = newName;
 	}
 
-	public void UpdateStats(Vector2 newStats)
+	public void UpdateStats(int attack, int health)
 	{
-		stats = newStats;
+		stats = new Vector2(attack, health);
 
 		_attackLabel.Text = stats.X.ToString();
 		_healthLabel.Text = stats.Y.ToString();
