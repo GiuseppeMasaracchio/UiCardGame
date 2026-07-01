@@ -16,8 +16,6 @@ public partial class GameManager : Node2D
 	private Card _selectedCard;
 	private Dictionary<Card, int> removedQueue = new Dictionary<Card, int>();
 
-	private Godot.Collections.Array<int> attackers, defenders;
-
 
 	private int activePlayer = 1;
 	private bool isStartingTurn = true;
@@ -234,37 +232,35 @@ public partial class GameManager : Node2D
 		hasDrawn = false;
 	}
 	
-
 	public void Battle()
 	{
-		int playerToAttack = (activePlayer == 1) ? 2 : 1;
-		Card attacker, defender;
+		int playerToAttack =  (activePlayer == 1) ? 2 : 1;
+		Godot.Collections.Array<Node> attackerSlots, defenderSlots;
+		attackerSlots = (activePlayer == 1) ? _p1Slots.GetChildren() : _p2Slots.GetChildren();
+		defenderSlots = (activePlayer == 1) ? _p2Slots.GetChildren() : _p1Slots.GetChildren();
 
 		for (int i = 0; i < 5; i++)
 		{
-			attacker = (activePlayer == 1) ? _p1Slots?.GetChildren()[i].GetChildOrNull<Card>(0) : _p2Slots?.GetChildren()[i].GetChildOrNull<Card>(0);
-			defender = (activePlayer == 1) ? _p2Slots?.GetChildren()[i].GetChildOrNull<Card>(0) : _p1Slots?.GetChildren()[i].GetChildOrNull<Card>(0);
+			Card attacker = attackerSlots[i].GetChildOrNull<Card>(0);
+			Card defender = defenderSlots[i].GetChildOrNull<Card>(0);
 
-			//Se manca la carta passa avanti
 			if (attacker == null) continue;
 			
-			//TO DO: Scelta della carta d'attaccare
-
-			if (defender != null)
+			if(defender == null)
 			{
-				//Combattimento effettivo
-				if (defender.GetHealth() - attacker.GetAttack() > 0)
-				{
-					Vector2 newStats = new Vector2(defender.GetAttack(), defender.GetHealth() - attacker.GetAttack());
-					defender.UpdateStats(newStats);
-				}
-				else RemoveCard(defender);
+				_healthbar.AttackPlayer(playerToAttack, attacker.GetAttack());
+				continue;
 			}
-			//Go face
-			else _healthbar.AttackPlayer(playerToAttack, attacker.GetAttack());
+
+			if (defender.GetHealth() - attacker.GetAttack() <= 0)
+			{
+				RemoveCard(defender);
+				continue;
+			}
+			
+			defender.UpdateStats(new Vector2(defender.GetAttack(), defender.GetHealth() - attacker.GetAttack()) );
 		}
 	}
-	
 
 
 #endregion
