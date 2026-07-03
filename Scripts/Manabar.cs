@@ -11,14 +11,20 @@ public partial class Manabar : Control
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		GameManager.Instance.InitManabar(this);
+		//GameManager.Instance.InitManabar(this);
 	}
 	
-	public void AddMana()
+	public void AddEmptyMana()
 	{
 		_bars[mana].SetVisible(true);
 		if(mana <= 4) mana++;
 		_label.Text = mana.ToString();
+	}
+
+	public void RefillMana()
+	{
+		foreach (Panel panel in _bars)
+			panel.Modulate = Colors.Aqua;
 	}
 
 	public void RemoveMana()

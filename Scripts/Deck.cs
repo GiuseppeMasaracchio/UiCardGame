@@ -15,8 +15,8 @@ public partial class Deck : Control
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Ready()
 	{
-		InitTokensDeck();
-		GameManager.Instance.InitDecks(this);
+		//InitTokensDeck();
+		//GameManager.Instance.InitDecks(this);
 	}
 
 	public override void _GuiInput(InputEvent @event)
@@ -53,6 +53,8 @@ public partial class Deck : Control
 
 	public Card TakeFirst()
 	{
+		if(_deck.Count == 0) return null;
+		
 		var temp = _deck[0];
 		_deck.RemoveAt(0);
 		return temp;
@@ -69,31 +71,31 @@ public partial class Deck : Control
 		return tempCard;
 	}
 	
-	public void InitTokensDeck()
+	public void InitTokensDeck(string group)
 	{
 		if (!isTokensDeck) return;
 
 		for (int i = 0; i <= 29; i++)
 		{
-			string playerGroup = "";
-			if (IsInGroup("P1")) playerGroup = "P1";
-			if(IsInGroup("P2"))  playerGroup = "P2";
+			// string playerGroup = "";
+			// if (IsInGroup("P1")) playerGroup = "P1";
+			// if(IsInGroup("P2"))  playerGroup = "P2";
 			
-			 tempCard = GenerateCard("Token", 0, 1, 0, playerGroup);
+			 tempCard = GenerateCard("Token", 0, 1, 0, group);
 			 tempCard.isToken = true;
 			 
 			AddToDeck(tempCard);
 		}
 	}
 
-	public void InitTestDeck()
+	public void InitTestDeck(string group)
 	{
 		for (int i = 0; i <= 7; i++)
 		{
 			for (int k = 0; k <= 1; k++)
 			{
-				if (i == 0) tempCard = GenerateCard("Lvl " + i, 0, 1, i, GetGroups()[0]);
-				else tempCard = GenerateCard("Lvl " + i, i, i, i, GetGroups()[0]);
+				if (i == 0) tempCard = GenerateCard("Lvl " + i, 0, 1, i, group);
+				else tempCard = GenerateCard("Lvl " + i, i, i, i, group);
 				
 				AddToDeck(tempCard);
 			}
