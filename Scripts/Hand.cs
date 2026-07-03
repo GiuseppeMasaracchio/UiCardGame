@@ -3,10 +3,42 @@ using System;
 
 public partial class Hand : HBoxContainer
 {
+	Godot.Collections.Array<Card> currentHand;
+	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		GameManager.Instance.InitHand(this);
+	}
+
+	private void ScanHand()
+	{
+		foreach(Node c in GetChildren())
+			currentHand?.Add(c as Card);
+	}
+
+	public Card GetStrongestCard()
+	{
+		ScanHand();
+		
+		Card temp = currentHand[0];
+		for(int i = 1; i < currentHand.Count; i++)
+			if(currentHand[i]?.GetAttack() > temp?.GetAttack())
+				temp = currentHand[i];
+		
+		return temp;
+	}
+
+	public Card GetAnotherCard(Card toRemove)
+	{
+		currentHand.Remove(toRemove);
+		
+		Card temp = currentHand[0];
+		for(int i = 1; i < currentHand.Count; i++)
+			if(currentHand[i].GetAttack() > temp.GetAttack())
+				temp = currentHand[i];
+		
+		return temp;
 	}
 
 	public void CardSelected(Card c)

@@ -13,15 +13,14 @@ public partial class PassButton : Control
 
 	public override void _Ready()
 	{
-		//GameManager.Instance.InitManabar(this);
 	}
 	
 	public override void _GuiInput(InputEvent @event)
 	{
 		if (@event is InputEventMouseButton mb && mb.ButtonIndex == MouseButton.Left && mb.Pressed)
 		{
-			GameManager.Instance.Battle();
-			//GameManager.Instance.EndTurn();
+			//GameManager.Instance.Battle();
+			GameManager.Instance.EndTurn();
 		}
 	}
 

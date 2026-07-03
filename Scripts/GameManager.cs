@@ -17,7 +17,7 @@ public partial class GameManager : Node2D
 	private Dictionary<Card, int> removedQueue = new Dictionary<Card, int>();
 
 
-	private int activePlayer = 1;
+	private int activePlayer = 0;
 	private bool isStartingTurn = true;
 	private bool hasDrawn = false;
 	private Manabar _p1Manabar, _p2Manabar;
@@ -25,7 +25,7 @@ public partial class GameManager : Node2D
 	private CommunicationLabel _communicationLabel;
 
 	private Deck _p1Deck, _p1FusionsDeck, _p1RemovedDeck;
-	private Deck _p2Deck, _p2FusionsDeck, _p2RemovedDeck;
+	private Deck _p2TokensDeck, _p2Deck, _p2FusionsDeck, _p2RemovedDeck;
 	private Hand _p1Hand, _p2Hand;
 	private SlotsContainer _p1Slots, _p2Slots;
 
@@ -67,6 +67,37 @@ public partial class GameManager : Node2D
 		}
 		
 	}
+
+	private void P2Turn()
+	{
+		if(_p2Hand == null) return;
+		if (_p2TokensDeck == null) return;
+		if (_p2Slots == null) return;
+		
+		Card cardToSummon = _p2Hand.GetStrongestCard();
+
+		if (cardToSummon == null) return;
+		
+		if (cardToSummon.sacrificesNeeded - _p2Slots.GetCreaturesCount2() > 1) 
+			cardToSummon = _p2Hand.GetAnotherCard(cardToSummon);
+
+		//Se manca un solo sacrificio prendi ed evoca un token
+		if(cardToSummon.sacrificesNeeded - _p2Slots.GetCreaturesCount2() == 1)
+		{
+			Card temp = _p2TokensDeck.TakeFirst();
+			temp.Reparent(_p2Hand);
+			
+			temp.Reparent(_p2Slots.GetFirstEmptySlot());
+		}
+		
+		//Sacrifica carte
+		for(int i = 0; i < cardToSummon.sacrificesNeeded; i++)
+		{
+			RemoveCard(_p2Slots.GetRandomCreature());
+		}
+
+		cardToSummon.Reparent(_p2Slots.GetFirstEmptySlot());
+	}
 	
 
 	public void OnThisCardClick(Card c)
@@ -81,6 +112,7 @@ public partial class GameManager : Node2D
 			
 			case CardStates.onBoard:
 				if(_selectedCard == null) c.ActivateEffects();
+				
 				if (_selectedCard != null 
 				    && _selectedCard.sacrificesNeeded > 0) SacrificeThisCreature(c);
 				break;
@@ -93,7 +125,7 @@ public partial class GameManager : Node2D
 		//Controllo esistenza dei sacrifici necessari P1
 		if (c.IsInGroup("P1"))
 		{
-			if (c.sacrificesNeeded > _p1Slots.GetCreaturesCount())
+			if (c.sacrificesNeeded > _p1Slots.GetCreaturesCount2())
 			{
 				_communicationLabel.UpdateText("Mancano le creature\nda sacrificare", true);
 				return;
@@ -105,7 +137,7 @@ public partial class GameManager : Node2D
 		//Controllo esistenza dei sacrifici necessari P2
 		if (c.IsInGroup("P2"))
 		{
-			if (c.sacrificesNeeded > _p2Slots.GetCreaturesCount())
+			if (c.sacrificesNeeded > _p2Slots.GetCreaturesCount2())
 			{
 				GD.Print("Mancano le creature da sacrificare", true);
 				return;
@@ -118,7 +150,7 @@ public partial class GameManager : Node2D
 		if (_selectedCard.sacrificesNeeded - removedQueue.Count == 0) 
 			_communicationLabel.UpdateText("Seleziona lo slot per evocare", true);
 		else
-			_communicationLabel.UpdateText("Ancora " + (_selectedCard.sacrificesNeeded - removedQueue.Count).ToString() + " sacrifici", false);
+			_communicationLabel.UpdateText("Ancora " + (_selectedCard.sacrificesNeeded - removedQueue.Count) + " sacrifici", false);
 	}
 
 	public void TrySummonInThisSlot(EmptySlot s)
@@ -143,7 +175,7 @@ public partial class GameManager : Node2D
 	
 	public void SacrificeThisCreature(Card c)
 	{
-		removedQueue.Add(c, c.GetIndex());	//coda nell'eventualità di cancellare l'evocazione
+		removedQueue.Add(c, c.GetParent().GetIndex());	//coda nell'eventualità di cancellare l'evocazione
 		RemoveCard(c);
 		
 		if(_selectedCard.sacrificesNeeded - removedQueue.Count > 0)
@@ -153,12 +185,7 @@ public partial class GameManager : Node2D
 #endregion
 	public void RemoveCard(Card c)
 	{
-		if (c.isToken)
-		{
-			c.QueueFree();
-			return;
-		}
-		
+		if(c.isToken) c.SetVisible(false); //non spunta nel cimitero
 		if(c.IsInGroup("P1")) _p1RemovedDeck.AddToDeck(c);
 		if(c.IsInGroup("P2")) _p2RemovedDeck.AddToDeck(c);
 	}
@@ -166,7 +193,7 @@ public partial class GameManager : Node2D
 	
 	public void OnDeckClick(Deck deck)
 	{
-		//if (hasDrawn) return;
+		if (hasDrawn) return;
 		
 		DrawFromThisDeck(deck);
 		
@@ -197,6 +224,7 @@ public partial class GameManager : Node2D
 		//Ri-aggiunta delle carte sacrificate
 		foreach (KeyValuePair<Card, int> kvp in removedQueue)
 		{
+			if(kvp.Key.isToken) kvp.Key.SetVisible(true);
 			if(kvp.Key.IsInGroup("P1")) kvp.Key.Reparent(_p1Slots.GetChildren()[kvp.Value], false);
 			if (kvp.Key.IsInGroup("P2")) kvp.Key.Reparent(_p2Slots.GetChildren()[kvp.Value], false);
 		}
@@ -206,6 +234,7 @@ public partial class GameManager : Node2D
 		if (_selectedCard.IsInGroup("P2")) _p2Hand.ShowHand(true);
 		
 		_selectedCard = null;
+		removedQueue.Clear();
 		_communicationLabel.UpdateText("", true);
 	}
 	
@@ -214,8 +243,10 @@ public partial class GameManager : Node2D
 	{
 		activePlayer = GD.RandRange(1, 2);
 
-
+		_communicationLabel.UpdateText((activePlayer == 1) ? "Pesca da un mazzo" : "Tocca al Player 2", false);
 		
+		P2Turn();
+		ChangeActivePlayer();
 	}
 	
 	public void EndTurn()
@@ -235,7 +266,7 @@ public partial class GameManager : Node2D
 		if(activePlayer == 1) _p1Manabar.AddMana();
 		else _p2Manabar.AddMana();
 		
-		_communicationLabel.UpdateText("Seleziona il mazzo da cui pescare", false);
+		_communicationLabel?.UpdateText("Pesca da un mazzo", false);
 		hasDrawn = false;
 	}
 	
@@ -251,7 +282,7 @@ public partial class GameManager : Node2D
 		for (int i = 0; i < 5; i++)
 		{
 			attacker = attackerSlots[i].GetChildOrNull<Card>(0);
-			defender = defenderSlots[^(i+1)].GetChildOrNull<Card>(0);
+			defender = defenderSlots[^(i+1)].GetChildOrNull<Card>(0); //Ordine inverso perché la board è specchiata
 
 			if (attacker == null) continue;
 			
@@ -270,8 +301,6 @@ public partial class GameManager : Node2D
 			defender.UpdateStats(defender.GetAttack(), defender.GetHealth() - attacker.GetAttack() );
 		}
 	}
-
-
 #endregion
 
 #region InitMethods
@@ -290,6 +319,7 @@ public partial class GameManager : Node2D
 
 			if (deck.IsInGroup("P2"))
 			{
+				if(deck.isTokensDeck) _p2TokensDeck = deck;
 				if (deck.isDeck)
 				{
 					_p2Deck = deck;
