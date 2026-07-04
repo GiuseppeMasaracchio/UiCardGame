@@ -9,7 +9,7 @@ public partial class SlotsContainer : BoxContainer
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		GameManager.Instance.InitSlotsContainer(this);
+		GameManager.Instance.SetSlotsContainer(this);
 	}
 
 	private void ScanBoard()

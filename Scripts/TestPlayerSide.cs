@@ -1,23 +1,13 @@
 using Godot;
 using System;
 
-public partial class TestPlayerSide : Control
+public partial class TestPlayerSide
 {
 	public Hand _hand;
 	public Deck _deck, _tokensDeck, _removedDeck, _fusionsDeck;
 	public SlotsContainer _slotsContainer;
 	public Manabar _manabar;
 	
-	// Called when the node enters the scene tree for the first time.
-	public override void _Ready()
-	{
-	}
-
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
-	}
-
 	public void PlayTurn()
 	{
 		
@@ -30,7 +20,7 @@ public partial class TestPlayerSide : Control
 			if (_hand == null || _deck == null) return;
 			
 			for(int i = 0; i < 4; i++) //draw starting hand
-				_hand.AddChild(_deck.TakeFirst());
+				AddToHandFromDeck(_deck);
 		}
 
 		if (_manabar == null) return;

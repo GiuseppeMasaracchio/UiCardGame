@@ -8,7 +8,7 @@ public partial class Healthbar : Control
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		GameManager.Instance.InitHealthbar(this);
+		GameManager.Instance.SetHealthbar(this);
 	}
 	
 	public void AttackPlayer(int playerId, int dmg)

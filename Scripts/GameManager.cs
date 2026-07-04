@@ -18,17 +18,12 @@ public partial class GameManager : Node2D
 
 
 	private int activePlayer = 0;
-	private bool isStartingTurn = true;
+	private bool isFirstTurn = true;
 	private bool hasDrawn = false;
-	private Manabar _p1Manabar, _p2Manabar;
 	private Healthbar _healthbar;
 	private CommunicationLabel _communicationLabel;
 
-	private Deck _p1Deck, _p1FusionsDeck, _p1RemovedDeck;
-	private Deck _p2TokensDeck, _p2Deck, _p2FusionsDeck, _p2RemovedDeck;
-	private Hand _p1Hand, _p2Hand;
-	private SlotsContainer _p1Slots, _p2Slots;
-
+	private TestPlayerSide _p1 = new TestPlayerSide(), _p2 = new TestPlayerSide();
 
 	private int testIndex = 0;
 	
@@ -42,6 +37,14 @@ public partial class GameManager : Node2D
 
 	public override void _Process(double delta)
 	{
+		if (isFirstTurn)
+		{
+			if (_p1 == null || _p2 == null) return;
+			_p1.BeginTurn(isFirstTurn);
+			_p2.BeginTurn(isFirstTurn);
+			
+			isFirstTurn = false;
+		}
 	}
 
 	public override void _Input(InputEvent @event)
@@ -52,54 +55,22 @@ public partial class GameManager : Node2D
 		if (Input.IsPhysicalKeyPressed(Key.A))
 		{
 			//Test summon P2
-			var testCard = _p2Hand.GetChild(0) as Card;
+			var testCard = _p2._hand.GetChild(0) as Card;
 			
 			testCard?.SetPosition(Vector2.Zero);
 			testCard?.ShowBack(false);
-			testCard?.Reparent(_p2Slots.GetChildren()[testIndex], false);
+			testCard?.Reparent(_p2._slotsContainer.GetChildren()[testIndex], false);
 			
 			testIndex++;
 		}
 
 		if (Input.IsPhysicalKeyPressed(Key.S))
 		{
-			_p2Deck.TakeFirst().Reparent(_p2Hand);
+			_p2._hand.AddThisCard(_p2._deck.TakeFirst());
 		}
 		
-	}
-
-	private void P2Turn()
-	{
-		if(_p2Hand == null) return;
-		if (_p2TokensDeck == null) return;
-		if (_p2Slots == null) return;
-		
-		Card cardToSummon = _p2Hand.GetStrongestCard();
-
-		if (cardToSummon == null) return;
-		
-		if (cardToSummon.sacrificesNeeded - _p2Slots.GetCreaturesCount2() > 1) 
-			cardToSummon = _p2Hand.GetAnotherCard(cardToSummon);
-
-		//Se manca un solo sacrificio prendi ed evoca un token
-		if(cardToSummon.sacrificesNeeded - _p2Slots.GetCreaturesCount2() == 1)
-		{
-			Card temp = _p2TokensDeck.TakeFirst();
-			temp.Reparent(_p2Hand);
-			
-			temp.Reparent(_p2Slots.GetFirstEmptySlot());
-		}
-		
-		//Sacrifica carte
-		for(int i = 0; i < cardToSummon.sacrificesNeeded; i++)
-		{
-			RemoveCard(_p2Slots.GetRandomCreature());
-		}
-
-		cardToSummon.Reparent(_p2Slots.GetFirstEmptySlot());
 	}
 	
-
 	public void OnThisCardClick(Card c)
 	{
 		if (c.IsInGroup("P2")) return;
@@ -131,8 +102,8 @@ public partial class GameManager : Node2D
 		s.SummonThisCreature(_selectedCard);
 		
 		//Ri-mostra la mano
-		if(_selectedCard.IsInGroup("P1")) _p1Hand.ShowHand(true);
-		if(_selectedCard.IsInGroup("P2")) _p2Hand.ShowHand(true);
+		if(_selectedCard.IsInGroup("P1")) _p1._hand.ShowHand(true);
+		if(_selectedCard.IsInGroup("P2")) _p2._hand.ShowHand(true);
 		
 		//Liberare le variabili per una nuova evocazione
 		_selectedCard = null;
@@ -155,13 +126,13 @@ public partial class GameManager : Node2D
 #region Summoning Mechanic
 	public void SelectCreature(Card c)
 	{
-		if (c.sacrificesNeeded > _p1Slots.GetCreaturesCount2()) //Esci se non ci sono i sacrifici
+		if (c.sacrificesNeeded > _p1._slotsContainer.GetCreaturesCount2()) //Esci se non ci sono i sacrifici
 		{
 			_communicationLabel.UpdateText("Mancano le creature\nda sacrificare", true);
 			return;
 		}
 
-		_p1Hand.HighlightCard(c); 
+		_p1._hand.HighlightCard(c); 
 
 		if (c.sacrificesNeeded - removedQueue.Count == 0) 
 			_communicationLabel.UpdateText("Seleziona lo slot per evocare", true);
@@ -185,8 +156,8 @@ public partial class GameManager : Node2D
 	public void RemoveCard(Card c)
 	{
 		if(c.isToken) c.SetVisible(false); //non spunta nel cimitero
-		if(c.IsInGroup("P1")) _p1RemovedDeck.AddToDeck(c);
-		if(c.IsInGroup("P2")) _p2RemovedDeck.AddToDeck(c);
+		if(c.IsInGroup("P1")) _p1._removedDeck.AddToDeck(c);
+		if(c.IsInGroup("P2")) _p2._removedDeck.AddToDeck(c);
 	}
 	
 	public void DrawFromThisDeck(Deck deck)
@@ -202,8 +173,8 @@ public partial class GameManager : Node2D
 
 		
 		_selectedCard = deck.TakeFirst();
-		if(deck.IsInGroup("P1")) _p1Hand.AddThisCard(_selectedCard);
-		if(deck.IsInGroup("P2")) _p2Hand.AddThisCard(_selectedCard);
+		if(deck.IsInGroup("P1")) _p1._hand.AddThisCard(_selectedCard);
+		if(deck.IsInGroup("P2")) _p2._hand.AddThisCard(_selectedCard);
 		_selectedCard = null;
 	}
 	
@@ -216,13 +187,13 @@ public partial class GameManager : Node2D
 		foreach (KeyValuePair<Card, int> kvp in removedQueue)
 		{
 			if(kvp.Key.isToken) kvp.Key.SetVisible(true);
-			if(kvp.Key.IsInGroup("P1")) kvp.Key.Reparent(_p1Slots.GetChildren()[kvp.Value], false);
-			if (kvp.Key.IsInGroup("P2")) kvp.Key.Reparent(_p2Slots.GetChildren()[kvp.Value], false);
+			if(kvp.Key.IsInGroup("P1")) kvp.Key.Reparent(_p1._slotsContainer.GetChildren()[kvp.Value], false);
+			if (kvp.Key.IsInGroup("P2")) kvp.Key.Reparent(_p2._slotsContainer.GetChildren()[kvp.Value], false);
 		}
 
 		//Ri-mostra la mano
-		if (_selectedCard.IsInGroup("P1")) _p1Hand.ShowHand(true);
-		if (_selectedCard.IsInGroup("P2")) _p2Hand.ShowHand(true);
+		if (_selectedCard.IsInGroup("P1")) _p1._hand.ShowHand(true);
+		if (_selectedCard.IsInGroup("P2")) _p2._hand.ShowHand(true);
 		
 		_selectedCard = null;
 		removedQueue.Clear();
@@ -235,31 +206,19 @@ public partial class GameManager : Node2D
 		activePlayer = GD.RandRange(1, 2);
 
 		_communicationLabel.UpdateText((activePlayer == 1) ? "Pesca da un mazzo" : "Tocca al Player 2", false);
-		
-		P2Turn();
-		//ChangeActivePlayer();
+		if (activePlayer == 1)
+		{
+			_p1.BeginTurn(isFirstTurn);
+		}
 	}
 	
 	public void EndTurn()
 	{
 		if (_selectedCard != null || !hasDrawn) return;
 
-		if(!isStartingTurn)	Battle();
+		if(!isFirstTurn)	Battle();
 
-		//ChangeActivePlayer();
 	}
-
-	// private void ChangeActivePlayer()
-	// {
-	// 	activePlayer = (activePlayer == 1) ? 2 :  1;
-	// 	if (isStartingTurn) isStartingTurn = false;
-	// 	
-	// 	if(activePlayer == 1) _p1Manabar.AddMana();
-	// 	else _p2Manabar.AddMana();
-	// 	
-	// 	_communicationLabel?.UpdateText("Pesca da un mazzo", false);
-	// 	hasDrawn = false;
-	// }
 	
 	public void Battle()
 	{
@@ -267,8 +226,8 @@ public partial class GameManager : Node2D
 		Godot.Collections.Array<Node> attackerSlots = null, defenderSlots = null;
 		Card attacker = null, defender = null;
 		
-		attackerSlots = (activePlayer == 1) ? _p1Slots.GetChildren() : _p2Slots.GetChildren();
-		defenderSlots = (activePlayer == 1) ? _p2Slots.GetChildren() : _p1Slots.GetChildren();
+		attackerSlots = (activePlayer == 1) ? _p1._slotsContainer.GetChildren() : _p2._slotsContainer.GetChildren();
+		defenderSlots = (activePlayer == 1) ? _p2._slotsContainer.GetChildren() : _p1._slotsContainer.GetChildren();
 
 		for (int i = 0; i < 5; i++)
 		{
@@ -295,66 +254,65 @@ public partial class GameManager : Node2D
 #endregion
 
 #region InitMethods
-		public void InitDecks(Deck deck)
+		public void SetDecks(Deck deck)
 		{
 			if (deck.IsInGroup("P1"))
 			{
+				if (deck.isTokensDeck)
+				{
+					deck.InitTokensDeck();
+					_p1._tokensDeck = deck;
+				}
 				if (deck.isDeck)
 				{
-					_p1Deck = deck;
-					_p1Deck.InitTestDeck();
+					deck.InitTestDeck();
+					_p1._deck = deck;
 				}
-				if(deck.isFusionsDeck) _p1FusionsDeck = deck;
-				if (deck.isRemovedDeck) _p1RemovedDeck = deck;
+				if(deck.isFusionsDeck) _p1._fusionsDeck = deck;
+				if (deck.isRemovedDeck) _p1._removedDeck = deck;
 			}
 
 			if (deck.IsInGroup("P2"))
 			{
-				if(deck.isTokensDeck) _p2TokensDeck = deck;
+				if(deck.isTokensDeck)
+				{
+					deck.InitTokensDeck();
+					_p2._tokensDeck = deck;
+				}
 				if (deck.isDeck)
 				{
-					_p2Deck = deck;
-					_p2Deck.InitTestDeck();
+					deck.InitTestDeck();
+					_p2._deck = deck;
 				}
-				if (deck.isFusionsDeck) _p2FusionsDeck = deck;
-				if (deck.isRemovedDeck) _p2RemovedDeck = deck;
+				if (deck.isFusionsDeck) _p2._fusionsDeck = deck;
+				if (deck.isRemovedDeck) _p2._removedDeck = deck;
 			}
 		}
 
-		public void InitSlotsContainer(SlotsContainer s)
+		public void SetSlotsContainer(SlotsContainer s)
 		{
-			if (s.IsInGroup("P1")) _p1Slots = s;
-			if (s.IsInGroup("P2")) _p2Slots = s;
+			if (s.IsInGroup("P1")) _p1._slotsContainer = s;
+			if (s.IsInGroup("P2")) _p2._slotsContainer = s;
 		}
 
-		public void InitHand(Hand h)
+		public void SetHand(Hand h)
 		{
-			if(h.IsInGroup("P1"))
-			{
-				_p1Hand = h;
-				for (int i = 0; i <= 3; i++)
-					DrawFromThisDeck(_p1Deck);
-			}
-			if(h.IsInGroup("P2"))
-			{
-				_p2Hand = h;
-				for (int i = 0; i <= 3; i++)
-					DrawFromThisDeck(_p2Deck);
-			}
+			if(h.IsInGroup("P1")) _p1._hand = h;
+			if(h.IsInGroup("P2")) _p2._hand = h;
 		}
 
-		public void InitManabar(Manabar mb)
+		public void SetManabar(Manabar mb)
 		{
-			if(mb.IsInGroup("P1")) _p1Manabar = mb;
-			if(mb.IsInGroup("P2")) _p2Manabar = mb;
+			if(mb.IsInGroup("P1")) _p1._manabar = mb;
+			if(mb.IsInGroup("P2")) _p2._manabar = mb;
 		}
 
-		public void InitHealthbar(Healthbar hb)
+		public void SetHealthbar(Healthbar hb)
 		{
 			_healthbar = hb;
 		}
 
-		public void InitCommunicationLabel(CommunicationLabel cl)
+		public void SetCommunicationLabel(CommunicationLabel cl)
 		{
 			_communicationLabel = cl;
 		}

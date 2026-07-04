@@ -15,8 +15,7 @@ public partial class Deck : Control
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Ready()
 	{
-		InitTokensDeck();
-		GameManager.Instance.InitDecks(this);
+		GameManager.Instance.SetDecks(this);
 	}
 
 	public override void _GuiInput(InputEvent @event)
@@ -69,15 +68,9 @@ public partial class Deck : Control
 	
 	public void InitTokensDeck()
 	{
-		if (!isTokensDeck) return;
-
 		for (int i = 0; i <= 29; i++)
 		{
-			string playerGroup = "";
-			if (IsInGroup("P1")) playerGroup = "P1";
-			if(IsInGroup("P2"))  playerGroup = "P2";
-			
-			 tempCard = GenerateCard("Token", 0, 1, 0, playerGroup);
+			 tempCard = GenerateCard("Token", 0, 1, 0, GetGroups()[0]);
 			 tempCard.isToken = true;
 			 
 			AddToDeck(tempCard);
