@@ -41,11 +41,7 @@ public partial class GameManager : Node2D
 	{
 		if (isFirstTurn)
 		{
-			if (_p1 == null || _p2 == null) return;
-			_p1.BeginTurn(isFirstTurn);
-			_p2.BeginTurn(isFirstTurn);
 			StartGame();
-			isFirstTurn = false;
 		}
 
 		if (isFirstTurn || activePlayer != 2 || isP2Playing) return;
@@ -102,7 +98,7 @@ public partial class GameManager : Node2D
 	
 	public void OnSlotClick(EmptySlot s)
 	{
-		if (IsInGroup("P2")) return;
+		if (s.IsInGroup("P2")) return;
 		if (_cardToSummon == null) return; //se non c'è la carta
 		if(_cardToSummon.sacrificesNeeded != removedQueue.Count) return; //se non si sono sacrificate abbastanza carte
 		
@@ -119,7 +115,7 @@ public partial class GameManager : Node2D
 
 	public void OnDeckClick(Deck deck)
 	{
-		if (IsInGroup("P2")) return;
+		if (deck.IsInGroup("P2")) return;
 		
 		if (hasDrawn) return;
 		
@@ -133,6 +129,7 @@ public partial class GameManager : Node2D
 #region Summoning Mechanic
 	public void SelectCreatureToSummon(Card c)
 	{
+		//NON SI VERIFICA MAI QUESTA
 		if (c.sacrificesNeeded > _p1._slotsContainer.GetCreaturesCount()) //Esci se non ci sono i sacrifici
 		{
 			_communicationLabel.UpdateText("Mancano le creature\nda sacrificare", true);
@@ -199,14 +196,14 @@ public partial class GameManager : Node2D
 #region TurnMechanics
 	public void StartGame()
 	{
+		if (_p1 == null || _p2 == null) return;
+		_p1.BeginTurn(isFirstTurn);
+		_p2.BeginTurn(isFirstTurn);
+		
 		activePlayer = GD.RandRange(1, 2);
+		if (activePlayer == 1) _communicationLabel.UpdateText("Pesca da un mazzo", true);
 
-		if (activePlayer == 1)
-		{
-			_communicationLabel.UpdateText("Pesca da un mazzo", true);
-			_p1.BeginTurn(isFirstTurn);
-			return;
-		}
+		isFirstTurn = false;
 	}
 	
 	public void EndTurn()

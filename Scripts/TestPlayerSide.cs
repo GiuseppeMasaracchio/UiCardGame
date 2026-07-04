@@ -14,7 +14,7 @@ public partial class TestPlayerSide
 		if(GD.RandRange(0, 1) == 1) _tokensDeck.TakeFirst().GetAdoptedFrom(_hand);
 		else _deck.TakeFirst().GetAdoptedFrom(_hand);
 		
-		var cardsToSummon = _hand.GetOrderedCards();
+		var cardsToSummon = _hand.GetCurrentHand();
 		
 		//Evoca tutte quelle che puoi
 		foreach (var card in cardsToSummon)
