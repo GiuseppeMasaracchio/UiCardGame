@@ -21,6 +21,8 @@ public partial class TestPlayerSide
 			
 			for(int i = 0; i < 4; i++) //draw starting hand
 				AddToHandFromDeck(_deck);
+			
+			return; //Partiamo da 0 mana
 		}
 
 		if (_manabar == null) return;

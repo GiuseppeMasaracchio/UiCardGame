@@ -27,27 +27,6 @@ public partial class Deck : Control
 		}
 	}
 
-	// public void AddToDeck(Card card)
-	// { 
-	// 	if (isRemovedDeck && _deck.Count > 9) return;
-	// 	if (_deck.Count > 7) return;
-	// 	if(isFusionsDeck && _deck.Count > 2) return;
-	//
-	// 	
-	// 	_deck.Add(card);
-	// 	card.UpdateStatus(GameManager.CardStates.inDeck);
-	// 	if(!isRemovedDeck) card.ShowBack(true);
-	// 	
-	// 	if(card.GetParent() != null) card.Reparent(this, false);
-	// 	else AddChild(card);
-	// }
-	//
-
-	// public void RemoveFromDeck(Card card)
-	// {
-	// 	_deck.Remove(card);
-	// }
-
 	public Card TakeFirst()
 	{
 		var temp = cardArray[0];
@@ -68,11 +47,10 @@ public partial class Deck : Control
 	
 	public void InitTokensDeck()
 	{
-		for (int i = 0; i <= 29; i++)
+		for (int i = 0; i < 21; i++)
 		{
 			 tempCard = GenerateCard("Token", 0, 1, 0, GetGroups()[0]);
 			 tempCard.isToken = true;
-			 //tempCard.UpdateStatus(GameManager.CardStates.inDeck);
 			 
 			 cardArray.Add(tempCard);
 			 tempCard.GetAdoptedFrom(this);
@@ -81,14 +59,12 @@ public partial class Deck : Control
 
 	public void InitTestDeck()
 	{
-		for (int i = 0; i <= 7; i++)
+		for (int i = 0; i < 4; i++)
 		{
-			for (int k = 0; k <= 1; k++)
+			for (int k = 0; k < 3; k++)
 			{
 				if (i == 0) tempCard = GenerateCard("Lvl " + i, 0, 1, i, GetGroups()[0]);
 				else tempCard = GenerateCard("Lvl " + i, i, i, i, GetGroups()[0]);
-				
-				//tempCard.UpdateStatus(GameManager.CardStates.inDeck);
 				
 				cardArray.Add(tempCard);
 				tempCard.GetAdoptedFrom(this);

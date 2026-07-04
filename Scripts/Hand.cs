@@ -14,11 +14,15 @@ public partial class Hand : HBoxContainer
 		{
 			if (n.IsInGroup("P1")) ((Card)n).ShowBack(false);
 			currentHand.Add(n as Card);
+			if (currentHand.Count > 4) 
+				AddThemeConstantOverride("separation", 50/(currentHand.Count - 2)); 
 		};
 
 		ChildExitingTree += (Node n) =>
 		{
 			currentHand.Remove(n as Card);
+			if(currentHand.Count < 4) AddThemeConstantOverride("separation", 50);
+			else AddThemeConstantOverride("separation", 50/currentHand.Count); 
 		};
 	}
 	

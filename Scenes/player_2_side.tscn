@@ -40,7 +40,7 @@ offset_right = 32.5
 offset_bottom = 680.0
 scale = Vector2(3, 3)
 
-[node name="SlotsContainer" parent="AspectRatioContainer" unique_id=1921379132 node_paths=PackedStringArray("_slots") groups=["P2"] instance=ExtResource("1_vt33v")]
+[node name="SlotsContainer" parent="AspectRatioContainer" unique_id=1921379132 groups=["P2"] instance=ExtResource("1_vt33v")]
 layout_mode = 0
 anchors_preset = 0
 anchor_top = 0.0
@@ -89,9 +89,9 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_4ersx")
 [node name="RemovedDeck" type="HBoxContainer" parent="AspectRatioContainer" unique_id=2102682003 groups=["P2"]]
 layout_mode = 0
 offset_left = 1885.0
-offset_top = 675.0
+offset_top = 600.0
 offset_right = 2015.0
-offset_bottom = 855.0
+offset_bottom = 780.0
 rotation = 1.5707964
 theme_override_constants/separation = -135
 script = ExtResource("2_ypfgn")

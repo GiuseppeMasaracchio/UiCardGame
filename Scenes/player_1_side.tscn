@@ -77,9 +77,9 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_mwb40")
 [node name="RemovedDeck" type="HBoxContainer" parent="AspectRatioContainer" unique_id=134051216 groups=["P1"]]
 layout_mode = 0
 offset_left = 1885.0
-offset_top = 675.0
+offset_top = 600.0
 offset_right = 2015.0
-offset_bottom = 855.0
+offset_bottom = 780.0
 rotation = 1.5707964
 theme_override_constants/separation = -135
 script = ExtResource("2_dt8a4")
