@@ -14,12 +14,14 @@ public partial class SlotsContainer : BoxContainer
 
 	private void ScanBoard()
 	{
+		
 		foreach(Node n in GetChildren())
 			currentCards.Add(n.GetChildOrNull<Card>(0));
 	}
 
 	public int GetCreaturesCount2()
 	{
+		
 		ScanBoard();
 
 		return currentCards.Count;

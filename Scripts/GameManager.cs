@@ -137,7 +137,7 @@ public partial class GameManager : Node2D
 		if (c.sacrificesNeeded - removedQueue.Count == 0) 
 			_communicationLabel.UpdateText("Seleziona lo slot per evocare", true);
 		else
-			_communicationLabel.UpdateText("Sacrifica " + (_selectedCard.sacrificesNeeded - removedQueue.Count), false);
+			_communicationLabel.UpdateText("Sacrifica " + (c.sacrificesNeeded - removedQueue.Count), false);
 		
 		_selectedCard = c;
 	}
