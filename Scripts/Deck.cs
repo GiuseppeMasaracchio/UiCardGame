@@ -21,8 +21,6 @@ public partial class Deck : Control
 
 	public override void _GuiInput(InputEvent @event)
 	{
-		if (IsInGroup("P2")) return;
-
 		if (@event is InputEventMouseButton mb && mb.Pressed && mb.ButtonIndex == MouseButton.Left ||
 			@event is InputEventScreenTouch st && st.Pressed)
 		{

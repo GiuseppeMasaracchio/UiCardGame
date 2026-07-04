@@ -102,67 +102,33 @@ public partial class GameManager : Node2D
 
 	public void OnThisCardClick(Card c)
 	{
+		if (c.IsInGroup("P2")) return;
+		
 		if (!hasDrawn) return;
 		
 		switch (c.GetCurrentStatus())
 		{
 			case CardStates.inHand:
-				SummonThisCard(c);
+				SelectCreature(c);
 				break;
 			
 			case CardStates.onBoard:
 				if(_selectedCard == null) c.ActivateEffects();
 				
 				if (_selectedCard != null 
-				    && _selectedCard.sacrificesNeeded > 0) SacrificeThisCreature(c);
+				    && _selectedCard.sacrificesNeeded > 0) SacrificeCreature(c);
 				break;
 		}
 	}
 	
-#region Summoning Mechanic
-	public void SummonThisCard(Card c)
+	public void OnSlotClick(EmptySlot s)
 	{
-		//Controllo esistenza dei sacrifici necessari P1
-		if (c.IsInGroup("P1"))
-		{
-			if (c.sacrificesNeeded > _p1Slots.GetCreaturesCount2())
-			{
-				_communicationLabel.UpdateText("Mancano le creature\nda sacrificare", true);
-				return;
-			}
-
-			_p1Hand.CardSelected(c);
-		}
-
-		//Controllo esistenza dei sacrifici necessari P2
-		if (c.IsInGroup("P2"))
-		{
-			if (c.sacrificesNeeded > _p2Slots.GetCreaturesCount2())
-			{
-				GD.Print("Mancano le creature da sacrificare", true);
-				return;
-			}
-
-			_p2Hand.CardSelected(c);
-		}
-
-		_selectedCard = c;
-		if (_selectedCard.sacrificesNeeded - removedQueue.Count == 0) 
-			_communicationLabel.UpdateText("Seleziona lo slot per evocare", true);
-		else
-			_communicationLabel.UpdateText("Ancora " + (_selectedCard.sacrificesNeeded - removedQueue.Count) + " sacrifici", false);
-	}
-
-	public void TrySummonInThisSlot(EmptySlot s)
-	{
+		if (IsInGroup("P2")) return;
 		if (_selectedCard == null) return; //se non c'è la carta
 		if(_selectedCard.sacrificesNeeded != removedQueue.Count) return; //se non si sono sacrificate abbastanza carte
-		if (s.GetParent().GetGroups()[0] != _selectedCard.GetGroups()[0]) return; //Se la carta o lo slot non sono suoi
 		
 		//Carta reparentata allo slot
-		_selectedCard.SetPosition(Vector2.Zero);
-		_selectedCard.Reparent(s, false);
-		_selectedCard.UpdateStatus(CardStates.onBoard);
+		s.SummonThisCreature(_selectedCard);
 		
 		//Ri-mostra la mano
 		if(_selectedCard.IsInGroup("P1")) _p1Hand.ShowHand(true);
@@ -172,8 +138,41 @@ public partial class GameManager : Node2D
 		_selectedCard = null;
 		removedQueue.Clear();
 	}
+
+	public void OnDeckClick(Deck deck)
+	{
+		if (IsInGroup("P2")) return;
+		
+		if (hasDrawn) return;
+		
+		DrawFromThisDeck(deck);
+		
+		_communicationLabel.UpdateText("Seleziona la carta da evocare", true);
+		
+		hasDrawn = true;
+	}
 	
-	public void SacrificeThisCreature(Card c)
+#region Summoning Mechanic
+	public void SelectCreature(Card c)
+	{
+		if (c.sacrificesNeeded > _p1Slots.GetCreaturesCount2()) //Esci se non ci sono i sacrifici
+		{
+			_communicationLabel.UpdateText("Mancano le creature\nda sacrificare", true);
+			return;
+		}
+
+		_p1Hand.HighlightCard(c); 
+
+		if (c.sacrificesNeeded - removedQueue.Count == 0) 
+			_communicationLabel.UpdateText("Seleziona lo slot per evocare", true);
+		else
+			_communicationLabel.UpdateText("Sacrifica " + (_selectedCard.sacrificesNeeded - removedQueue.Count), false);
+		
+		_selectedCard = c;
+	}
+
+	
+	public void SacrificeCreature(Card c)
 	{
 		removedQueue.Add(c, c.GetParent().GetIndex());	//coda nell'eventualità di cancellare l'evocazione
 		RemoveCard(c);
@@ -188,18 +187,6 @@ public partial class GameManager : Node2D
 		if(c.isToken) c.SetVisible(false); //non spunta nel cimitero
 		if(c.IsInGroup("P1")) _p1RemovedDeck.AddToDeck(c);
 		if(c.IsInGroup("P2")) _p2RemovedDeck.AddToDeck(c);
-	}
-
-	
-	public void OnDeckClick(Deck deck)
-	{
-		if (hasDrawn) return;
-		
-		DrawFromThisDeck(deck);
-		
-		_communicationLabel.UpdateText("Seleziona la carta da evocare", true);
-		
-		hasDrawn = true;
 	}
 	
 	public void DrawFromThisDeck(Deck deck)
@@ -246,7 +233,7 @@ public partial class GameManager : Node2D
 		_communicationLabel.UpdateText((activePlayer == 1) ? "Pesca da un mazzo" : "Tocca al Player 2", false);
 		
 		P2Turn();
-		ChangeActivePlayer();
+		//ChangeActivePlayer();
 	}
 	
 	public void EndTurn()
@@ -255,20 +242,20 @@ public partial class GameManager : Node2D
 
 		if(!isStartingTurn)	Battle();
 
-		ChangeActivePlayer();
+		//ChangeActivePlayer();
 	}
 
-	private void ChangeActivePlayer()
-	{
-		activePlayer = (activePlayer == 1) ? 2 :  1;
-		if (isStartingTurn) isStartingTurn = false;
-		
-		if(activePlayer == 1) _p1Manabar.AddMana();
-		else _p2Manabar.AddMana();
-		
-		_communicationLabel?.UpdateText("Pesca da un mazzo", false);
-		hasDrawn = false;
-	}
+	// private void ChangeActivePlayer()
+	// {
+	// 	activePlayer = (activePlayer == 1) ? 2 :  1;
+	// 	if (isStartingTurn) isStartingTurn = false;
+	// 	
+	// 	if(activePlayer == 1) _p1Manabar.AddMana();
+	// 	else _p2Manabar.AddMana();
+	// 	
+	// 	_communicationLabel?.UpdateText("Pesca da un mazzo", false);
+	// 	hasDrawn = false;
+	// }
 	
 	public void Battle()
 	{

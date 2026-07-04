@@ -41,7 +41,7 @@ public partial class Hand : HBoxContainer
 		return temp;
 	}
 
-	public void CardSelected(Card c)
+	public void HighlightCard(Card c)
 	{
 		foreach (Node n in GetChildren())
 		{

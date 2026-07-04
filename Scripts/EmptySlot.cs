@@ -8,7 +8,14 @@ public partial class EmptySlot : Panel
 	{
 		if (@event is InputEventMouseButton mb && mb.ButtonIndex == MouseButton.Left && mb.Pressed)
 		{
-			GameManager.Instance.TrySummonInThisSlot(this);
+			GameManager.Instance.OnSlotClick(this);
 		}
+	}
+
+	public void SummonThisCreature(Card c)
+	{
+		c.SetPosition(Vector2.Zero);
+		c.Reparent(this, false);
+		c.UpdateStatus(GameManager.CardStates.onBoard);
 	}
 }
