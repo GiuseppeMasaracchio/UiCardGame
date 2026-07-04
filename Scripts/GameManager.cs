@@ -13,13 +13,14 @@ public partial class GameManager : Node2D
 		removed
 	}
 
-	private Card _selectedCard;
+	private Card _cardToSummon;
 	private Dictionary<Card, int> removedQueue = new Dictionary<Card, int>();
 
 
 	private int activePlayer = 0;
 	private bool isFirstTurn = true;
 	private bool hasDrawn = false;
+	
 	private Healthbar _healthbar;
 	private CommunicationLabel _communicationLabel;
 
@@ -80,14 +81,14 @@ public partial class GameManager : Node2D
 		switch (c.GetCurrentStatus())
 		{
 			case CardStates.inHand:
-				SelectCreature(c);
+				SelectCreatureToSummon(c);
 				break;
 			
 			case CardStates.onBoard:
-				if(_selectedCard == null) c.ActivateEffects();
+				if(_cardToSummon == null) c.ActivateEffects();
 				
-				if (_selectedCard != null 
-				    && _selectedCard.sacrificesNeeded > 0) SacrificeCreature(c);
+				if (_cardToSummon != null 
+				    && _cardToSummon.sacrificesNeeded > 0) SacrificeCreature(c);
 				break;
 		}
 	}
@@ -95,18 +96,18 @@ public partial class GameManager : Node2D
 	public void OnSlotClick(EmptySlot s)
 	{
 		if (IsInGroup("P2")) return;
-		if (_selectedCard == null) return; //se non c'è la carta
-		if(_selectedCard.sacrificesNeeded != removedQueue.Count) return; //se non si sono sacrificate abbastanza carte
+		if (_cardToSummon == null) return; //se non c'è la carta
+		if(_cardToSummon.sacrificesNeeded != removedQueue.Count) return; //se non si sono sacrificate abbastanza carte
 		
 		//Carta reparentata allo slot
-		s.SummonThisCreature(_selectedCard);
+		s.SummonThisCreature(_cardToSummon);
 		
 		//Ri-mostra la mano
-		if(_selectedCard.IsInGroup("P1")) _p1._hand.ShowHand(true);
-		if(_selectedCard.IsInGroup("P2")) _p2._hand.ShowHand(true);
+		if(_cardToSummon.IsInGroup("P1")) _p1._hand.ShowHand(true);
+		if(_cardToSummon.IsInGroup("P2")) _p2._hand.ShowHand(true);
 		
 		//Liberare le variabili per una nuova evocazione
-		_selectedCard = null;
+		_cardToSummon = null;
 		removedQueue.Clear();
 	}
 
@@ -114,7 +115,7 @@ public partial class GameManager : Node2D
 	{
 		if (IsInGroup("P2")) return;
 		
-		//if (hasDrawn) return;
+		if (hasDrawn) return;
 		
 		DrawFromThisDeck(deck);
 		
@@ -124,7 +125,7 @@ public partial class GameManager : Node2D
 	}
 	
 #region Summoning Mechanic
-	public void SelectCreature(Card c)
+	public void SelectCreatureToSummon(Card c)
 	{
 		if (c.sacrificesNeeded > _p1._slotsContainer.GetCreaturesCount2()) //Esci se non ci sono i sacrifici
 		{
@@ -132,14 +133,14 @@ public partial class GameManager : Node2D
 			return;
 		}
 
-		_p1._hand.HighlightCard(c); 
+		_p1._hand.ShowOnlyThisCard(c); 
 
 		if (c.sacrificesNeeded - removedQueue.Count == 0) 
 			_communicationLabel.UpdateText("Seleziona lo slot per evocare", true);
 		else
 			_communicationLabel.UpdateText("Sacrifica " + (c.sacrificesNeeded - removedQueue.Count), false);
 		
-		_selectedCard = c;
+		_cardToSummon = c;
 	}
 
 	
@@ -147,11 +148,10 @@ public partial class GameManager : Node2D
 	{
 		removedQueue.Add(c, c.GetParent().GetIndex());	//coda nell'eventualità di cancellare l'evocazione
 		
-		if(c.IsInGroup("P1")) c.GetAdoptedFrom(_p1._removedDeck);
-		if(c.IsInGroup("P2")) c.GetAdoptedFrom(_p2._removedDeck);
+		c.GetAdoptedFrom(_p1._removedDeck);
 		
-		if(_selectedCard.sacrificesNeeded - removedQueue.Count > 0)
-			_communicationLabel.UpdateText("Ancora " + (_selectedCard.sacrificesNeeded - removedQueue.Count) + " sacrifici", false);
+		if(_cardToSummon.sacrificesNeeded - removedQueue.Count > 0)
+			_communicationLabel.UpdateText("Ancora " + (_cardToSummon.sacrificesNeeded - removedQueue.Count) + " sacrifici", false);
 		else _communicationLabel.UpdateText("Seleziona lo slot", true);
 	}
 #endregion
@@ -167,30 +167,25 @@ public partial class GameManager : Node2D
 		if (removedQueue.Count > 0) return;
 
 		
-		_selectedCard = deck.TakeFirst();
-		if(deck.IsInGroup("P1")) _selectedCard.GetAdoptedFrom(_p1._hand);
-		if(deck.IsInGroup("P2")) _selectedCard.GetAdoptedFrom(_p2._hand);
-		_selectedCard = null;
+		deck.TakeFirst().GetAdoptedFrom(_p1._hand);
 	}
 	
 
 	public void CancelAction()
 	{
-		if (_selectedCard == null) return;
+		if (_cardToSummon == null) return;
 		
 		//Ri-aggiunta delle carte sacrificate
 		foreach (KeyValuePair<Card, int> kvp in removedQueue)
 		{
 			if(kvp.Key.isToken) kvp.Key.SetVisible(true);
-			if(kvp.Key.IsInGroup("P1")) kvp.Key.Reparent(_p1._slotsContainer.GetChildren()[kvp.Value], false);
-			if (kvp.Key.IsInGroup("P2")) kvp.Key.Reparent(_p2._slotsContainer.GetChildren()[kvp.Value], false);
+			kvp.Key.GetAdoptedFrom(_p1._slotsContainer.GetChildren()[kvp.Value]);
 		}
 
 		//Ri-mostra la mano
-		if (_selectedCard.IsInGroup("P1")) _p1._hand.ShowHand(true);
-		if (_selectedCard.IsInGroup("P2")) _p2._hand.ShowHand(true);
+		_p1._hand.ShowHand(true);
 		
-		_selectedCard = null;
+		_cardToSummon = null;
 		removedQueue.Clear();
 		_communicationLabel.UpdateText("", true);
 	}
@@ -209,7 +204,7 @@ public partial class GameManager : Node2D
 	
 	public void EndTurn()
 	{
-		if (_selectedCard != null || !hasDrawn) return;
+		if (_cardToSummon != null || !hasDrawn) return;
 
 		if(!isFirstTurn)	Battle();
 

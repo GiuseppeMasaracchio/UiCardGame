@@ -91,8 +91,16 @@ public partial class Card : Control
 		{
 			Deck deck =  toBeParent as Deck;
 			
-			if(!deck.isRemovedDeck) UpdateStatus(GameManager.CardStates.inDeck);
-			else UpdateStatus(GameManager.CardStates.removed);
+			if(!deck.isRemovedDeck)
+			{
+				UpdateStatus(GameManager.CardStates.inDeck);
+				ShowBack(true);
+			}
+			else
+			{
+				if(isToken) SetVisible(false);
+				UpdateStatus(GameManager.CardStates.removed);
+			}
 		}
 		
 		SetPosition(Vector2.Zero);

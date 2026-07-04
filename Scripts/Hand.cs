@@ -57,7 +57,7 @@ public partial class Hand : HBoxContainer
 		return temp;
 	}
 
-	public void HighlightCard(Card c)
+	public void ShowOnlyThisCard(Card c)
 	{
 		foreach (Node n in GetChildren())
 		{
@@ -72,15 +72,4 @@ public partial class Hand : HBoxContainer
 		foreach (Node n in GetChildren())
 			((Control)n).SetVisible(b);
 	}
-	
-	
-
-	// public void AddThisCard(Card c)
-	// {
-	// 	c.SetPosition(Vector2.Zero);
-	// 	c.UpdateStatus(GameManager.CardStates.inHand);
-	// 	c.Reparent(this, false);
-	// 	if(IsInGroup("P1")) c.ShowBack(false);
-	// }
-
 }
