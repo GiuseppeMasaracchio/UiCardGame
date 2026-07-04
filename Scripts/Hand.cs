@@ -57,12 +57,12 @@ public partial class Hand : HBoxContainer
 			((Control)n).SetVisible(b);
 	}
 
-	public void AddThisCard(Card c)
-	{
-		c.SetPosition(Vector2.Zero);
-		c.UpdateStatus(GameManager.CardStates.inHand);
-		c.Reparent(this, false);
-		if(IsInGroup("P1")) c.ShowBack(false);
-	}
+	// public void AddThisCard(Card c)
+	// {
+	// 	c.SetPosition(Vector2.Zero);
+	// 	c.UpdateStatus(GameManager.CardStates.inHand);
+	// 	c.Reparent(this, false);
+	// 	if(IsInGroup("P1")) c.ShowBack(false);
+	// }
 
 }
