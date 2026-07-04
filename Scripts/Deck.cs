@@ -6,7 +6,7 @@ using Godot.NativeInterop;
 //TO DO: cambiare il tipo da Control a VboxContainer con distanza dei figli -10
 public partial class Deck : Control
 {
-	public Godot.Collections.Array<Card> _deck = new Godot.Collections.Array<Card>();
+	public Godot.Collections.Array<Card> cardArray = new Godot.Collections.Array<Card>();
 
 	[Export] public bool isDeck, isTokensDeck, isRemovedDeck, isFusionsDeck;
 	[Export] public PackedScene _cardScene;
@@ -50,8 +50,8 @@ public partial class Deck : Control
 
 	public Card TakeFirst()
 	{
-		var temp = _deck[0];
-		_deck.RemoveAt(0);
+		var temp = cardArray[0];
+		cardArray.RemoveAt(0);
 		return temp;
 	}
 
@@ -72,10 +72,10 @@ public partial class Deck : Control
 		{
 			 tempCard = GenerateCard("Token", 0, 1, 0, GetGroups()[0]);
 			 tempCard.isToken = true;
+			 //tempCard.UpdateStatus(GameManager.CardStates.inDeck);
 			 
-			 _deck.Add(tempCard);
+			 cardArray.Add(tempCard);
 			 tempCard.GetAdoptedFrom(this);
-			//AddToDeck(tempCard);
 		}
 	}
 
@@ -88,11 +88,12 @@ public partial class Deck : Control
 				if (i == 0) tempCard = GenerateCard("Lvl " + i, 0, 1, i, GetGroups()[0]);
 				else tempCard = GenerateCard("Lvl " + i, i, i, i, GetGroups()[0]);
 				
-				_deck.Add(tempCard);
+				//tempCard.UpdateStatus(GameManager.CardStates.inDeck);
+				
+				cardArray.Add(tempCard);
 				tempCard.GetAdoptedFrom(this);
-				//AddToDeck(tempCard);
 			}
 		}
-		_deck.Shuffle();
+		cardArray.Shuffle();
 	}
 }

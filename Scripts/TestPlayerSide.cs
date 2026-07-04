@@ -31,19 +31,12 @@ public partial class TestPlayerSide
 	public void AddToHandFromDeck(Deck d)
 	{
 		if (d.isRemovedDeck) return;
-		if (d._deck.Count == 0)
+		if (d.cardArray.Count == 0)
 		{
 			GD.Print("Non ci sono carte nel mazzo");
 			return;
 		}
 
-		_hand.AddThisCard(d.TakeFirst());
-	}
-
-	public void RemoveCard(Card c)
-	{
-		if(c.isToken) c.SetVisible(false);
-		c.SetPosition(Vector2.Zero);
-		c.Reparent(_removedDeck, false);
+		d.TakeFirst().GetAdoptedFrom(_hand);
 	}
 }

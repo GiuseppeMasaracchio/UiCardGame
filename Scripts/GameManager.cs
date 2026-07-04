@@ -66,7 +66,7 @@ public partial class GameManager : Node2D
 
 		if (Input.IsPhysicalKeyPressed(Key.S))
 		{
-			_p2._hand.AddThisCard(_p2._deck.TakeFirst());
+			_p2._deck.TakeFirst().GetAdoptedFrom(_p2._hand);
 		}
 		
 	}
@@ -146,24 +146,19 @@ public partial class GameManager : Node2D
 	public void SacrificeCreature(Card c)
 	{
 		removedQueue.Add(c, c.GetParent().GetIndex());	//coda nell'eventualità di cancellare l'evocazione
-		RemoveCard(c);
+		
+		if(c.IsInGroup("P1")) c.GetAdoptedFrom(_p1._removedDeck);
+		if(c.IsInGroup("P2")) c.GetAdoptedFrom(_p2._removedDeck);
 		
 		if(_selectedCard.sacrificesNeeded - removedQueue.Count > 0)
 			_communicationLabel.UpdateText("Ancora " + (_selectedCard.sacrificesNeeded - removedQueue.Count) + " sacrifici", false);
 		else _communicationLabel.UpdateText("Seleziona lo slot", true);
 	}
 #endregion
-	public void RemoveCard(Card c)
-	{
-		if(c.isToken) c.SetVisible(false); //non spunta nel cimitero
-		if(c.IsInGroup("P1")) _p1._removedDeck.AddToDeck(c);
-		if(c.IsInGroup("P2")) _p2._removedDeck.AddToDeck(c);
-	}
-	
 	public void DrawFromThisDeck(Deck deck)
 	{
 		if (deck.isRemovedDeck) return;
-		if (deck._deck.Count <= 0)
+		if (deck.cardArray.Count <= 0)
 		{
 			_communicationLabel.UpdateText("Non ci sono carte nel mazzo", true);
 			return;
@@ -173,8 +168,8 @@ public partial class GameManager : Node2D
 
 		
 		_selectedCard = deck.TakeFirst();
-		if(deck.IsInGroup("P1")) _p1._hand.AddThisCard(_selectedCard);
-		if(deck.IsInGroup("P2")) _p2._hand.AddThisCard(_selectedCard);
+		if(deck.IsInGroup("P1")) _selectedCard.GetAdoptedFrom(_p1._hand);
+		if(deck.IsInGroup("P2")) _selectedCard.GetAdoptedFrom(_p2._hand);
 		_selectedCard = null;
 	}
 	
@@ -244,7 +239,8 @@ public partial class GameManager : Node2D
 
 			if (defender.GetHealth() - attacker.GetAttack() <= 0)
 			{
-				RemoveCard(defender);
+				if(defender.IsInGroup("P1")) defender.GetAdoptedFrom(_p1._removedDeck);
+				if(defender.IsInGroup("P2")) defender.GetAdoptedFrom(_p2._removedDeck);
 				continue;
 			}
 			

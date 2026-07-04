@@ -3,13 +3,25 @@ using System;
 
 public partial class Hand : HBoxContainer
 {
-	Godot.Collections.Array<Card> currentHand;
+	Godot.Collections.Array<Card> currentHand = new Godot.Collections.Array<Card>();
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		GameManager.Instance.SetHand(this);
+
+		ChildEnteredTree += (Node n) =>
+		{
+			if (n.IsInGroup("P1")) ((Card)n).ShowBack(false);
+			currentHand.Add(n as Card);
+		};
+
+		ChildExitingTree += (Node n) =>
+		{
+			currentHand.Remove(n as Card);
+		};
 	}
+	
 
 	private void ScanHand()
 	{
@@ -56,6 +68,8 @@ public partial class Hand : HBoxContainer
 		foreach (Node n in GetChildren())
 			((Control)n).SetVisible(b);
 	}
+	
+	
 
 	// public void AddThisCard(Card c)
 	// {

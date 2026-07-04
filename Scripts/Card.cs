@@ -80,13 +80,25 @@ public partial class Card : Control
 		_cardBack.SetVisible(b);
 	}
 
-	public void GetAdoptedFrom<T>(T whatever)
+	public void GetAdoptedFrom<T>(T toBeParent)
 	{
-		if (whatever is not Node) return;
-		Node temp = whatever as Node;
+		if (toBeParent is not Node) return;
+		
+		
+		if(toBeParent is Hand) UpdateStatus(GameManager.CardStates.inHand);
+		if (toBeParent is EmptySlot) UpdateStatus(GameManager.CardStates.onBoard);
+		if(toBeParent is Deck)
+		{
+			Deck deck =  toBeParent as Deck;
+			
+			if(!deck.isRemovedDeck) UpdateStatus(GameManager.CardStates.inDeck);
+			else UpdateStatus(GameManager.CardStates.removed);
+		}
 		
 		SetPosition(Vector2.Zero);
-		if(GetParent() != null) Reparent(whatever as Node, false); 
+		
+		Node temp = toBeParent as Node;
+		if(GetParent() != null) Reparent(toBeParent as Node, false); 
 		else temp.AddChild(this);
 	}
 
