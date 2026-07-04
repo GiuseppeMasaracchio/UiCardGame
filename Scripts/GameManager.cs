@@ -191,15 +191,19 @@ public partial class GameManager : Node2D
 	
 	public void DrawFromThisDeck(Deck deck)
 	{
-		if (deck._deck.Count <= 0) return;
-		if (removedQueue.Count > 0) return;
 		if (deck.isRemovedDeck) return;
-
-		_selectedCard = deck.TakeFirst();
+		if (deck._deck.Count <= 0)
+		{
+			_communicationLabel.UpdateText("Non ci sono carte nel mazzo", true);
+			return;
+		}
 		
+		if (removedQueue.Count > 0) return;
+
+		
+		_selectedCard = deck.TakeFirst();
 		if(deck.IsInGroup("P1")) _p1Hand.AddThisCard(_selectedCard);
 		if(deck.IsInGroup("P2")) _p2Hand.AddThisCard(_selectedCard);
-
 		_selectedCard = null;
 	}
 	

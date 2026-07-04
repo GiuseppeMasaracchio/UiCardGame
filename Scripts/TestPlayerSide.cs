@@ -18,15 +18,25 @@ public partial class TestPlayerSide : Control
 	{
 	}
 
-	public void SelectCard(Card c)
+	public void PlayTurn()
 	{
-		foreach (Node n in _hand.GetChildren())
-		{
-			if (n.GetIndex() != c?.GetIndex())
-				((Control)n).SetVisible(false);
-		}
+		
 	}
 
+	public void BeginTurn(bool isFirst)
+	{
+		if (isFirst)
+		{
+			if (_hand == null || _deck == null) return;
+			
+			for(int i = 0; i < 4; i++) //draw starting hand
+				_hand.AddChild(_deck.TakeFirst());
+		}
+
+		if (_manabar == null) return;
+		_manabar.AddEmptyMana();
+		_manabar.Refillmana();
+	}
 	
 	public void AddToHandFromDeck(Deck d)
 	{
@@ -37,9 +47,7 @@ public partial class TestPlayerSide : Control
 			return;
 		}
 
-		Card temp = d.TakeFirst();
-		temp.SetPosition(Vector2.Zero);
-		temp.Reparent(_hand, false);
+		_hand.AddThisCard(d.TakeFirst());
 	}
 
 	public void RemoveCard(Card c)

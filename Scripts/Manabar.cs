@@ -14,11 +14,23 @@ public partial class Manabar : Control
 		GameManager.Instance.InitManabar(this);
 	}
 	
-	public void AddMana()
+	public void AddEmptyMana()
 	{
 		_bars[mana].SetVisible(true);
 		if(mana <= 4) mana++;
 		_label.Text = mana.ToString();
+	}
+
+	public void Refillmana()
+	{
+		foreach (Panel b in _bars)
+			b.SetModulate(Colors.Aqua);
+	}
+
+	public void UseMana(int manaUsed)
+	{
+		for (int i = 1; i < manaUsed; i++)
+			_bars[^i].SetModulate(Colors.White);
 	}
 
 	public void RemoveMana()
