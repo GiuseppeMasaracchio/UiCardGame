@@ -18,6 +18,7 @@ public partial class GameManager : Node2D
 
 
 	private int activePlayer = 0;
+	private bool isP2Playing = false;
 	private bool isFirstTurn = true;
 	private bool hasDrawn = false;
 	
@@ -36,18 +37,24 @@ public partial class GameManager : Node2D
 		Input.MouseMode = Input.MouseModeEnum.Confined;
 	}
 
-	public override void _Process(double delta)
+	public override void _PhysicsProcess(double delta)
 	{
 		if (isFirstTurn)
 		{
 			if (_p1 == null || _p2 == null) return;
 			_p1.BeginTurn(isFirstTurn);
 			_p2.BeginTurn(isFirstTurn);
-			
+			StartGame();
 			isFirstTurn = false;
 		}
-	}
 
+		if (isFirstTurn || activePlayer != 2 || isP2Playing) return;
+		_communicationLabel.UpdateText("Tocca al player 2", false);
+		_p2.PlayTurn();
+		EndTurn();
+		isP2Playing = true;
+	}
+	
 	public override void _Input(InputEvent @event)
 	{
 		if(Input.IsActionJustPressed("Esc")) GetTree().Quit();
@@ -103,8 +110,7 @@ public partial class GameManager : Node2D
 		s.SummonThisCreature(_cardToSummon);
 		
 		//Ri-mostra la mano
-		if(_cardToSummon.IsInGroup("P1")) _p1._hand.ShowHand(true);
-		if(_cardToSummon.IsInGroup("P2")) _p2._hand.ShowHand(true);
+		_p1._hand.ShowHand(true);
 		
 		//Liberare le variabili per una nuova evocazione
 		_cardToSummon = null;
@@ -127,7 +133,7 @@ public partial class GameManager : Node2D
 #region Summoning Mechanic
 	public void SelectCreatureToSummon(Card c)
 	{
-		if (c.sacrificesNeeded > _p1._slotsContainer.GetCreaturesCount2()) //Esci se non ci sono i sacrifici
+		if (c.sacrificesNeeded > _p1._slotsContainer.GetCreaturesCount()) //Esci se non ci sono i sacrifici
 		{
 			_communicationLabel.UpdateText("Mancano le creature\nda sacrificare", true);
 			return;
@@ -195,10 +201,11 @@ public partial class GameManager : Node2D
 	{
 		activePlayer = GD.RandRange(1, 2);
 
-		_communicationLabel.UpdateText((activePlayer == 1) ? "Pesca da un mazzo" : "Tocca al Player 2", false);
 		if (activePlayer == 1)
 		{
+			_communicationLabel.UpdateText("Pesca da un mazzo", true);
 			_p1.BeginTurn(isFirstTurn);
+			return;
 		}
 	}
 	
@@ -208,6 +215,8 @@ public partial class GameManager : Node2D
 
 		if(!isFirstTurn)	Battle();
 
+		activePlayer = (activePlayer == 1) ? 2 : 1;
+		if(hasDrawn) hasDrawn = false;
 	}
 	
 	public void Battle()

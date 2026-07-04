@@ -10,7 +10,35 @@ public partial class TestPlayerSide
 	
 	public void PlayTurn()
 	{
+		//Pesca random
+		if(GD.RandRange(0, 1) == 1) _tokensDeck.TakeFirst().GetAdoptedFrom(_hand);
+		else _deck.TakeFirst().GetAdoptedFrom(_hand);
 		
+		var cardsToSummon = _hand.GetOrderedCards();
+		
+		//Evoca tutte quelle che puoi
+		foreach (var card in cardsToSummon)
+		{
+			if (card.sacrificesNeeded == 0)
+			{
+				card.ShowBack(false);
+				card.GetAdoptedFrom(_slotsContainer.GetRandomEmptySlot());
+			}
+		}
+		//Sacrifica per evocare roba forte in un posto a caso
+		foreach (var card in cardsToSummon)
+		{
+			if (card.sacrificesNeeded == _slotsContainer.GetCreaturesCount())
+			{
+				for (int i = 1; i < card.sacrificesNeeded; i++)
+				{
+					_slotsContainer.GetRandomCreature().GetAdoptedFrom(_removedDeck);
+				}
+				card.ShowBack(false);
+				card.GetAdoptedFrom(_slotsContainer.GetRandomEmptySlot());
+				break;
+			}
+		}
 	}
 
 	public void BeginTurn(bool isFirst)
@@ -20,7 +48,7 @@ public partial class TestPlayerSide
 			if (_hand == null || _deck == null) return;
 			
 			for(int i = 0; i < 4; i++) //draw starting hand
-				AddToHandFromDeck(_deck);
+				_deck.TakeFirst().GetAdoptedFrom(_hand);
 			
 			return; //Partiamo da 0 mana
 		}
@@ -30,15 +58,4 @@ public partial class TestPlayerSide
 		_manabar.Refillmana();
 	}
 	
-	public void AddToHandFromDeck(Deck d)
-	{
-		if (d.isRemovedDeck) return;
-		if (d.cardArray.Count == 0)
-		{
-			GD.Print("Non ci sono carte nel mazzo");
-			return;
-		}
-
-		d.TakeFirst().GetAdoptedFrom(_hand);
-	}
 }

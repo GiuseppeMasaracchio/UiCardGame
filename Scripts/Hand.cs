@@ -26,35 +26,20 @@ public partial class Hand : HBoxContainer
 		};
 	}
 	
-
-	private void ScanHand()
+	public void OrderCardsByStrenght()
 	{
 		foreach(Node c in GetChildren())
 			currentHand?.Add(c as Card);
-	}
-
-	public Card GetStrongestCard()
-	{
-		ScanHand();
+		if (currentHand == null) return;
 		
-		Card temp = currentHand[0];
+		Card temp;
 		for(int i = 1; i < currentHand.Count; i++)
-			if(currentHand[i]?.GetAttack() > temp?.GetAttack())
-				temp = currentHand[i];
-		
-		return temp;
-	}
-
-	public Card GetAnotherCard(Card toRemove)
-	{
-		currentHand.Remove(toRemove);
-		
-		Card temp = currentHand[0];
-		for(int i = 1; i < currentHand.Count; i++)
-			if(currentHand[i].GetAttack() > temp.GetAttack())
-				temp = currentHand[i];
-		
-		return temp;
+			if(currentHand[i]?.GetAttack() > currentHand[i-1]?.GetAttack())
+			{
+				temp = currentHand[i-1];
+				currentHand[i-1] = currentHand[i];
+				currentHand[i] = temp;
+			}
 	}
 
 	public void ShowOnlyThisCard(Card c)
@@ -66,6 +51,12 @@ public partial class Hand : HBoxContainer
 		}
 	}
 
+	public Godot.Collections.Array<Card> GetOrderedCards()
+	{
+		OrderCardsByStrenght();
+		return currentHand;
+	}
+	
 
 	public void ShowHand(bool b)
 	{

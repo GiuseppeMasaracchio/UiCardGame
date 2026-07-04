@@ -4,7 +4,8 @@ using Godot.Collections;
 
 public partial class SlotsContainer : BoxContainer
 {
-	private Godot.Collections.Array<Card> currentCards = new Godot.Collections.Array<Card>();
+	private Godot.Collections.Array<Card> currentCreatures = new Godot.Collections.Array<Card>();
+	private Godot.Collections.Array<EmptySlot> emptySlots = new Godot.Collections.Array<EmptySlot>();
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -16,32 +17,34 @@ public partial class SlotsContainer : BoxContainer
 	{
 		
 		foreach(Node n in GetChildren())
-			currentCards.Add(n.GetChildOrNull<Card>(0));
+			currentCreatures.Add(n.GetChildOrNull<Card>(0));
 	}
 
-	public int GetCreaturesCount2()
+	public int GetCreaturesCount()
 	{
 		
 		ScanBoard();
 
-		return currentCards.Count;
+		return currentCreatures.Count;
 	}
 
 	public Card GetRandomCreature()
 	{
 		ScanBoard();
 		
-		currentCards.Shuffle();
-		return currentCards[0];
+		currentCreatures.Shuffle();
+		return currentCreatures[0];
 	}
 	
 
-	public EmptySlot GetFirstEmptySlot()
+	public EmptySlot GetRandomEmptySlot()
 	{
 		foreach(Node n in GetChildren())
-			if (n is EmptySlot)
-				return (EmptySlot)n;
+			if (n is EmptySlot) 
+				emptySlots.Add(n as EmptySlot);
+		
+		emptySlots.Shuffle();
 
-		return null;
+		return emptySlots[0];
 	}
 }
