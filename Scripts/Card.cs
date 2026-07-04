@@ -80,6 +80,16 @@ public partial class Card : Control
 		_cardBack.SetVisible(b);
 	}
 
+	public void GetAdoptedFrom<T>(T whatever)
+	{
+		if (whatever is not Node) return;
+		Node temp = whatever as Node;
+		
+		SetPosition(Vector2.Zero);
+		if(GetParent() != null) Reparent(whatever as Node, false); 
+		else temp.AddChild(this);
+	}
+
 	//To do effetti
 	public void ActivateEffects()
 	{
