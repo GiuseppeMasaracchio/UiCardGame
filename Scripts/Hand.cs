@@ -37,7 +37,8 @@ public partial class Hand : HBoxContainer
 
 	public Godot.Collections.Array<Card> GetCurrentHand()
 	{
-		return currentHand;
+		//return currentHand; tornare il riferimento causa errore quando questo è modificato
+		return new Godot.Collections.Array<Card>(currentHand);
 	}
 
 	public void ShowHand(bool b)

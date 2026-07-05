@@ -6,25 +6,33 @@ public partial class SlotsContainer : BoxContainer
 {
 	private Godot.Collections.Array<Card> currentCreatures = new Godot.Collections.Array<Card>();
 	private Godot.Collections.Array<EmptySlot> emptySlots = new Godot.Collections.Array<EmptySlot>();
+	private Godot.Collections.Array<Node> slots;
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		GameManager.Instance.SetSlotsContainer(this);
+		slots = GetChildren();
 	}
 
 	private void ScanBoard()
 	{
+		currentCreatures.Clear();
 		
-		foreach(Node n in GetChildren())
-			currentCreatures.Add(n.GetChildOrNull<Card>(0));
+		for (int i = slots.Count - 1; i >= 0; i--)
+		{
+			if (slots[i].GetChildOrNull<Card>(0) is Card c)
+			{
+				currentCreatures.Add(c);
+			}
+		}
 	}
 
 	public int GetCreaturesCount()
 	{
 		
 		ScanBoard();
-
+		if (currentCreatures == null) return -1;
 		return currentCreatures.Count;
 	}
 
@@ -39,12 +47,16 @@ public partial class SlotsContainer : BoxContainer
 
 	public EmptySlot GetRandomEmptySlot()
 	{
-		foreach(Node n in GetChildren())
-			if (n is EmptySlot) 
-				emptySlots.Add(n as EmptySlot);
+		emptySlots.Clear();
+		
+		for (int i = slots.Count - 1; i >= 0; i--)
+		{
+			if (slots[i] is EmptySlot slot) emptySlots.Add(slot);
+			
+		}
 		
 		emptySlots.Shuffle();
-
+		if (emptySlots.Count == 0) return null; 
 		return emptySlots[0];
 	}
 }

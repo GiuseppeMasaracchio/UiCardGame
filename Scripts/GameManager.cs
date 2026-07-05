@@ -18,7 +18,6 @@ public partial class GameManager : Node2D
 
 
 	private int activePlayer = 0;
-	private bool isP2Playing = false;
 	private bool isFirstTurn = true;
 	private bool hasDrawn = false;
 	
@@ -43,12 +42,6 @@ public partial class GameManager : Node2D
 		{
 			StartGame();
 		}
-
-		if (isFirstTurn || activePlayer != 2 || isP2Playing) return;
-		_communicationLabel.UpdateText("Tocca al player 2", false);
-		_p2.PlayTurn();
-		EndTurn();
-		isP2Playing = true;
 	}
 	
 	public override void _Input(InputEvent @event)
@@ -212,8 +205,15 @@ public partial class GameManager : Node2D
 
 		if(!isFirstTurn)	Battle();
 
-		activePlayer = (activePlayer == 1) ? 2 : 1;
-		if(hasDrawn) hasDrawn = false;
+		if (activePlayer == 1)
+		{
+			activePlayer = 2;
+			_communicationLabel.UpdateText("Tocca al P2", true);
+			_p2.PlayTurn();
+		}
+
+		hasDrawn = false;
+		activePlayer = 1;
 	}
 	
 	public void Battle()
