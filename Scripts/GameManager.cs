@@ -19,6 +19,7 @@ public partial class GameManager : Node2D
 
 	private int activePlayer = 0;
 	private bool isFirstTurn = true;
+	private bool canAttack = false;
 	private bool hasDrawn = false;
 	
 	private Healthbar _healthbar;
@@ -41,6 +42,7 @@ public partial class GameManager : Node2D
 		if (isFirstTurn)
 		{
 			StartGame();
+			isFirstTurn = false;
 		}
 	}
 	
@@ -49,23 +51,22 @@ public partial class GameManager : Node2D
 		if(Input.IsActionJustPressed("Esc")) GetTree().Quit();
 		if(Input.IsActionJustPressed("Right Click")) CancelAction();
 
-		if (Input.IsPhysicalKeyPressed(Key.A))
-		{
-			//Test summon P2
-			var testCard = _p2._hand.GetChild(0) as Card;
-			
-			testCard?.SetPosition(Vector2.Zero);
-			testCard?.ShowBack(false);
-			testCard?.Reparent(_p2._slotsContainer.GetChildren()[testIndex], false);
-			
-			testIndex++;
-		}
-
-		if (Input.IsPhysicalKeyPressed(Key.S))
-		{
-			_p2._deck.TakeFirst().GetAdoptedFrom(_p2._hand);
-		}
-		
+		// if (Input.IsPhysicalKeyPressed(Key.A))
+		// {
+		// 	//Test summon P2
+		// 	var testCard = _p2._hand.GetChild(0) as Card;
+		// 	
+		// 	testCard?.SetPosition(Vector2.Zero);
+		// 	testCard?.ShowBack(false);
+		// 	testCard?.Reparent(_p2._slotsContainer.GetChildren()[testIndex], false);
+		// 	
+		// 	testIndex++;
+		// }
+		//
+		// if (Input.IsPhysicalKeyPressed(Key.S))
+		// {
+		// 	_p2._deck.TakeFirst().GetAdoptedFrom(_p2._hand);
+		// }
 	}
 	
 	public void OnThisCardClick(Card c)
@@ -122,7 +123,6 @@ public partial class GameManager : Node2D
 #region Summoning Mechanic
 	public void SelectCreatureToSummon(Card c)
 	{
-		//NON SI VERIFICA MAI QUESTA
 		if (c.sacrificesNeeded > _p1._slotsContainer.GetCreaturesCount()) //Esci se non ci sono i sacrifici
 		{
 			_communicationLabel.UpdateText("Mancano le creature\nda sacrificare", true);
@@ -161,8 +161,6 @@ public partial class GameManager : Node2D
 		}
 		
 		if (removedQueue.Count > 0) return;
-
-		
 		deck.TakeFirst().GetAdoptedFrom(_p1._hand);
 	}
 	
@@ -177,10 +175,9 @@ public partial class GameManager : Node2D
 			if(kvp.Key.isToken) kvp.Key.SetVisible(true);
 			kvp.Key.GetAdoptedFrom(_p1._slotsContainer.GetChildren()[kvp.Value]);
 		}
-
 		//Ri-mostra la mano
 		_p1._hand.ShowHand(true);
-		
+		//Libera le variabili
 		_cardToSummon = null;
 		removedQueue.Clear();
 		_communicationLabel.UpdateText("", true);
@@ -201,17 +198,23 @@ public partial class GameManager : Node2D
 	
 	public void EndTurn()
 	{
-		if (_cardToSummon != null || !hasDrawn) return;
-
-		if(!isFirstTurn)	Battle();
+		if (!hasDrawn) return;
+		if (_cardToSummon != null) return;
+		
+		if (canAttack) Battle();
+		else canAttack = true;
 
 		if (activePlayer == 1)
 		{
 			activePlayer = 2;
-			_communicationLabel.UpdateText("Tocca al P2", true);
+			_communicationLabel.UpdateText("Tocca al P2", false);
+			_p2.BeginTurn(isFirstTurn);
 			_p2.PlayTurn();
+			_communicationLabel.UpdateText("Il P2 ha passato", true);
 		}
 
+		_communicationLabel.UpdateText("Pesca da un mazzo", true);
+		_p1.BeginTurn(isFirstTurn);
 		hasDrawn = false;
 		activePlayer = 1;
 	}
