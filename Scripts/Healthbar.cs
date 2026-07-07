@@ -11,25 +11,26 @@ public partial class Healthbar : Control
 		GameManager.Instance.SetHealthbar(this);
 	}
 	
-	public void AttackPlayer(int playerId, int dmg)
+	public void AttackPlayer(int playerToAttack, int dmg)
 	{
-		Godot.Collections.Array<Node> bars = (playerId == 1) ? _p1Hp.GetChildren() : _p2Hp.GetChildren();
+		Godot.Collections.Array<Node> bars = (playerToAttack == 1) ? _p1Hp.GetChildren() : _p2Hp.GetChildren();
 		int barsNumber = bars.Count - 1;
 		Node newParent = null;
 
 		for (int i = 0; i < Mathf.Min(dmg, barsNumber); i++)
 		{
-			if(playerId == 1)
+			if(playerToAttack == 1)
 			{
 				((Panel)bars[i]).Modulate = Colors.Red;
 				newParent = _p2Hp;
 			}
-			if(playerId == 2)
+			if(playerToAttack == 2)
 			{
 				((Panel)bars[i]).Modulate = Colors.Blue;
 				newParent = _p1Hp;
 			}
 			bars[i].Reparent(newParent);
 		}
+		if(barsNumber - dmg <= 0) GameManager.Instance.GameOver((playerToAttack == 1) ? "P2" : "P1");
 	}
 }

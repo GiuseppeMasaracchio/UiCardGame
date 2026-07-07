@@ -1,6 +1,8 @@
 using Godot;
 using System;
 using System.Collections.Generic;
+using System.Net.Mime;
+using System.Threading.Tasks;
 
 public partial class GameManager : Node2D
 {
@@ -39,7 +41,8 @@ public partial class GameManager : Node2D
 
 	public override void _PhysicsProcess(double delta)
 	{
-		if (isFirstTurn)
+		//Lo devo mettere qui per evitare roba non ancora inizializzata quando chiamo i metodi
+		if (isFirstTurn) 
 		{
 			StartGame();
 			isFirstTurn = false;
@@ -50,23 +53,6 @@ public partial class GameManager : Node2D
 	{
 		if(Input.IsActionJustPressed("Esc")) GetTree().Quit();
 		if(Input.IsActionJustPressed("Right Click")) CancelAction();
-
-		// if (Input.IsPhysicalKeyPressed(Key.A))
-		// {
-		// 	//Test summon P2
-		// 	var testCard = _p2._hand.GetChild(0) as Card;
-		// 	
-		// 	testCard?.SetPosition(Vector2.Zero);
-		// 	testCard?.ShowBack(false);
-		// 	testCard?.Reparent(_p2._slotsContainer.GetChildren()[testIndex], false);
-		// 	
-		// 	testIndex++;
-		// }
-		//
-		// if (Input.IsPhysicalKeyPressed(Key.S))
-		// {
-		// 	_p2._deck.TakeFirst().GetAdoptedFrom(_p2._hand);
-		// }
 	}
 	
 	public void OnThisCardClick(Card c)
@@ -112,9 +98,7 @@ public partial class GameManager : Node2D
 		if (deck.IsInGroup("P2")) return;
 		
 		if (hasDrawn) return;
-		
 		DrawFromThisDeck(deck);
-		
 		_communicationLabel.UpdateText("Seleziona la carta da evocare", true);
 		
 		hasDrawn = true;
@@ -123,12 +107,14 @@ public partial class GameManager : Node2D
 #region Summoning Mechanic
 	public void SelectCreatureToSummon(Card c)
 	{
-		if (c.sacrificesNeeded > _p1._slotsContainer.GetCreaturesCount()) //Esci se non ci sono i sacrifici
+		//Esci se non ci sono i sacrifici
+		if (c.sacrificesNeeded > _p1._slotsContainer.GetCreaturesCount()) 
 		{
 			_communicationLabel.UpdateText("Mancano le creature\nda sacrificare", true);
 			return;
 		}
 
+		//Evidenzia la carta che stai evocando
 		_p1._hand.ShowOnlyThisCard(c); 
 
 		if (c.sacrificesNeeded - removedQueue.Count == 0) 
@@ -142,7 +128,8 @@ public partial class GameManager : Node2D
 	
 	public void SacrificeCreature(Card c)
 	{
-		removedQueue.Add(c, c.GetParent().GetIndex());	//coda nell'eventualità di cancellare l'evocazione
+		//Coda nell'eventualità di cancellare l'evocazione
+		removedQueue.Add(c, c.GetParent().GetIndex());
 		
 		c.GetAdoptedFrom(_p1._removedDeck);
 		
@@ -181,6 +168,13 @@ public partial class GameManager : Node2D
 		_cardToSummon = null;
 		removedQueue.Clear();
 		_communicationLabel.UpdateText("", true);
+	}
+
+	public async System.Threading.Tasks.Task GameOver(string winnerName)
+	{
+		_communicationLabel.UpdateText(winnerName + " ha vinto!", false);
+		await Task.Delay(1500);
+		GetTree().Quit();
 	}
 	
 #region TurnMechanics
