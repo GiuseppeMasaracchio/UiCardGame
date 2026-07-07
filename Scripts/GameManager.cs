@@ -192,11 +192,19 @@ public partial class GameManager : Node2D
 		
 		activePlayer = GD.RandRange(1, 2);
 		if (activePlayer == 1) _communicationLabel.UpdateText("Pesca da un mazzo", true);
+		else
+		{
+			_communicationLabel.UpdateText("Tocca al P2", false);
+			_p2.BeginTurn(isFirstTurn);
+			_p2.PlayTurn2();
+			Battle();
+			_communicationLabel.UpdateText("Il P2 ha passato", true);
+		}
 
 		isFirstTurn = false;
 	}
 	
-	public void EndTurn()
+	public async void EndTurn()
 	{
 		if (!hasDrawn) return;
 		if (_cardToSummon != null) return;
@@ -209,7 +217,8 @@ public partial class GameManager : Node2D
 			activePlayer = 2;
 			_communicationLabel.UpdateText("Tocca al P2", false);
 			_p2.BeginTurn(isFirstTurn);
-			_p2.PlayTurn();
+			await _p2.PlayTurn2();
+			Battle();
 			_communicationLabel.UpdateText("Il P2 ha passato", true);
 		}
 

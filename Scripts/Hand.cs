@@ -1,5 +1,7 @@
 using Godot;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 
 public partial class Hand : HBoxContainer
 {
@@ -12,7 +14,8 @@ public partial class Hand : HBoxContainer
 
 		ChildEnteredTree += (Node n) =>
 		{
-			if (n.IsInGroup("P1")) ((Card)n).ShowBack(false);
+			//sif (n.IsInGroup("P1")) 
+				((Card)n).ShowBack(false);
 			currentHand.Add(n as Card);
 			if (currentHand.Count > 4) 
 				AddThemeConstantOverride("separation", 50/(currentHand.Count - 2)); 
@@ -35,21 +38,24 @@ public partial class Hand : HBoxContainer
 		}
 	}
 
-	public Godot.Collections.Array<Card> GetCurrentHand()
+	public List<Card> GetCurrentHand()
 	{
 		Card temp;
-		var cardArray = new Godot.Collections.Array<Card>(currentHand);
-		for (int i = 0; i < cardArray.Count - 1; i++)
-		{
-			if (currentHand[i + 1] == null) break;
-			if (currentHand[i + 1].GetAttack() > currentHand[i].GetAttack())
-			{
-				temp = currentHand[i];
-				currentHand[i + 1] = currentHand[i];
-			}
-		}
-		
+		var cardArray = currentHand.ToList();
+		cardArray.Sort((a, b) => b.GetAttack().CompareTo(a.GetAttack()));
 		return cardArray;
+	}
+
+	public Godot.Collections.Array<Card> GetInstantSummonCards()
+	{
+		Godot.Collections.Array<Card> temp = new Godot.Collections.Array<Card>();
+		foreach (Node n in GetChildren())
+		{
+			if(n is Card c && c.sacrificesNeeded == 0)
+				temp.Add(c);
+		}
+
+		return temp;
 	}
 
 	public void ShowHand(bool b)
