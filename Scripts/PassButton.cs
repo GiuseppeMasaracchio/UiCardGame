@@ -7,7 +7,6 @@ public partial class PassButton : Control
 	[Export] private Panel[] _bars;
 	[Export] public Timer _timer;
 
-	//private int timeoutCount = 0;
 	private int currentLastBar;
 	private bool showRemaningTime = false;
 	private Color barColor = Colors.White;
@@ -28,9 +27,13 @@ public partial class PassButton : Control
 		}
 	}
 
+	private int timePassed;
 	public override void _Process(double delta)	{
 		if (showRemaningTime)
-			_label.Text = (30-(int)delta).ToString();
+		{
+			timePassed += (int)delta * 1000	;
+			_label.Text = (30-timePassed).ToString();
+		}
 	}
 
 	private void OnTimeout()
@@ -47,6 +50,7 @@ public partial class PassButton : Control
 				barColor = Colors.Red;
 				break;
 			case 3:
+				timePassed = 0;
 				showRemaningTime = true;
 				break;
 			case 2:
@@ -66,10 +70,6 @@ public partial class PassButton : Control
 
 	private void ShowTimer()
 	{
-		// if (_label.LabelSettings == null)
-		// 	_label.LabelSettings = new LabelSettings();
-		
-		//_label.LabelSettings.FontSize = 15;
 		foreach(Panel p in  _bars)
 		{
 			p.Modulate = barColor;
@@ -80,14 +80,9 @@ public partial class PassButton : Control
 
 	public void ResetTimer()
 	{
-		if (_timer == null || _label == null || _bars == null ||_bars.Length == 0) return;
+		//if (_timer == null || _label == null || _bars == null ||_bars.Length == 0) return;
 		
 		_timer.Stop();
-		
-		// if (_label.LabelSettings == null)
-		// 	_label.LabelSettings = new LabelSettings();
-		
-		//_label.LabelSettings.FontSize = 80;
 		_label.SetText("End Turn");
 		barColor = Colors.White;
 

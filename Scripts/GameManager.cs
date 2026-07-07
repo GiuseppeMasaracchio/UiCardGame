@@ -178,7 +178,7 @@ public partial class GameManager : Node2D
 	}
 	
 #region TurnMechanics
-	public void StartGame()
+	public async Task StartGame()
 	{
 		if (_p1 == null || _p2 == null) return;
 		_p1.BeginTurn(isFirstTurn);
@@ -195,7 +195,7 @@ public partial class GameManager : Node2D
 		else
 		{
 			_communicationLabel.UpdateText("Tocca al P2", false);
-			_p2.PlayTurn();
+			await _p2.PlayTurn();
 			Battle();
 			_communicationLabel.UpdateText("Il P2 ha passato", true);
 		}

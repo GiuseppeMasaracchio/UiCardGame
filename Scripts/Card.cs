@@ -103,11 +103,11 @@ public partial class Card : Control
 			}
 		}
 		
-		SetPosition(Vector2.Zero);
-		
 		Node temp = toBeParent as Node;
 		if(GetParent() != null) Reparent(toBeParent as Node, false); 
 		else temp.AddChild(this);
+		
+		SetPosition(Vector2.Zero);
 	}
 
 	//To do effetti
