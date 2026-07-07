@@ -14,9 +14,10 @@ public partial class Hand : HBoxContainer
 
 		ChildEnteredTree += (Node n) =>
 		{
-			//sif (n.IsInGroup("P1")) 
-				((Card)n).ShowBack(false);
+			if (n.IsInGroup("P1")) ((Card)n).ShowBack(false);
 			currentHand.Add(n as Card);
+			
+			//Modifica del margine tra le carte
 			if (currentHand.Count > 4) 
 				AddThemeConstantOverride("separation", 50/(currentHand.Count - 2)); 
 		};
@@ -24,6 +25,8 @@ public partial class Hand : HBoxContainer
 		ChildExitingTree += (Node n) =>
 		{
 			currentHand.Remove(n as Card);
+			
+			//Modifica del margine tra le carte
 			if(currentHand.Count < 4) AddThemeConstantOverride("separation", 50);
 			else AddThemeConstantOverride("separation", 50/currentHand.Count); 
 		};

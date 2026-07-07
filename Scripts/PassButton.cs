@@ -7,54 +7,95 @@ public partial class PassButton : Control
 	[Export] private Panel[] _bars;
 	[Export] public Timer _timer;
 
-	private int timeoutCount = 0;
-	private bool showTime = false;
+	//private int timeoutCount = 0;
+	private int currentLastBar;
+	private bool showRemaningTime = false;
+	private Color barColor = Colors.White;
 
 
 	public override void _Ready()
 	{
+		GameManager.Instance.SetPassButton(this);
+		currentLastBar = _bars.Length - 1;
+		_timer.Timeout += OnTimeout;
 	}
 	
 	public override void _GuiInput(InputEvent @event)
 	{
 		if (@event is InputEventMouseButton mb && mb.ButtonIndex == MouseButton.Left && mb.Pressed)
 		{
-			//GameManager.Instance.Battle();
 			GameManager.Instance.EndTurn();
 		}
 	}
 
 	public override void _Process(double delta)	{
-		if (showTime)
-			_label.Text = ((int)_timer.TimeLeft).ToString();
+		if (showRemaningTime)
+			_label.Text = (30-(int)delta).ToString();
 	}
 
 	private void OnTimeout()
 	{
-		timeoutCount++;
 		HideOneBar();
-		if (timeoutCount == 2) _label.Text = "30";
-		if (timeoutCount == 4) showTime = true;
-		if(timeoutCount == 5) GameManager.Instance.EndTurn();
+		if(currentLastBar > 0) currentLastBar--;
+		switch (currentLastBar)
+		{
+			case 8:
+				ShowTimer();
+				break;
+			case 4:
+				_label.Text = "30";
+				barColor = Colors.Red;
+				break;
+			case 3:
+				showRemaningTime = true;
+				break;
+			case 2:
+				GameManager.Instance.EndTurn();
+				showRemaningTime = false;
+				break;
+		}
 	}
 
-	public void HideOneBar()
+	private void HideOneBar()
 	{
-		_bars[^1].SetVisible(false);
+		foreach (Panel p in _bars)
+			p.Modulate = barColor;
+		
+		_bars[currentLastBar].SetVisible(false);
 	}
 
-	public void ShowTimer()
+	private void ShowTimer()
 	{
-		_label.LabelSettings.FontSize = 15;
+		// if (_label.LabelSettings == null)
+		// 	_label.LabelSettings = new LabelSettings();
+		
+		//_label.LabelSettings.FontSize = 15;
 		foreach(Panel p in  _bars)
+		{
+			p.Modulate = barColor;
 			p.SetVisible(true);
+		}
 	}
+	
 
-	public void ShowEndTurnButton()
+	public void ResetTimer()
 	{
-		_label.LabelSettings.FontSize = 6;
-		_label.Text = "End Turn";
-		foreach(Panel p in  _bars)
+		if (_timer == null || _label == null || _bars == null ||_bars.Length == 0) return;
+		
+		_timer.Stop();
+		
+		// if (_label.LabelSettings == null)
+		// 	_label.LabelSettings = new LabelSettings();
+		
+		//_label.LabelSettings.FontSize = 80;
+		_label.SetText("End Turn");
+		barColor = Colors.White;
+
+		foreach (Panel p in _bars)
+		{
+			p.Modulate = barColor;
 			p.SetVisible(false);
+		}
+		_timer.Start();
 	}
 }

@@ -43,6 +43,7 @@ public partial class TestPlayerSide
 			currentHand[i].GetAdoptedFrom(_slotsContainer.GetRandomEmptySlot());
 			break;
 		}
+		await Task.Delay(1000);
 	}
 
 		public void BeginTurn(bool isFirst)

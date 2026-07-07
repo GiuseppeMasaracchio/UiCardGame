@@ -1,7 +1,20 @@
 [gd_scene format=3 uid="uid://nvoqrdqtt5ch"]
 
 [ext_resource type="Script" uid="uid://bsvgbeymyojxb" path="res://Scripts/PassButton.cs" id="1_bdjsf"]
-[ext_resource type="Texture2D" uid="uid://ciqm1j2tjccn8" path="res://Sprites/ArcoDiCirconferenza1-10.png" id="1_rpekm"]
+[ext_resource type="Texture2D" uid="uid://dex51notq2ss8" path="res://Sprites/ArcoDiCirconferenza1-10.png" id="1_rpekm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m3hwu"]
+bg_color = Color(0.5237806, 0.5237806, 0.52378047, 1)
+border_width_left = 100
+border_width_top = 10
+border_width_right = 150
+border_width_bottom = 10
+border_color = Color(0.5254902, 0.5254902, 0.5254902, 1)
+corner_radius_top_left = 95
+corner_radius_top_right = 95
+corner_radius_bottom_right = 95
+corner_radius_bottom_left = 95
+corner_detail = 20
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bdjsf"]
 texture = ExtResource("1_rpekm")
@@ -22,17 +35,18 @@ grow_vertical = 2
 scale = Vector2(4, 4)
 script = ExtResource("1_bdjsf")
 _label = NodePath("Label")
-_bars = [NodePath("BarsContainer/Panel"), NodePath("BarsContainer/Panel2"), NodePath("BarsContainer/Panel3"), NodePath("BarsContainer/Panel4"), NodePath("BarsContainer/Panel5"), NodePath("BarsContainer/Panel6"), NodePath("BarsContainer/Panel7"), NodePath("BarsContainer/Panel8"), NodePath("BarsContainer/Panel9"), NodePath("BarsContainer/Panel10")]
+_bars = [NodePath("BarsContainer/Panel2"), NodePath("BarsContainer/Panel3"), NodePath("BarsContainer/Panel4"), NodePath("BarsContainer/Panel5"), NodePath("BarsContainer/Panel6"), NodePath("BarsContainer/Panel7"), NodePath("BarsContainer/Panel8"), NodePath("BarsContainer/Panel9"), NodePath("BarsContainer/Panel10"), NodePath("BarsContainer/Panel")]
 _timer = NodePath("Timer")
 
 [node name="Label" type="Label" parent="." unique_id=1411352665]
 layout_mode = 0
-offset_left = 8.200001
-offset_top = 9.7
-offset_right = 231.2
-offset_bottom = 232.7
+offset_left = 7.4
+offset_top = 8.5
+offset_right = 258.40005
+offset_bottom = 251.5
 scale = Vector2(0.1, 0.1)
 theme_override_font_sizes/font_size = 80
+theme_override_styles/normal = SubResource("StyleBoxFlat_m3hwu")
 text = "End
 Turn"
 horizontal_alignment = 1
@@ -143,4 +157,3 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_bdjsf")
 
 [node name="Timer" type="Timer" parent="." unique_id=930282368]
-wait_time = 10.0

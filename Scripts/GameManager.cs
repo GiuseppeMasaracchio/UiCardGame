@@ -26,7 +26,7 @@ public partial class GameManager : Node2D
 	
 	private Healthbar _healthbar;
 	private CommunicationLabel _communicationLabel;
-
+	private PassButton _passButton;
 	private TestPlayerSide _p1 = new TestPlayerSide(), _p2 = new TestPlayerSide();
 
 	private int testIndex = 0;
@@ -183,26 +183,32 @@ public partial class GameManager : Node2D
 		if (_p1 == null || _p2 == null) return;
 		_p1.BeginTurn(isFirstTurn);
 		_p2.BeginTurn(isFirstTurn);
+
+		if (_passButton == null) return;
 		
 		activePlayer = GD.RandRange(1, 2);
-		if (activePlayer == 1) _communicationLabel.UpdateText("Pesca da un mazzo", true);
+		if (activePlayer == 1)
+		{
+			_communicationLabel.UpdateText("Pesca da un mazzo", true);
+			_passButton._timer.Start();
+		}
 		else
 		{
 			_communicationLabel.UpdateText("Tocca al P2", false);
-			_p2.BeginTurn(isFirstTurn);
 			_p2.PlayTurn();
 			Battle();
 			_communicationLabel.UpdateText("Il P2 ha passato", true);
 		}
-
+		
 		isFirstTurn = false;
 	}
 	
 	public async void EndTurn()
 	{
-		if (activePlayer != 1) return; //Se è il turno dell'avversario 
+		//if (activePlayer != 1) return; //Se è il turno dell'avversario 
 		if (!hasDrawn) return; //Se non è manco partito il tuo turno
 		if (_cardToSummon != null) return; //Se stai evocando qualcosa (evita missclick)
+
 		
 		if (canAttack) Battle();
 		else canAttack = true;
@@ -221,6 +227,7 @@ public partial class GameManager : Node2D
 		_p1.BeginTurn(isFirstTurn);
 		hasDrawn = false;
 		activePlayer = 1;
+		_passButton.ResetTimer();
 	}
 	
 	public void Battle()
@@ -319,6 +326,11 @@ public partial class GameManager : Node2D
 		public void SetCommunicationLabel(CommunicationLabel cl)
 		{
 			_communicationLabel = cl;
+		}
+
+		public void SetPassButton(PassButton pb)
+		{
+			_passButton = pb;
 		}
 #endregion
 }
