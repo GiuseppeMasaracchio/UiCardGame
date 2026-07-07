@@ -196,7 +196,7 @@ public partial class GameManager : Node2D
 		{
 			_communicationLabel.UpdateText("Tocca al P2", false);
 			_p2.BeginTurn(isFirstTurn);
-			_p2.PlayTurn2();
+			_p2.PlayTurn();
 			Battle();
 			_communicationLabel.UpdateText("Il P2 ha passato", true);
 		}
@@ -206,8 +206,9 @@ public partial class GameManager : Node2D
 	
 	public async void EndTurn()
 	{
-		if (!hasDrawn) return;
-		if (_cardToSummon != null) return;
+		if (activePlayer != 1) return; //Se è il turno dell'avversario 
+		if (!hasDrawn) return; //Se non è manco partito il tuo turno
+		if (_cardToSummon != null) return; //Se stai evocando qualcosa (evita missclick)
 		
 		if (canAttack) Battle();
 		else canAttack = true;
@@ -217,7 +218,7 @@ public partial class GameManager : Node2D
 			activePlayer = 2;
 			_communicationLabel.UpdateText("Tocca al P2", false);
 			_p2.BeginTurn(isFirstTurn);
-			await _p2.PlayTurn2();
+			await _p2.PlayTurn();
 			Battle();
 			_communicationLabel.UpdateText("Il P2 ha passato", true);
 		}

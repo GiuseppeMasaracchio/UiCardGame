@@ -9,70 +9,38 @@ public partial class TestPlayerSide
 	public SlotsContainer _slotsContainer;
 	public Manabar _manabar;
 	
-	public async void PlayTurn()
-	{
-		//Pesca random
-		if(GD.RandRange(0, 1) == 1) _tokensDeck.TakeFirst().GetAdoptedFrom(_hand);
-		else _deck.TakeFirst().GetAdoptedFrom(_hand);
-		
-		var cardsToSummon = _hand.GetCurrentHand();
-		
-		//Evoca tutte quelle che puoi
-		foreach (var card in cardsToSummon)
-		{
-			if (card.sacrificesNeeded == 0)
-			{
-				card.ShowBack(false);
-				card.GetAdoptedFrom(_slotsContainer.GetRandomEmptySlot());
-				await Task.Delay(60*60*60*60);
-			}
-		}
-		//Sacrifica per evocare roba forte in un posto a caso
-		foreach (var card in cardsToSummon)
-		{
-			if (card.sacrificesNeeded == _slotsContainer.GetCreaturesCount())
-			{
-				for (int i = 1; i < card.sacrificesNeeded; i++)
-				{
-					_slotsContainer.GetRandomCreature().GetAdoptedFrom(_removedDeck);
-					await Task.Delay(60*60*60*60);
-				}
-				card.ShowBack(false);
-				card.GetAdoptedFrom(_slotsContainer.GetRandomEmptySlot());
-				break;
-			}
-		}
-	}
 
-	public async Task PlayTurn2()
+	public async Task PlayTurn()
 	{
 		//Pesca random
 		 if(GD.RandRange(0, 1) == 1) _tokensDeck.TakeFirst().GetAdoptedFrom(_hand);
 		 else _deck.TakeFirst().GetAdoptedFrom(_hand);
 		
-		
-		var instantSummon = _hand.GetInstantSummonCards();
-		foreach (Card c in instantSummon)
+		var currentHand = _hand.GetCurrentHand();
+		//Evoca tutti quelli che non necessitano sacrifici
+		for (int i = currentHand.Count - 1; i >= 0; i--)
 		{
-			c.ShowBack(false);
-			c.GetAdoptedFrom(_slotsContainer.GetRandomEmptySlot());
-			await Task.Delay(1000);
+			if (currentHand[i].sacrificesNeeded == 0)
+			{
+				currentHand[i].ShowBack(false);
+				currentHand[i].GetAdoptedFrom(_slotsContainer.GetRandomEmptySlot());
+				await Task.Delay(1000);
+			}
 		}
-		
-		var sacrificeToSummon = _hand.GetCurrentHand();
-		foreach (Card c in sacrificeToSummon)
+		//Evoca le carte forti
+		for (int i = 0; i < currentHand.Count; i++)
 		{
-			if (c.sacrificesNeeded > _slotsContainer.GetCreaturesCount()) continue;
-			
-			//sacrifica quelle che servono
-			for (int i = 0; i < c.sacrificesNeeded; i++)
+			if (currentHand[i].sacrificesNeeded > _slotsContainer.GetCreaturesCount()) continue;
+
+			for (int k = 0; k < currentHand[i].sacrificesNeeded; k++)
 			{
 				_slotsContainer.GetRandomCreature().GetAdoptedFrom(_removedDeck);
 				await Task.Delay(1000);
 			}
-			//Evoca quella per cui hai sacrificato
-			c.ShowBack(false);
-			c.GetAdoptedFrom(_slotsContainer.GetRandomEmptySlot());
+			
+			//evoca esattamente la prima carta possibile e poi passa
+			currentHand[i].ShowBack(false);
+			currentHand[i].GetAdoptedFrom(_slotsContainer.GetRandomEmptySlot());
 			break;
 		}
 	}
