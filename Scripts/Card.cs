@@ -6,7 +6,8 @@ public partial class Card : Control
 	[Export] private Label _nameLabel, _attackLabel, _healthLabel;
 	[Export] private Panel _cardBack;
 
-	private Vector2 stats;
+	private Vector2 startingStats;
+	private Vector2 currentStats;
 	private GameManager.CardStates status;
 	public int sacrificesNeeded;
 	public bool isToken = false;
@@ -14,6 +15,7 @@ public partial class Card : Control
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
+		startingStats = currentStats;
 	}
 	
 	public override void _GuiInput(InputEvent @event)
@@ -54,20 +56,20 @@ public partial class Card : Control
 
 	public void UpdateStats(int attack, int health)
 	{
-		stats = new Vector2(attack, health);
+		currentStats = new Vector2(attack, health);
 
-		_attackLabel.Text = stats.X.ToString();
-		_healthLabel.Text = stats.Y.ToString();
+		_attackLabel.Text = currentStats.X.ToString();
+		_healthLabel.Text = currentStats.Y.ToString();
 	}
 
 	public int GetAttack()
 	{
-		return (int)stats.X;
+		return (int)currentStats.X;
 	}
 
 	public int GetHealth()
 	{
-		return (int)stats.Y;
+		return (int)currentStats.Y;
 	}
 
 	public GameManager.CardStates GetCurrentStatus()
@@ -99,6 +101,7 @@ public partial class Card : Control
 			else
 			{
 				if(isToken) SetVisible(false);
+				UpdateStats((int)startingStats.X,  (int)startingStats.Y);
 				UpdateStatus(GameManager.CardStates.removed);
 			}
 		}

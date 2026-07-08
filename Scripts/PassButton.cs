@@ -7,7 +7,7 @@ public partial class PassButton : Control
 	[Export] private Panel[] _bars;
 	[Export] public Timer _timer;
 
-	private int currentLastBar;
+	private int currentLastBar = 1;
 	private bool showRemaningTime = false;
 	private Color barColor = Colors.White;
 
@@ -15,7 +15,6 @@ public partial class PassButton : Control
 	public override void _Ready()
 	{
 		GameManager.Instance.SetPassButton(this);
-		currentLastBar = _bars.Length - 1;
 		_timer.Timeout += OnTimeout;
 	}
 	
@@ -23,7 +22,7 @@ public partial class PassButton : Control
 	{
 		if (@event is InputEventMouseButton mb && mb.ButtonIndex == MouseButton.Left && mb.Pressed)
 		{
-			GameManager.Instance.EndTurn();
+			GameManager.Instance.OnPassButtonClick();
 		}
 	}
 
@@ -31,7 +30,7 @@ public partial class PassButton : Control
 	public override void _Process(double delta)	{
 		if (showRemaningTime)
 		{
-			timePassed += (int)delta * 1000	;
+			timePassed += (int)(delta * 200);
 			_label.Text = (30-timePassed).ToString();
 		}
 	}
@@ -39,22 +38,24 @@ public partial class PassButton : Control
 	private void OnTimeout()
 	{
 		HideOneBar();
-		if(currentLastBar > 0) currentLastBar--;
+		if(currentLastBar < _bars.Length) currentLastBar++;
+		
 		switch (currentLastBar)
 		{
-			case 8:
+			case 2:
 				ShowTimer();
 				break;
 			case 4:
 				_label.Text = "30";
 				barColor = Colors.Red;
 				break;
-			case 3:
+			case 6:
 				timePassed = 0;
 				showRemaningTime = true;
 				break;
-			case 2:
+			case 9:
 				GameManager.Instance.EndTurn();
+				//GameManager.Instance.SwitchTurn();
 				showRemaningTime = false;
 				break;
 		}
@@ -65,24 +66,21 @@ public partial class PassButton : Control
 		foreach (Panel p in _bars)
 			p.Modulate = barColor;
 		
-		_bars[currentLastBar].SetVisible(false);
+		_bars[^currentLastBar].SetVisible(false);
 	}
 
 	private void ShowTimer()
 	{
-		foreach(Panel p in  _bars)
+		foreach (Panel p in _bars)
 		{
 			p.Modulate = barColor;
 			p.SetVisible(true);
 		}
+		
 	}
 	
-
 	public void ResetTimer()
 	{
-		//if (_timer == null || _label == null || _bars == null ||_bars.Length == 0) return;
-		
-		_timer.Stop();
 		_label.SetText("End Turn");
 		barColor = Colors.White;
 
