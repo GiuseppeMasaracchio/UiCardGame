@@ -41,9 +41,7 @@ public partial class SlotsContainer : BoxContainer
 		ScanBoard();
 		
 		currentCreatures.Shuffle();
-		var temp = currentCreatures[0];
-		currentCreatures.RemoveAt(0);
-		return temp;
+		return currentCreatures[0];
 	}
 	
 

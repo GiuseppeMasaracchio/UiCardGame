@@ -24,23 +24,27 @@ public partial class TestPlayerSide
 			{
 				currentHand[i].ShowBack(false);
 				currentHand[i].GetAdoptedFrom(_slotsContainer.GetRandomEmptySlot());
+				GD.Print($"Evocazione di {currentHand[i].Name}");
 				await Task.Delay(1000);
 			}
 		}
 		//Evoca le carte forti
 		for (int i = 0; i < currentHand.Count; i++)
 		{
+			if (currentHand[i].GetCurrentStatus() != GameManager.CardStates.inHand) continue; 
 			if (currentHand[i].sacrificesNeeded > _slotsContainer.GetCreaturesCount()) continue;
 
 			for (int k = 0; k < currentHand[i].sacrificesNeeded; k++)
 			{
 				_slotsContainer.GetRandomCreature().GetAdoptedFrom(_removedDeck);
+				GD.Print($"Sacrificio di {currentHand[i].Name}");
 				await Task.Delay(1000);
 			}
 			
 			//evoca esattamente la prima carta possibile e poi passa
 			currentHand[i].ShowBack(false);
 			currentHand[i].GetAdoptedFrom(_slotsContainer.GetRandomEmptySlot());
+			GD.Print($"Evocazione di {currentHand[i].Name}");
 			break;
 		}
 		await Task.Delay(1000);
