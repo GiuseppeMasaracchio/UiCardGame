@@ -54,7 +54,6 @@ public partial class SlotsContainer : BoxContainer
 		for (int i = slots.Count - 1; i >= 0; i--)
 		{
 			if (slots[i] is EmptySlot slot) emptySlots.Add(slot);
-			
 		}
 		
 		if (emptySlots.Count == 0) return null; 

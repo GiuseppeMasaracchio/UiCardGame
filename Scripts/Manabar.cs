@@ -17,7 +17,7 @@ public partial class Manabar : Control
 	public void AddEmptyMana()
 	{
 		_bars[mana].SetVisible(true);
-		if(mana <= 4) mana++;
+		if(mana < 4) mana++;
 		_label.Text = mana.ToString();
 	}
 

@@ -19,11 +19,25 @@ public partial class GameManager : Node2D
 	private Dictionary<Card, int> removedQueue = new Dictionary<Card, int>();
 
 
-	private int activePlayer = 0;
+	private int ap = 0;
+
+	private int activePlayer
+	{
+		get => ap;
+		set
+		{
+			if (ap == value) return;
+			
+			ap = value;
+			ManageTurn();
+		}
+	}
+	
 	private bool isFirstTurn = true;
-	private bool turnStarted = false;
 	private bool hasGameStarted = false;
 	private bool hasP1Drawn = false;
+
+	public int turnCounter = 0;
 	
 	private Healthbar _healthbar;
 	private CommunicationLabel _communicationLabel;
@@ -40,17 +54,7 @@ public partial class GameManager : Node2D
 
 	public override async void _PhysicsProcess(double delta)
 	{
-		if (!hasGameStarted)
-		{
-			StartGame();
-			hasGameStarted = true;
-		}
-
-		if (!turnStarted)
-		{
-			ManageTurn();
-			turnStarted = true;
-		}
+		if (!hasGameStarted) StartGame();
 	}
 
 	
@@ -201,10 +205,12 @@ public partial class GameManager : Node2D
 
 		public void StartGame()
 		{
+			hasGameStarted = true;
+			
 			if (_p1 == null || _p2 == null) return;
-			_p1.BeginTurn(isFirstTurn);
-			_p2.BeginTurn(isFirstTurn);
-
+			_p1.DrawStartingHand();
+			_p2.DrawStartingHand();
+			
 			if (_passButton == null) return;
 			if (_communicationLabel == null) return;
 
@@ -213,21 +219,22 @@ public partial class GameManager : Node2D
 
 		private async void ManageTurn()
 		{
-			if (activePlayer == 2)
+			switch (activePlayer)
 			{
-				_communicationLabel.UpdateText("Tocca al P2", false);
-				_p2.BeginTurn(false);
-				await _p2.PlayTurn();
-				EndTurn();
-				_communicationLabel.UpdateText("Il P2 ha passato", true);
-			}
-
-			if (activePlayer == 1)
-			{
-				if (hasP1Drawn) hasP1Drawn = false;
-				_communicationLabel.UpdateText("Pesca da un mazzo", true);
-				_p1.BeginTurn(false);
-				_passButton.ResetTimer();
+				case 1:
+					if (hasP1Drawn) hasP1Drawn = false;
+					_communicationLabel.UpdateText("Pesca da un mazzo", true);
+					_p1.BeginTurn();
+					_passButton.ResetTimer();
+					break;
+				
+				case 2:
+					_communicationLabel.UpdateText("Tocca al P2", false);
+					_p2.BeginTurn();
+					await _p2.PlayTurn();
+					EndTurn();
+					_communicationLabel.UpdateText("Il P2 ha passato", true);
+					break;
 			}
 		}
 
@@ -237,7 +244,6 @@ public partial class GameManager : Node2D
 			else Battle();
 			
 			activePlayer = (activePlayer == 1) ? 2 : 1;
-			turnStarted = false;
 		}
 		
 		public void Battle()

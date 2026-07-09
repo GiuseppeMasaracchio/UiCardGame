@@ -167,4 +167,4 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_bdjsf")
 
 [node name="Timer" type="Timer" parent="." unique_id=930282368]
-wait_time = 10.0
+wait_time = 5.0

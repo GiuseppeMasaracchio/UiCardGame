@@ -46,19 +46,19 @@ public partial class TestPlayerSide
 		await Task.Delay(1000);
 	}
 
-		public void BeginTurn(bool isFirst)
+	public void DrawStartingHand()
 	{
-		if (isFirst)
-		{
-			if (_hand == null || _deck == null) return;
+		if (_hand == null || _deck == null) return;
 			
-			for(int i = 0; i < 4; i++) //draw starting hand
-				_deck.TakeFirst().GetAdoptedFrom(_hand);
-			
-			return; //Partiamo da 0 mana
-		}
+		for(int i = 0; i < 4; i++)
+			_deck.TakeFirst().GetAdoptedFrom(_hand);
+	}
+	
 
+		public void BeginTurn()
+	{
 		if (_manabar == null) return;
+		
 		_manabar.AddEmptyMana();
 		_manabar.Refillmana();
 	}

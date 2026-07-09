@@ -42,10 +42,10 @@ public partial class PassButton : Control
 		
 		switch (currentLastBar)
 		{
-			case 2:
-				ShowTimer();
+			case 3:
+				ShowAllBars();
 				break;
-			case 4:
+			case 5:
 				_label.Text = "30";
 				barColor = Colors.Red;
 				break;
@@ -55,7 +55,6 @@ public partial class PassButton : Control
 				break;
 			case 9:
 				GameManager.Instance.EndTurn();
-				//GameManager.Instance.SwitchTurn();
 				showRemaningTime = false;
 				break;
 		}
@@ -69,7 +68,7 @@ public partial class PassButton : Control
 		_bars[^currentLastBar].SetVisible(false);
 	}
 
-	private void ShowTimer()
+	private void ShowAllBars()
 	{
 		foreach (Panel p in _bars)
 		{
@@ -81,6 +80,8 @@ public partial class PassButton : Control
 	
 	public void ResetTimer()
 	{
+		currentLastBar = 1;
+		
 		_label.SetText("End Turn");
 		barColor = Colors.White;
 
