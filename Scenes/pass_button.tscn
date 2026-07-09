@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bsvgbeymyojxb" path="res://Scripts/PassButton.cs" id="1_bdjsf"]
 [ext_resource type="Texture2D" uid="uid://dex51notq2ss8" path="res://Sprites/ArcoDiCirconferenza1-10.png" id="1_rpekm"]
+[ext_resource type="Script" uid="uid://bxc4py7om3wo4" path="res://Scripts/BarsContainer.cs" id="2_jgtj0"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m3hwu"]
 bg_color = Color(0.5237806, 0.5237806, 0.52378047, 1)
@@ -19,7 +20,7 @@ corner_detail = 20
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bdjsf"]
 texture = ExtResource("1_rpekm")
 
-[node name="PassButton" type="Control" unique_id=93198101 node_paths=PackedStringArray("_label", "_bars", "_timer")]
+[node name="PassButton" type="Control" unique_id=93198101 node_paths=PackedStringArray("_label", "_container", "_timer")]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -35,7 +36,7 @@ grow_vertical = 2
 scale = Vector2(4, 4)
 script = ExtResource("1_bdjsf")
 _label = NodePath("Label")
-_bars = [NodePath("BarsContainer/Panel2"), NodePath("BarsContainer/Panel3"), NodePath("BarsContainer/Panel4"), NodePath("BarsContainer/Panel5"), NodePath("BarsContainer/Panel6"), NodePath("BarsContainer/Panel7"), NodePath("BarsContainer/Panel8"), NodePath("BarsContainer/Panel9"), NodePath("BarsContainer/Panel10"), NodePath("BarsContainer/Panel")]
+_container = NodePath("BarsContainer")
 _timer = NodePath("Timer")
 
 [node name="Label" type="Label" parent="." unique_id=1411352665]
@@ -47,17 +48,18 @@ offset_bottom = 251.5
 scale = Vector2(0.1, 0.1)
 theme_override_font_sizes/font_size = 80
 theme_override_styles/normal = SubResource("StyleBoxFlat_m3hwu")
-text = "End
-Turn"
+text = "End Turn"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="BarsContainer" type="Control" parent="." unique_id=347372009]
+[node name="BarsContainer" type="Control" parent="." unique_id=347372009 node_paths=PackedStringArray("_bars")]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 mouse_filter = 1
+script = ExtResource("2_jgtj0")
+_bars = [NodePath("Panel2"), NodePath("Panel3"), NodePath("Panel4"), NodePath("Panel5"), NodePath("Panel6"), NodePath("Panel7"), NodePath("Panel8"), NodePath("Panel9"), NodePath("Panel10"), NodePath("Panel")]
 
 [node name="Panel" type="Panel" parent="BarsContainer" unique_id=1990218802]
 visible = false
@@ -167,4 +169,4 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_bdjsf")
 
 [node name="Timer" type="Timer" parent="." unique_id=930282368]
-wait_time = 5.0
+wait_time = 10.0

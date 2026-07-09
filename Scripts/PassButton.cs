@@ -4,13 +4,11 @@ using System;
 public partial class PassButton : Control
 {
 	[Export] public Label _label;
-	[Export] private Panel[] _bars;
+	[Export] private BarsContainer _container;
 	[Export] public Timer _timer;
 
-	private int currentLastBar = 1;
+	private int timeoutCount = 0;
 	private bool showRemaningTime = false;
-	private Color barColor = Colors.White;
-
 
 	public override void _Ready()
 	{
@@ -26,70 +24,48 @@ public partial class PassButton : Control
 		}
 	}
 
-	private int timePassed;
+	private float timeLeft = 15f;
 	public override void _Process(double delta)	{
 		if (showRemaningTime)
 		{
-			timePassed += (int)(delta * 200);
-			_label.Text = (30-timePassed).ToString();
+			timeLeft -= (float)delta;
+			_label.SetText(Mathf.CeilToInt(timeLeft).ToString());
 		}
 	}
 
 	private void OnTimeout()
 	{
-		HideOneBar();
-		if(currentLastBar < _bars.Length) currentLastBar++;
-		
-		switch (currentLastBar)
+		_container.Hide1Bar();
+		switch (timeoutCount)
 		{
-			case 3:
-				ShowAllBars();
+			case 0:
+				_container.ShowAllBars();
 				break;
-			case 5:
-				_label.Text = "30";
-				barColor = Colors.Red;
+			case 4: //Metà barra
+				_label.SetText("30");
 				break;
-			case 6:
-				timePassed = 0;
+			case 7:
+				_container.ChangeRemainingBarsColor(Colors.Red);
 				showRemaningTime = true;
 				break;
-			case 9:
-				GameManager.Instance.EndTurn();
+			case 10:
+				_container.HideAllBars();
+				_label.SetText("End Turn");
 				showRemaningTime = false;
+				GameManager.Instance.EndTurn();
 				break;
 		}
+		timeoutCount++;
 	}
 
-	private void HideOneBar()
-	{
-		foreach (Panel p in _bars)
-			p.Modulate = barColor;
-		
-		_bars[^currentLastBar].SetVisible(false);
-	}
-
-	private void ShowAllBars()
-	{
-		foreach (Panel p in _bars)
-		{
-			p.Modulate = barColor;
-			p.SetVisible(true);
-		}
-		
-	}
-	
 	public void ResetTimer()
 	{
-		currentLastBar = 1;
-		
+		timeoutCount = 0;
+		_container.ResetLastBarIndex();
 		_label.SetText("End Turn");
-		barColor = Colors.White;
-
-		foreach (Panel p in _bars)
-		{
-			p.Modulate = barColor;
-			p.SetVisible(false);
-		}
+		_container.ShowAllBars();
+		_container.ChangeRemainingBarsColor(Colors.White);
 		_timer.Start();
 	}
+	
 }
