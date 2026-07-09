@@ -27,7 +27,7 @@ expand_margin_top = 10.0
 expand_margin_right = 13.0
 expand_margin_bottom = 10.0
 
-[node name="Card" type="Control" unique_id=1903305518 node_paths=PackedStringArray("_nameLabel", "_attackLabel", "_healthLabel", "_cardBack")]
+[node name="Card" type="Control" unique_id=1903305518 node_paths=PackedStringArray("_nameLabel", "_attackLabel", "_healthLabel", "_sacrificesLabel", "_cardBack")]
 custom_minimum_size = Vector2(130, 180)
 layout_mode = 3
 anchors_preset = 8
@@ -45,6 +45,7 @@ script = ExtResource("1_0qqmn")
 _nameLabel = NodePath("Header/NameLabel")
 _attackLabel = NodePath("Body/AttackLabel")
 _healthLabel = NodePath("Body/HealthLabel")
+_sacrificesLabel = NodePath("Header/SacrificesLabel")
 _cardBack = NodePath("CardBack")
 
 [node name="Background" type="Panel" parent="." unique_id=630849625]
@@ -69,6 +70,16 @@ offset_right = 130.0
 offset_bottom = 28.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Token"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SacrificesLabel" type="Label" parent="Header" unique_id=983502684]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 20.0
+offset_right = 130.0
+offset_bottom = 43.00009
+theme_override_colors/font_color = Color(0.79897434, 4.379898e-06, 6.738305e-07, 1)
 horizontal_alignment = 1
 vertical_alignment = 1
 

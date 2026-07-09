@@ -39,7 +39,7 @@ public partial class Deck : Control
 		tempCard = _cardScene.Instantiate<Card>();
 		tempCard.UpdateName(name);
 		tempCard.UpdateStats(attack, health);
-		tempCard.sacrificesNeeded = sacrifices;
+		tempCard.UpdateSacrifices(sacrifices);
 		tempCard.AddToGroup(group);
 		
 		return tempCard;

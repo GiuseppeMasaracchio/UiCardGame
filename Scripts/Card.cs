@@ -3,7 +3,7 @@ using System;
 
 public partial class Card : Control
 {
-	[Export] private Label _nameLabel, _attackLabel, _healthLabel;
+	[Export] private Label _nameLabel, _attackLabel, _healthLabel, _sacrificesLabel;
 	[Export] private Panel _cardBack;
 
 	private Vector2 startingStats;
@@ -60,6 +60,13 @@ public partial class Card : Control
 
 		_attackLabel.Text = currentStats.X.ToString();
 		_healthLabel.Text = currentStats.Y.ToString();
+	}
+
+	public void UpdateSacrifices(int sacrifices)
+	{
+		sacrificesNeeded = sacrifices;
+		for (int i = 0; i < sacrifices; i++)
+			_sacrificesLabel.Text += "/";
 	}
 
 	public int GetAttack()

@@ -20,6 +20,7 @@ public partial class PassButton : Control
 	{
 		if (@event is InputEventMouseButton mb && mb.ButtonIndex == MouseButton.Left && mb.Pressed)
 		{
+			_container.HideAllBars();
 			GameManager.Instance.OnPassButtonClick();
 		}
 	}
