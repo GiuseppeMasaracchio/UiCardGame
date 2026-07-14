@@ -8,6 +8,7 @@ public partial class Card : Control
 
 	private Vector2 startingStats;
 	private Vector2 currentStats;
+	
 	private GameManager.CardStates status;
 	public int sacrificesNeeded;
 	public bool isToken = false;
@@ -121,9 +122,4 @@ public partial class Card : Control
 	}
 
 	//To do effetti
-	public void ActivateEffects()
-	{
-		GD.Print("Effetti mancanti");
-		return;
-	}
 }

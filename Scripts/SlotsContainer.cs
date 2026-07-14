@@ -4,9 +4,9 @@ using Godot.Collections;
 
 public partial class SlotsContainer : BoxContainer
 {
-	private Godot.Collections.Array<Card> currentCreatures = new Godot.Collections.Array<Card>();
-	private Godot.Collections.Array<EmptySlot> emptySlots = new Godot.Collections.Array<EmptySlot>();
-	private Godot.Collections.Array<Node> slots;
+	private Array<Card> currentCreatures = new Array<Card>();
+	private Array<EmptySlot> emptySlots = new Array<EmptySlot>();
+	private Array<Node> slots;
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -60,4 +60,11 @@ public partial class SlotsContainer : BoxContainer
 		emptySlots.RemoveAt(0);
 		return temp;
 	}
+
+	public Card GetCardInSlot(int index)
+	{
+		if (slots[index].GetChild(0) is Card c) return c;
+		return null;
+	}
+	
 }

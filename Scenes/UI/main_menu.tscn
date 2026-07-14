@@ -1,0 +1,207 @@
+[gd_scene format=3 uid="uid://0xv4v0k84yfh"]
+
+[ext_resource type="PackedScene" uid="uid://db1lne058cdhj" path="res://Scenes/UI/buttons_container.tscn" id="1_5wsvm"]
+[ext_resource type="Script" uid="uid://bs5n5idlmm4gl" path="res://Scripts/MultiplayerContainer.cs" id="2_i2xx2"]
+[ext_resource type="Script" uid="uid://4tqhvoibfx3x" path="res://Scripts/SettingsPage.cs" id="3_o14dv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i2xx2"]
+bg_color = Color(0.17254902, 0.17254902, 0.17254902, 0.84705883)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o14dv"]
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u7lva"]
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mrfpk"]
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4pqbp"]
+bg_color = Color(1, 1, 0, 1)
+corner_radius_top_left = 20
+corner_radius_bottom_left = 20
+
+[node name="MainMenu" type="Control" unique_id=1138062096]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ButtonsContainer" parent="." unique_id=1079845367 node_paths=PackedStringArray("_modalBackground", "_multiplayerButtonsContainer", "_settingsButtonsContainer") instance=ExtResource("1_5wsvm")]
+custom_minimum_size = Vector2(700, 1080)
+layout_mode = 0
+offset_left = 610.0
+offset_right = 1310.0
+_modalBackground = NodePath("../ModalBackground")
+_multiplayerButtonsContainer = NodePath("../ModalBackground/MultiplayerContainer")
+_settingsButtonsContainer = NodePath("")
+
+[node name="ModalBackground" type="Panel" parent="." unique_id=40443596]
+custom_minimum_size = Vector2(800, 800)
+layout_mode = 0
+offset_left = 560.0
+offset_top = 144.0
+offset_right = 1360.0
+offset_bottom = 944.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_i2xx2")
+
+[node name="MultiplayerContainer" type="VBoxContainer" parent="ModalBackground" unique_id=109401635]
+visible = false
+custom_minimum_size = Vector2(800, 800)
+layout_mode = 0
+offset_right = 800.0
+offset_bottom = 800.0
+theme_override_constants/separation = 150
+alignment = 1
+script = ExtResource("2_i2xx2")
+
+[node name="HostButton" type="Button" parent="ModalBackground/MultiplayerContainer" unique_id=709985680]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 50
+text = "Host"
+
+[node name="JoinButton" type="Button" parent="ModalBackground/MultiplayerContainer" unique_id=1480401917]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 50
+text = "Join"
+
+[node name="SettingsPage" type="Control" parent="ModalBackground" unique_id=1350963840 node_paths=PackedStringArray("_videoTab", "_audioTab", "_controlsTab", "_audioSettingsContainer", "_videoSettingsContainer", "_controlsSettingsContainer", "_audioSliders")]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_o14dv")
+_videoTab = NodePath("TabsContainer/VideoTab")
+_audioTab = NodePath("TabsContainer/AudioTab")
+_controlsTab = NodePath("TabsContainer/ControlsTab")
+_audioSettingsContainer = NodePath("AudioSettings")
+_videoSettingsContainer = NodePath("VideoSettings")
+_controlsSettingsContainer = NodePath("ControlsSettings")
+_audioSliders = [NodePath("AudioSettings/SlidersContaier/MainVolumeSlider"), NodePath("AudioSettings/SlidersContaier/MusicVolumeSlider"), NodePath("AudioSettings/SlidersContaier/EffectsVolumeSlider")]
+
+[node name="TabsContainer" type="HBoxContainer" parent="ModalBackground/SettingsPage" unique_id=424291542]
+layout_mode = 0
+offset_right = 800.0
+offset_bottom = 100.0
+
+[node name="VideoTab" type="Button" parent="ModalBackground/SettingsPage/TabsContainer" unique_id=45566835]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_o14dv")
+text = "Video"
+
+[node name="AudioTab" type="Button" parent="ModalBackground/SettingsPage/TabsContainer" unique_id=70434026]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_u7lva")
+text = "Audio"
+
+[node name="ControlsTab" type="Button" parent="ModalBackground/SettingsPage/TabsContainer" unique_id=1105870229]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_mrfpk")
+text = "Controls"
+
+[node name="AudioSettings" type="HBoxContainer" parent="ModalBackground/SettingsPage" unique_id=1483225401]
+custom_minimum_size = Vector2(800, 700)
+layout_mode = 0
+offset_top = 100.0
+offset_right = 800.0
+offset_bottom = 800.0
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="LabelsContainer" type="VBoxContainer" parent="ModalBackground/SettingsPage/AudioSettings" unique_id=654967197]
+custom_minimum_size = Vector2(390, 0)
+layout_mode = 2
+theme_override_constants/separation = 200
+alignment = 1
+
+[node name="MainVolumeLabel" type="Label" parent="ModalBackground/SettingsPage/AudioSettings/LabelsContainer" unique_id=1798323536]
+layout_mode = 2
+theme_override_font_sizes/font_size = 45
+text = "Main Volume"
+
+[node name="MusicVolumeLabel" type="Label" parent="ModalBackground/SettingsPage/AudioSettings/LabelsContainer" unique_id=1330466293]
+layout_mode = 2
+theme_override_font_sizes/font_size = 45
+text = "Music Volume"
+
+[node name="EffectsVolumeLabel" type="Label" parent="ModalBackground/SettingsPage/AudioSettings/LabelsContainer" unique_id=624313677]
+layout_mode = 2
+theme_override_font_sizes/font_size = 45
+text = "Effects Volume"
+
+[node name="SlidersContaier" type="VBoxContainer" parent="ModalBackground/SettingsPage/AudioSettings" unique_id=1702879805]
+custom_minimum_size = Vector2(390, 0)
+layout_mode = 2
+theme_override_constants/separation = 245
+alignment = 1
+
+[node name="MainVolumeSlider" type="HSlider" parent="ModalBackground/SettingsPage/AudioSettings/SlidersContaier" unique_id=188108225]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_4pqbp")
+max_value = 1.0
+step = 0.001
+
+[node name="MusicVolumeSlider" type="HSlider" parent="ModalBackground/SettingsPage/AudioSettings/SlidersContaier" unique_id=1664146608]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_4pqbp")
+max_value = 1.0
+step = 0.001
+
+[node name="EffectsVolumeSlider" type="HSlider" parent="ModalBackground/SettingsPage/AudioSettings/SlidersContaier" unique_id=1221282530]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_4pqbp")
+max_value = 1.0
+step = 0.001
+
+[node name="VideoSettings" type="VBoxContainer" parent="ModalBackground/SettingsPage" unique_id=1745293844]
+visible = false
+custom_minimum_size = Vector2(800, 700)
+layout_mode = 0
+offset_top = 100.0
+offset_right = 800.0
+offset_bottom = 800.0
+theme_override_constants/separation = 30
+
+[node name="HSlider" type="HSlider" parent="ModalBackground/SettingsPage/VideoSettings" unique_id=1800895506]
+layout_mode = 2
+
+[node name="ControlsSettings" type="VBoxContainer" parent="ModalBackground/SettingsPage" unique_id=406237797]
+visible = false
+custom_minimum_size = Vector2(800, 700)
+layout_mode = 0
+offset_top = 100.0
+offset_right = 800.0
+offset_bottom = 800.0
+theme_override_constants/separation = 30
+
+[node name="HSlider" type="HSlider" parent="ModalBackground/SettingsPage/ControlsSettings" unique_id=1114746788]
+layout_mode = 2

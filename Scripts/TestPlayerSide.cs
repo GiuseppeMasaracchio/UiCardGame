@@ -2,12 +2,14 @@ using Godot;
 using System;
 using System.Threading.Tasks;
 
-public partial class TestPlayerSide
+public class TestPlayerSide
 {
 	public Hand _hand;
 	public Deck _deck, _tokensDeck, _removedDeck, _fusionsDeck;
 	public SlotsContainer _slotsContainer;
 	public Manabar _manabar;
+
+	private bool playersFirstTurn = true;
 	
 
 	public async Task PlayTurn()
@@ -61,6 +63,13 @@ public partial class TestPlayerSide
 
 		public void BeginTurn()
 	{
+		//Partiamo da 0 mana
+		if (playersFirstTurn)
+		{
+			playersFirstTurn = false;
+			return;
+		}
+		
 		if (_manabar == null) return;
 		
 		_manabar.AddEmptyMana();

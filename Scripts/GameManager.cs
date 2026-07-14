@@ -78,8 +78,9 @@ public partial class GameManager : Node2D
 					SelectCreatureToSummon(c);
 					break;
 				
-				case CardStates.onBoard:
-					if(_cardToSummon == null) c.ActivateEffects();
+					//To do: capire come collegare _cardToSummon all'abilityManager
+				// case CardStates.onBoard:
+				// 	if(_cardToSummon == null) c.ActivateEffects(Card.EffectsEnum.attackBuff, _p1, _p2);
 					
 					if (_cardToSummon != null 
 					    && _cardToSummon.sacrificesNeeded > 0) SacrificeCreature(c);
@@ -192,13 +193,19 @@ public partial class GameManager : Node2D
 		_communicationLabel.UpdateText("", true);
 	}
 
-	public async System.Threading.Tasks.Task GameOver(string winnerName)
+	public async Task GameOver(string winnerName)
 	{
 		activePlayer = 0;
 		
 		_communicationLabel.UpdateText(winnerName + " ha vinto!", false);
 		await Task.Delay(1500);
 		GetTree().Quit();
+	}
+
+	public TestPlayerSide GetPlayerRef(int i)
+	{
+		if (i == 1) return _p1;
+		return _p2;
 	}
 	
 	#region TurnMechanics

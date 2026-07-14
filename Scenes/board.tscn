@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://bjnuwqt2n1qwo" path="res://Scenes/player_1_side.tscn" id="1_tnbny"]
 [ext_resource type="PackedScene" uid="uid://batvq4m2q3461" path="res://Scenes/player_2_side.tscn" id="2_2wvcj"]
-[ext_resource type="PackedScene" uid="uid://nvoqrdqtt5ch" path="res://Scenes/pass_button.tscn" id="3_uh3b8"]
-[ext_resource type="PackedScene" uid="uid://dkllkriu7a04u" path="res://Scenes/healthbar.tscn" id="4_shhme"]
+[ext_resource type="PackedScene" uid="uid://nvoqrdqtt5ch" path="res://Scenes/UI/pass_button.tscn" id="3_uh3b8"]
+[ext_resource type="PackedScene" uid="uid://dkllkriu7a04u" path="res://Scenes/UI/healthbar.tscn" id="4_shhme"]
 [ext_resource type="Script" uid="uid://ci6h082sybk0j" path="res://Scripts/CommunicationLabel.cs" id="5_s4i1f"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s4i1f"]
