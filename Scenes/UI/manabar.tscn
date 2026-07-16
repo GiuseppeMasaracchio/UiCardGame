@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bjyk3sokfrpl3"]
 
 [ext_resource type="Texture2D" uid="uid://cogqoitcbdp3g" path="res://Sprites/ArcoDiCirconferenza1-5.png" id="1_1cx43"]
-[ext_resource type="Script" uid="uid://pyboxl3g5p8p" path="res://Scripts/Manabar.cs" id="1_sxu6q"]
+[ext_resource type="Script" uid="uid://pyboxl3g5p8p" path="res://Scripts/UI/Manabar.cs" id="1_sxu6q"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sxu6q"]
 texture = ExtResource("1_1cx43")

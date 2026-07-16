@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://nvoqrdqtt5ch"]
 
-[ext_resource type="Script" uid="uid://bsvgbeymyojxb" path="res://Scripts/PassButton.cs" id="1_bdjsf"]
+[ext_resource type="Script" uid="uid://bsvgbeymyojxb" path="res://Scripts/UI/PassButton.cs" id="1_bdjsf"]
 [ext_resource type="Texture2D" uid="uid://dex51notq2ss8" path="res://Sprites/ArcoDiCirconferenza1-10.png" id="1_rpekm"]
-[ext_resource type="Script" uid="uid://bxc4py7om3wo4" path="res://Scripts/BarsContainer.cs" id="2_jgtj0"]
+[ext_resource type="Script" uid="uid://bxc4py7om3wo4" path="res://Scripts/UI/BarsContainer.cs" id="2_jgtj0"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m3hwu"]
 bg_color = Color(0.5237806, 0.5237806, 0.52378047, 1)
@@ -169,4 +169,4 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_bdjsf")
 
 [node name="Timer" type="Timer" parent="." unique_id=930282368]
-wait_time = 10.0
+wait_time = 6.0

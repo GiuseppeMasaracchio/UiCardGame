@@ -78,8 +78,8 @@ public partial class GameManager : Node2D
 					SelectCreatureToSummon(c);
 					break;
 				
-					//To do: capire come collegare _cardToSummon all'abilityManager
-				// case CardStates.onBoard:
+				 case CardStates.onBoard:
+				//To do: capire come collegare _cardToSummon all'abilityManager
 				// 	if(_cardToSummon == null) c.ActivateEffects(Card.EffectsEnum.attackBuff, _p1, _p2);
 					
 					if (_cardToSummon != null 

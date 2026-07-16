@@ -9,9 +9,11 @@ public partial class ButtonsContainer : VBoxContainer
 	[Export] private Button _settingsButton;
 	[Export] private Button _quitButton;
 
+	[Export] private Button _closeModal;
+
 	[Export] private Panel _modalBackground;
 	[Export] private VBoxContainer _multiplayerButtonsContainer;
-	[Export] private VBoxContainer _settingsButtonsContainer;
+	[Export] private Control _settingsPage;
 	
 	
 	// Called when the node enters the scene tree for the first time.
@@ -20,6 +22,13 @@ public partial class ButtonsContainer : VBoxContainer
 		_multiplayerButton.Pressed += OnMultiplayerPress;
 		_settingsButton.Pressed += OnSettingsPress;
 		_quitButton.Pressed += OnQuitPress;
+
+		_closeModal.Pressed += () =>
+		{
+			_modalBackground.SetVisible(false);
+			_settingsPage.SetVisible(false);
+			_multiplayerButtonsContainer.SetVisible(false);
+		};
 	}
 
 
@@ -38,7 +47,7 @@ public partial class ButtonsContainer : VBoxContainer
 	private void OnSettingsPress()
 	{
 		_modalBackground.SetVisible(true);
-		_settingsButtonsContainer.SetVisible(true);
+		_settingsPage.SetVisible(true);
 	}
 
 	private void OnQuitPress()

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dih0pyrw8dpbn"]
 
-[ext_resource type="Script" uid="uid://buvcn4osscgfe" path="res://Scripts/AbilitiesManager.cs" id="1_h8bdq"]
-[ext_resource type="Script" uid="uid://cc0xqjb7tp32s" path="res://Scripts/DrawAbility.cs" id="1_ukkct"]
+[ext_resource type="Script" uid="uid://buvcn4osscgfe" path="res://Scripts/Abilities/AbilitiesManager.cs" id="1_h8bdq"]
+[ext_resource type="Script" uid="uid://cc0xqjb7tp32s" path="res://Scripts/Abilities/DrawAbility.cs" id="1_ukkct"]
 
 [node name="EffectsContainer" type="VBoxContainer" unique_id=896819246]
 anchors_preset = 15
