@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dncohxallmomj"
-path="res://.godot/imported/shieldIcon (1).svg-cefbdb0ec1dd46d5a2bdef7ceea30ea7.ctex"
+uid="uid://ddr0r0xx0gris"
+path="res://.godot/imported/sword-icon.svg-556414a192fab317e70c643903ae3bf0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/shieldIcon (1).svg"
-dest_files=["res://.godot/imported/shieldIcon (1).svg-cefbdb0ec1dd46d5a2bdef7ceea30ea7.ctex"]
+source_file="res://Sprites/sword-icon.svg"
+dest_files=["res://.godot/imported/sword-icon.svg-556414a192fab317e70c643903ae3bf0.ctex"]
 
 [params]
 

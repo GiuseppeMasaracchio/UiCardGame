@@ -1,32 +1,13 @@
 [gd_scene format=3 uid="uid://bk6omleni5tl0"]
 
 [ext_resource type="Script" uid="uid://r7v7obaqlmel" path="res://Scripts/Card.cs" id="1_0qqmn"]
-[ext_resource type="Texture2D" uid="uid://cd7qtdcg8jmch" path="res://Sprites/swordIcon.svg" id="2_eumee"]
+[ext_resource type="Texture2D" uid="uid://ddr0r0xx0gris" path="res://Sprites/sword-icon.svg" id="2_e6po8"]
 [ext_resource type="Texture2D" uid="uid://cvm07pwlmouwf" path="res://Sprites/CardBack.png" id="2_wf8id"]
-[ext_resource type="Texture2D" uid="uid://dncohxallmomj" path="res://Sprites/shieldIcon (1).svg" id="3_e6po8"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nxf5b"]
-bg_color = Color(0, 0.6316791, 0.97211784, 1)
-corner_radius_top_left = 15
-corner_radius_top_right = 15
-corner_radius_bottom_right = 15
-corner_radius_bottom_left = 15
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kikvd"]
-bg_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 15
-corner_radius_top_right = 15
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rjlel"]
-bg_color = Color(1, 1, 1, 1)
-corner_radius_bottom_right = 15
-corner_radius_bottom_left = 15
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bnspj"]
-texture = ExtResource("2_eumee")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xnv4g"]
-texture = ExtResource("3_e6po8")
+[ext_resource type="Texture2D" uid="uid://dlw5ckfa63isb" path="res://Sprites/shield-icon.svg" id="3_e6po8"]
+[ext_resource type="Texture2D" uid="uid://c632e513xu862" path="res://Sprites/header-background.png" id="3_mm04k"]
+[ext_resource type="Texture2D" uid="uid://i4jt503lp88k" path="res://Sprites/body-background.png" id="3_u5wvb"]
+[ext_resource type="Texture2D" uid="uid://ca40kmfko7w6h" path="res://Sprites/card-background.png" id="3_xnv4g"]
+[ext_resource type="PackedScene" uid="uid://8prfgumccya0" path="res://Scenes/Abilities/ability.tscn" id="4_e6po8"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_brehn"]
 texture = ExtResource("2_wf8id")
@@ -35,7 +16,7 @@ expand_margin_top = 10.0
 expand_margin_right = 13.0
 expand_margin_bottom = 10.0
 
-[node name="Card" type="Control" unique_id=1903305518 node_paths=PackedStringArray("_nameLabel", "_attackLabel", "_healthLabel", "_sacrificesLabel", "_cardBack")]
+[node name="Card" type="Control" unique_id=1903305518 node_paths=PackedStringArray("_cardBack", "_ability", "_nameLabel", "_attackLabel", "_healthLabel", "_sacrificesLabel")]
 custom_minimum_size = Vector2(130, 180)
 layout_mode = 3
 anchors_preset = 8
@@ -50,95 +31,148 @@ offset_bottom = 90.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0qqmn")
-_nameLabel = NodePath("Header/NameLabel")
-_attackLabel = NodePath("Body/AttackLabel")
-_healthLabel = NodePath("Body/HealthLabel")
-_sacrificesLabel = NodePath("Header/SacrificesLabel")
 _cardBack = NodePath("CardBack")
+_ability = NodePath("Body/Abilities/VBoxContainer/Ability")
+_nameLabel = NodePath("Header/NameLabel")
+_attackLabel = NodePath("Body/Attack/AttackLabel")
+_healthLabel = NodePath("Body/Health/HealthLabel")
+_sacrificesLabel = NodePath("Header/SacrificesLabel")
 
-[node name="Background" type="Panel" parent="." unique_id=630849625]
-layout_mode = 0
-offset_right = 100.0
-offset_bottom = 100.0
-scale = Vector2(1.3, 1.8)
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_nxf5b")
-
-[node name="Header" type="Panel" parent="." unique_id=1821998876]
+[node name="Background" type="NinePatchRect" parent="." unique_id=1858792636]
+modulate = Color(0.013941168, 0.22803822, 0.9999406, 1)
 layout_mode = 0
 offset_right = 130.0
-offset_bottom = 30.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_kikvd")
+offset_bottom = 180.0
+texture = ExtResource("3_xnv4g")
+region_rect = Rect2(-0.377285, -0.32626343, 128.2574, 128.76303)
+
+[node name="Header" type="NinePatchRect" parent="." unique_id=1104050780]
+custom_minimum_size = Vector2(130, 35)
+layout_mode = 0
+offset_right = 130.0
+offset_bottom = 35.0
+texture = ExtResource("3_mm04k")
 
 [node name="NameLabel" type="Label" parent="Header" unique_id=269244156]
 layout_mode = 0
-offset_top = 5.0
-offset_right = 130.0
-offset_bottom = 28.0
+offset_left = 27.0
+offset_top = -1.0
+offset_right = 1507.0
+offset_bottom = 681.0
+scale = Vector2(0.05, 0.05)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 500
 text = "Token"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="SacrificesLabel" type="Label" parent="Header" unique_id=983502684]
 layout_mode = 0
-offset_left = 90.0
+offset_left = 103.0
 offset_top = 20.0
-offset_right = 130.0
-offset_bottom = 43.00009
+offset_right = 602.0
+offset_bottom = 457.0
+scale = Vector2(0.05, 0.05)
 theme_override_colors/font_color = Color(0.79897434, 4.379898e-06, 6.738305e-07, 1)
+theme_override_font_sizes/font_size = 320
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Body" type="Panel" parent="." unique_id=192567318]
+[node name="Body" type="NinePatchRect" parent="." unique_id=217736079]
+custom_minimum_size = Vector2(130, 70)
 layout_mode = 0
 offset_top = 110.0
 offset_right = 130.0
 offset_bottom = 180.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_rjlel")
+texture = ExtResource("3_u5wvb")
 
-[node name="AttackLabel" type="Label" parent="Body" unique_id=235799419]
+[node name="Attack" type="Control" parent="Body" unique_id=1909922249]
+anchors_preset = 0
+offset_left = -2.0
+offset_right = 38.0
+offset_bottom = 40.0
+
+[node name="AttackIcon" type="TextureRect" parent="Body/Attack" unique_id=187033585]
 layout_mode = 0
-offset_top = 30.0
-offset_right = 40.0
-offset_bottom = 70.0
+offset_left = 5.0
+offset_top = 37.0
+offset_right = 45.0
+offset_bottom = 77.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_e6po8")
+expand_mode = 1
+
+[node name="AttackLabel" type="Label" parent="Body/Attack" unique_id=235799419]
+clip_contents = true
+layout_mode = 0
+offset_left = 13.0
+offset_top = 4.0
+offset_right = 299.0
+offset_bottom = 686.0
+scale = Vector2(0.05, 0.05)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 500
 text = "1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SwordIcon" type="Panel" parent="Body/AttackLabel" unique_id=950468016]
-layout_mode = 0
-offset_left = -1.0
-offset_top = 13.0
-offset_right = 9.0
-offset_bottom = 23.0
-scale = Vector2(2.005, 2.005)
-theme_override_styles/panel = SubResource("StyleBoxTexture_bnspj")
+[node name="Health" type="Control" parent="Body" unique_id=244829389]
+anchors_preset = 0
+offset_left = 1.0
+offset_right = 41.0
+offset_bottom = 40.0
 
-[node name="HealthLabel" type="Label" parent="Body" unique_id=838710130]
+[node name="HealthIcon" type="TextureRect" parent="Body/Health" unique_id=681180150]
 layout_mode = 0
-offset_left = 90.0
-offset_top = 30.0
-offset_right = 130.0
-offset_bottom = 70.0
+offset_left = 99.0
+offset_top = 6.000002
+offset_right = 139.0
+offset_bottom = 46.0
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("3_e6po8")
+expand_mode = 1
+
+[node name="HealthLabel" type="Label" parent="Body/Health" unique_id=838710130]
+layout_mode = 0
+offset_left = 104.0
+offset_top = 34.0
+offset_right = 390.0
+offset_bottom = 716.0
+scale = Vector2(0.05, 0.05)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 500
 text = "1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ShieldIcon" type="Panel" parent="Body/HealthLabel" unique_id=1923489041]
+[node name="Abilities" type="Control" parent="Body" unique_id=323096241]
+anchors_preset = 0
+offset_left = 31.0
+offset_right = 98.0
+offset_bottom = 71.0
+
+[node name="Background" type="NinePatchRect" parent="Body/Abilities" unique_id=623753715]
+modulate = Color(0.49747366, 0.49747366, 0.49747366, 1)
 layout_mode = 0
-offset_left = 24.0
-offset_top = 13.0
-offset_right = 64.0
-offset_bottom = 53.0
-scale = Vector2(0.39, 0.39)
-theme_override_styles/panel = SubResource("StyleBoxTexture_xnv4g")
+offset_right = 68.0
+offset_bottom = 70.0
+texture = ExtResource("3_xnv4g")
+region_rect = Rect2(-0.377285, -0.32626343, 128.2574, 128.76303)
+
+[node name="VBoxContainer" type="GridContainer" parent="Body/Abilities" unique_id=207439809]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 1.0
+offset_right = 2394.0
+offset_bottom = 1237.3633
+scale = Vector2(0.055, 0.055)
+columns = 2
+
+[node name="Ability" parent="Body/Abilities/VBoxContainer" unique_id=96720180 node_paths=PackedStringArray("allIcons") instance=ExtResource("4_e6po8")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+allIcons = [null, null, null, null, NodePath("ShieldIcon"), NodePath("SwordIcon"), NodePath("CardsIcon"), null, null]
 
 [node name="CardBack" type="Panel" parent="." unique_id=1107935315]
 visible = false

@@ -3,15 +3,26 @@ using System;
 
 public partial class Card : Control
 {
-	[Export] private Label _nameLabel, _attackLabel, _healthLabel, _sacrificesLabel;
+	public enum CardStates
+	{
+		inDeck,
+		inHand,
+		onBoard,
+		removed
+	}
+	
 	[Export] private Panel _cardBack;
+	[Export] private Ability _ability;
+	[ExportGroup("Labels")]
+	[Export] private Label _nameLabel, _attackLabel, _healthLabel, _sacrificesLabel;
 
 	private Vector2 startingStats;
 	private Vector2 currentStats;
 	
-	private GameManager.CardStates status;
+	private CardStates status;
 	public int sacrificesNeeded;
 	public bool isToken = false;
+
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -27,24 +38,24 @@ public partial class Card : Control
 		}
 	}
 	
-	public void UpdateStatus(GameManager.CardStates newState)
+	public void UpdateStatus(CardStates newState)
 	{
 		status = newState;
 		switch (newState)
 		{
-			case  GameManager.CardStates.inDeck:
+			case  CardStates.inDeck:
 				MouseFilter = MouseFilterEnum.Ignore;
 				break;
 			
-			case GameManager.CardStates.removed:
+			case CardStates.removed:
 				MouseFilter = MouseFilterEnum.Ignore;
 				break;
 			
-			case GameManager.CardStates.inHand:
+			case CardStates.inHand:
 				MouseFilter = MouseFilterEnum.Stop;
 				break;
 			
-			case GameManager.CardStates.onBoard:
+			case CardStates.onBoard:
 				MouseFilter = MouseFilterEnum.Stop;
 				break;
 		}
@@ -80,7 +91,7 @@ public partial class Card : Control
 		return (int)currentStats.Y;
 	}
 
-	public GameManager.CardStates GetCurrentStatus()
+	public CardStates GetCurrentStatus()
 	{
 		return status;
 	}
@@ -95,22 +106,22 @@ public partial class Card : Control
 		if (toBeParent is not Node) return;
 		
 		
-		if(toBeParent is Hand) UpdateStatus(GameManager.CardStates.inHand);
-		if (toBeParent is EmptySlot) UpdateStatus(GameManager.CardStates.onBoard);
+		if(toBeParent is Hand) UpdateStatus(CardStates.inHand);
+		if (toBeParent is EmptySlot) UpdateStatus(CardStates.onBoard);
 		if(toBeParent is Deck)
 		{
 			Deck deck =  toBeParent as Deck;
 			
 			if(!deck.isRemovedDeck)
 			{
-				UpdateStatus(GameManager.CardStates.inDeck);
+				UpdateStatus(CardStates.inDeck);
 				ShowBack(true);
 			}
 			else
 			{
 				if(isToken) SetVisible(false);
 				UpdateStats((int)startingStats.X,  (int)startingStats.Y);
-				UpdateStatus(GameManager.CardStates.removed);
+				UpdateStatus(CardStates.removed);
 			}
 		}
 		
@@ -120,6 +131,4 @@ public partial class Card : Control
 		
 		SetPosition(Vector2.Zero);
 	}
-
-	//To do effetti
 }

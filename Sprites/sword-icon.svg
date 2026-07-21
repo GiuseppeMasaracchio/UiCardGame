@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="597" height="597" viewBox="0 0 1080 1080" xml:space="preserve">
+<desc>Created with Fabric.js 6.5.3</desc>
+<defs>
+</defs>
+<g transform="matrix(30.9359 -30.9359 30.9359 30.9359 525.9107 550)"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"  transform=" translate(-8, -8)" d="M 16 0 L 13 0 L 3.7071 9.2929 L 2.2071 7.7929 L 0.7929 9.2071 L 3.0858 11.5 L 1.5835 13.0023 C 1.5559 13.0008 1.528 13 1.5 13 C 0.6716 13 0 13.6716 0 14.5 C 0 15.3284 0.6716 16 1.5 16 C 2.3284 16 3 15.3284 3 14.5 C 3 14.472 2.9992 14.4441 2.9977 14.4165 L 4.5 12.9142 L 6.7929 15.2071 L 8.2071 13.7929 L 6.7071 12.2929 L 16 3 L 16 0 Z" stroke-linecap="round" />
+</g>
+</svg>

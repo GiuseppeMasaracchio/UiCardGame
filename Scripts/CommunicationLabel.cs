@@ -35,5 +35,6 @@ public partial class CommunicationLabel : Control
 		_timer.Start(.4f);
 		await ToSignal(_timer,  Timer.SignalName.Timeout);
 		SetVisible(false);
+		GameManager.Instance.PrintNewHint(null);
 	}
 }

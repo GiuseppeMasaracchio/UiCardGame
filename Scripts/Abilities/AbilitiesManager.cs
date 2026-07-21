@@ -1,43 +1,59 @@
 using Godot;
 using System;
 
-public partial class AbilitiesManager : VBoxContainer
+public partial class AbilitiesManager : Control
 {
-	public enum AbilitiesEnum
-	{
-		attackBuff,
-		oppAttackNerf,
-		healthBuff,
-		draw1Token,
-		draw1Card,
-	};
+	#region Abilities Definition
+		public enum AbilitiesNames
+		{
+			attackBuff,
+			oppAttackNerf,
+			healthBuff,
+			draw1Token,
+			draw1Card,
+		};
+		
+		public Godot.Collections.Dictionary<AbilitiesNames, int> abilitiesCost = new Godot.Collections.Dictionary<AbilitiesNames, int>()
+		{
+			{ AbilitiesNames.attackBuff , 1},
+			{ AbilitiesNames.oppAttackNerf, 2},
+			{ AbilitiesNames.healthBuff , 3},
+			{ AbilitiesNames.draw1Token , 3},
+			{ AbilitiesNames.draw1Card , 4},
+		};
+	#endregion
 
-	[Export] private Card _card;
-	
 	private TestPlayerSide p1, p2;
+	private Card _cardToActivate;
 
+	
 	public override void _Ready()
 	{
 		p1 = GameManager.Instance.GetPlayerRef(1);
 		p2 = GameManager.Instance.GetPlayerRef(2);
 	}
 
-	public void ActivateAbility(AbilitiesEnum ability, int cost)
+	
+	
+	public void CastAbility(AbilitiesNames abilityNames)
 	{
-		if (p1._manabar.mana < cost) return;
-		switch (ability)
+		if (p1._manabar.mana < abilitiesCost[abilityNames]) return;
+		switch (abilityNames)
 		{
-			case AbilitiesEnum.draw1Card:
+			case AbilitiesNames.draw1Card:
 				Draw1Card();
 				break;
-			case AbilitiesEnum.attackBuff:
+			case AbilitiesNames.attackBuff:
 				AttackBuff();
 				break;
-			case AbilitiesEnum.healthBuff:
+			case AbilitiesNames.healthBuff:
 				HealthBuff();
 				break;
-			case  AbilitiesEnum.draw1Token:
+			case  AbilitiesNames.draw1Token:
 				Draw1Token();
+				break;
+			case AbilitiesNames.oppAttackNerf:
+				OppAttackNerf(IsInGroup("P1") ? p2 : p1);
 				break;
 		}
 	}
@@ -48,12 +64,12 @@ public partial class AbilitiesManager : VBoxContainer
 	}
 	public void AttackBuff()
 	{
-		_card.UpdateStats(_card.GetAttack() + 1, _card.GetHealth());
+		_cardToActivate.UpdateStats(_cardToActivate.GetAttack() + 1, _cardToActivate.GetHealth());
 	}
-
+	
 	public void HealthBuff()
 	{
-		_card.UpdateStats(_card.GetAttack(),_card.GetHealth() + 1);
+		_cardToActivate.UpdateStats(_cardToActivate.GetAttack(),_cardToActivate.GetHealth() + 1);
 	}
 
 	public void Draw1Token()
@@ -65,7 +81,18 @@ public partial class AbilitiesManager : VBoxContainer
 	{
 		int index = GetParent().GetIndex();
 		Card tempCard = oppRef._slotsContainer.GetCardInSlot(4-index);
+		
 		if (tempCard == null) return;
 		tempCard.UpdateStats(tempCard.GetAttack() - 1, tempCard.GetHealth());
+	}
+
+	public void CardToActivate(Card c)
+	{
+		_cardToActivate = c;
+	}
+
+	public Card GetCardToActivate()
+	{
+		return _cardToActivate;
 	}
 }

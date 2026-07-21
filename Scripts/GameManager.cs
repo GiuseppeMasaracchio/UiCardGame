@@ -7,20 +7,13 @@ using System.Threading.Tasks;
 public partial class GameManager : Node2D
 {
 	public static GameManager Instance;
-	public enum CardStates
-	{
-		inDeck,
-		inHand,
-		onBoard,
-		removed
-	}
 
 	private Card _cardToSummon;
 	private Dictionary<Card, int> removedQueue = new Dictionary<Card, int>();
+	private AbilitiesManager _abilitiesManager = new AbilitiesManager();
 
 
 	private int ap = 0;
-
 	private int activePlayer
 	{
 		get => ap;
@@ -37,7 +30,6 @@ public partial class GameManager : Node2D
 	private bool hasGameStarted = false;
 	private bool hasP1Drawn = false;
 
-	public int turnCounter = 0;
 	
 	private Healthbar _healthbar;
 	private CommunicationLabel _communicationLabel;
@@ -62,7 +54,11 @@ public partial class GameManager : Node2D
 	public override void _Input(InputEvent @event)
 	{
 		if(Input.IsActionJustPressed("Esc")) GetTree().Quit();
-		if(Input.IsActionJustPressed("Right Click")) CancelAction();
+		if(Input.IsActionJustPressed("Right Click"))
+		{
+			if(_cardToSummon != null) CancelAction();
+			//if (_abilitiesManager.GetCardToActivate() != null) CancelAbilityCasting();
+		}	
 	}
 	#region Buttons Methods
 		public void OnThisCardClick(Card c)
@@ -74,18 +70,31 @@ public partial class GameManager : Node2D
 			
 			switch (c.GetCurrentStatus())
 			{
-				case CardStates.inHand:
+				case Card.CardStates.inHand:
 					SelectCreatureToSummon(c);
 					break;
 				
-				 case CardStates.onBoard:
+				 case Card.CardStates.onBoard:
 				//To do: capire come collegare _cardToSummon all'abilityManager
-				// 	if(_cardToSummon == null) c.ActivateEffects(Card.EffectsEnum.attackBuff, _p1, _p2);
+					if (_cardToSummon == null)
+					{
+						_abilitiesManager.CardToActivate(c);
+					}
 					
 					if (_cardToSummon != null 
-					    && _cardToSummon.sacrificesNeeded > 0) SacrificeCreature(c);
+					    && _cardToSummon.sacrificesNeeded > 0) 
+						SacrificeCreature(c);
 					break;
 			}
+		}
+
+		public void OnAbilityClick(AbilitiesManager.AbilitiesNames ability)
+		{
+			if (!hasP1Drawn) return;
+			if(activePlayer != 1) return;
+			if (_abilitiesManager.GetCardToActivate() == null) return;
+			
+			_abilitiesManager.CastAbility(ability);
 		}
 		
 		public void OnSlotClick(EmptySlot s)
@@ -114,7 +123,9 @@ public partial class GameManager : Node2D
 			
 			if (hasP1Drawn) return;
 			DrawFromThisDeck(deck);
-			_communicationLabel.UpdateText("Seleziona la carta da evocare", true);
+			PrintNewHint("Seleziona la carta\nin mano da evocare");
+			PrintNewHint("oppure una carta in campo\nper attivarne l'effetto");
+			//_communicationLabel.UpdateText("Seleziona la carta da evocare", true);
 			
 			hasP1Drawn = true;
 		}
@@ -167,7 +178,8 @@ public partial class GameManager : Node2D
 		if (deck.isRemovedDeck) return;
 		if (deck.cardArray.Count <= 0)
 		{
-			_communicationLabel.UpdateText("Non ci sono carte nel mazzo", true);
+			PrintNewHint("Non ci sono carte nel mazzo");
+			//_communicationLabel.UpdateText("Non ci sono carte nel mazzo", true);
 			return;
 		}
 		
@@ -193,6 +205,12 @@ public partial class GameManager : Node2D
 		_communicationLabel.UpdateText("", true);
 	}
 
+	public void CancelAbilityCasting()
+	{
+		_abilitiesManager.CardToActivate(null);
+		//_detailsToShow = null;
+	}
+
 	public async Task GameOver(string winnerName)
 	{
 		activePlayer = 0;
@@ -206,6 +224,17 @@ public partial class GameManager : Node2D
 	{
 		if (i == 1) return _p1;
 		return _p2;
+	}
+	
+	private List<string> hintList = new List<string>();
+
+	public void PrintNewHint(string newHint)
+	{
+		if(newHint != null) hintList.Add(newHint);
+		if (hintList.Count <= 0) return;
+		
+		_communicationLabel.UpdateText(hintList[0], true);
+		hintList.RemoveAt(0);
 	}
 	
 	#region TurnMechanics
@@ -230,7 +259,8 @@ public partial class GameManager : Node2D
 			{
 				case 1:
 					if (hasP1Drawn) hasP1Drawn = false;
-					_communicationLabel.UpdateText("Pesca da un mazzo", true);
+					PrintNewHint("Pesca da un mazzo");
+					//_communicationLabel.UpdateText("Pesca da un mazzo", true);
 					_p1.BeginTurn();
 					_passButton.ResetTimer();
 					break;
@@ -240,7 +270,8 @@ public partial class GameManager : Node2D
 					_p2.BeginTurn();
 					await _p2.PlayTurn();
 					EndTurn();
-					_communicationLabel.UpdateText("Il P2 ha passato", true);
+					PrintNewHint("Il P2 ha passato");
+					//_communicationLabel.UpdateText("Il P2 ha passato", true);
 					break;
 			}
 		}

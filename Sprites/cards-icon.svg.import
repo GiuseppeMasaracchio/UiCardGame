@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cd7qtdcg8jmch"
-path="res://.godot/imported/swordIcon.svg-77128e092603eeda9dea329bb3a298a1.ctex"
+uid="uid://uytspcpg8fpb"
+path="res://.godot/imported/cards-icon.svg-b6313b3d80c3df4fffe6de944399fc13.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/swordIcon.svg"
-dest_files=["res://.godot/imported/swordIcon.svg-77128e092603eeda9dea329bb3a298a1.ctex"]
+source_file="res://Sprites/cards-icon.svg"
+dest_files=["res://.godot/imported/cards-icon.svg-b6313b3d80c3df4fffe6de944399fc13.ctex"]
 
 [params]
 
