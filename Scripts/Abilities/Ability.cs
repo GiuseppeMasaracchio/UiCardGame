@@ -1,5 +1,4 @@
 using Godot;
-using System;
 
 public partial class Ability : Control
 {
@@ -17,7 +16,10 @@ public partial class Ability : Control
 
 	public override void _Ready()
 	{
-		MouseEntered += () => { GameManager.Instance.OnAbilityHover(abilityName); };
+		MouseEntered += () =>
+		{
+			GameManager.Instance.OnAbilityHover(abilityName);
+		};
 	}
 
 	public override void _GuiInput(InputEvent @event)
@@ -30,12 +32,17 @@ public partial class Ability : Control
 		}
 	}
 
-	private void ChangeIcons(AbilitiesManager.AbilitiesNames newAbilityNames)
+	public void HideIcons()
 	{
 		foreach (Control icon in allIcons)
 		{
 			icon.SetVisible(false);
 		}
+	}
+
+	private void ChangeIcons(AbilitiesManager.AbilitiesNames newAbilityNames)
+	{
+		HideIcons();
 		switch (newAbilityNames)
 		{
 			case AbilitiesManager.AbilitiesNames.attackBuff:

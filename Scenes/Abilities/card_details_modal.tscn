@@ -22,7 +22,7 @@ corner_radius_top_right = 50
 corner_radius_bottom_right = 50
 corner_radius_bottom_left = 50
 
-[node name="CardDetailsModal" type="Control" unique_id=676370702 node_paths=PackedStringArray("_gigantCard", "_labelsContainer")]
+[node name="CardDetailsModal" type="Control" unique_id=676370702 node_paths=PackedStringArray("_gigantCard", "_detailsLabel")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -31,7 +31,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_x6a20")
 _gigantCard = NodePath("GiantCard")
-_labelsContainer = NodePath("LabelsContainer")
+_detailsLabel = NodePath("LabelsContainer/DetailsLabel")
 
 [node name="Hint" type="Label" parent="." unique_id=589395382]
 layout_mode = 1
@@ -64,7 +64,7 @@ grow_horizontal = 0
 grow_vertical = 2
 alignment = 1
 
-[node name="Label" type="Label" parent="LabelsContainer" unique_id=650182817]
+[node name="DetailsLabel" type="Label" parent="LabelsContainer" unique_id=650182817]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 150

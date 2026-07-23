@@ -26,7 +26,6 @@ public class TestPlayerSide
 			{
 				currentHand[i].ShowBack(false);
 				currentHand[i].GetAdoptedFrom(_slotsContainer.GetRandomEmptySlot());
-				GD.Print($"Evocazione di {currentHand[i].Name}");
 				await Task.Delay(1000);
 			}
 		}
@@ -39,7 +38,6 @@ public class TestPlayerSide
 			for (int k = 0; k < currentHand[i].sacrificesNeeded; k++)
 			{
 				_slotsContainer.GetRandomCreature().GetAdoptedFrom(_removedDeck);
-				GD.Print($"Sacrificio di {currentHand[i].Name}");
 				await Task.Delay(1000);
 			}
 			//evoca esattamente la prima carta possibile e poi passa

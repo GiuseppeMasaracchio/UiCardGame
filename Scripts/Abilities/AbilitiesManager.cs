@@ -54,17 +54,32 @@ public partial class AbilitiesManager : Control
 		FillAbilitiesList();
 	}
 
-	public void ShowCardDetails(Card c)
+	public void ShowDetailsModal(Card c)
 	{
+		if (detailsModal == null) return;
+		
 		if (detailsModal.IsVisible()) return;
 
 		_cardToActivate = c;
 		detailsModal._gigantCard = c;
-		detailsModal.ShowAbilityDetail(hoveredAbility);
+		//detailsModal.ShowAbilityDetail(hoveredAbility);
+		detailsModal.UpdateDetails(hoveredAbility.description);
+		detailsModal.SetVisible(true);
+	}
+
+	public void HideDetailsModal()
+	{
+		if (detailsModal == null) return;
+		
+		_cardToActivate = null;
+		detailsModal._gigantCard = null;
+		detailsModal.SetVisible(false);
 	}
 	
 	public void CastAbility(AbilitiesNames abilityNames)
 	{
+		if (p1 == null || p1._manabar == null) return;
+		
 		if (p1._manabar.maxMana < abilitiesInfo[(int)abilityNames].cost)
 		{
 			GameManager.Instance.PrintNewHint("Non hai abbastanza mana");

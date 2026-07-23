@@ -7,28 +7,6 @@ public partial class Manabar : Control
 	[Export] private Label _label;
 
 	public int maxMana = 0, currentMana;
-
-	private int _maxMana
-	{
-		get => maxMana;
-		set
-		{
-			if (maxMana == value) return;
-			maxMana = value;
-			UpdateLabel();
-		}
-	}
-
-	private int _currentMana
-	{
-		get => currentMana;
-		set
-		{
-			if (currentMana == value) return;
-			currentMana = value;
-			UpdateLabel();
-		}
-	}
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -40,12 +18,14 @@ public partial class Manabar : Control
 	{
 		_bars[maxMana].SetVisible(true);
 		if(maxMana < 4) maxMana++;
+		UpdateLabel();
 	}
 
 	public void DecreaseMaxMana()
 	{
 		_bars[maxMana].SetVisible(false);
 		if (maxMana >= 0) maxMana--;
+		UpdateLabel();
 	}
 
 	public void Refillmana()
@@ -53,6 +33,7 @@ public partial class Manabar : Control
 		foreach (Panel b in _bars)
 			b.SetModulate(Colors.Aqua);
 		currentMana = maxMana;
+		UpdateLabel();
 	}
 
 	public void SpendMana(int cost)
@@ -60,6 +41,7 @@ public partial class Manabar : Control
 		for (int i = 1; i < cost; i++)
 			_bars[^i].SetModulate(Colors.White);
 		currentMana -= cost;
+		UpdateLabel();
 	}
 
 	private void UpdateLabel()

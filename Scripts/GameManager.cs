@@ -1,7 +1,5 @@
 using Godot;
-using System;
 using System.Collections.Generic;
-using System.Net.Mime;
 using System.Threading.Tasks;
 
 public partial class GameManager : Node2D
@@ -11,7 +9,6 @@ public partial class GameManager : Node2D
 	private Card _cardToSummon;
 	private Dictionary<Card, int> removedQueue = new Dictionary<Card, int>();
 	private AbilitiesManager _abilitiesManager = new AbilitiesManager();
-	private CardDetailsModal _detailsModal;
 
 
 	private int ap = 0;
@@ -42,7 +39,7 @@ public partial class GameManager : Node2D
 	{
 		Instance = this;
 		
-		//Input.MouseMode = Input.MouseModeEnum.Confined;
+		Input.MouseMode = Input.MouseModeEnum.Confined;
 	}
 
 	public override async void _PhysicsProcess(double delta)
@@ -54,11 +51,12 @@ public partial class GameManager : Node2D
 	
 	public override void _Input(InputEvent @event)
 	{
+		//Provvisorio
 		if(Input.IsActionJustPressed("Esc")) GetTree().Quit();
 		if(Input.IsActionJustPressed("Right Click"))
 		{
 			if(_cardToSummon != null) CancelAction();
-			//if (_abilitiesManager.GetCardToActivate() != null) CancelAbilityCasting();
+			if (_abilitiesManager.detailsModal.IsVisible()) _abilitiesManager.HideDetailsModal();
 		}	
 	}
 	#region Buttons Methods
@@ -79,12 +77,12 @@ public partial class GameManager : Node2D
 
 					if (_cardToSummon == null
 					    && _abilitiesManager._cardToActivate == null)
-						return;
 						
-					
+						_abilitiesManager.ShowDetailsModal(c);
 					
 					if (_cardToSummon != null 
-					    && _cardToSummon.sacrificesNeeded > 0) 
+					    && removedQueue.Count < _cardToSummon.sacrificesNeeded) 
+						
 						SacrificeCreature(c);
 					break;
 			}
@@ -133,6 +131,9 @@ public partial class GameManager : Node2D
 		
 		public void OnAbilityClick(AbilitiesManager.AbilitiesNames ability)
 		{
+			if (_abilitiesManager == null) return;
+			
+			if (activePlayer != 1) return;
 			if (_abilitiesManager._cardToActivate == null) return;
 			
 			_abilitiesManager.CastAbility(ability);
@@ -140,6 +141,9 @@ public partial class GameManager : Node2D
 
 		public void OnAbilityHover(AbilitiesManager.AbilitiesNames ability)
 		{
+			if (_abilitiesManager == null || _abilitiesManager.detailsModal == null) return;
+			
+			if (activePlayer != 1) return;
 			if(_abilitiesManager.detailsModal.IsVisible()) return;
 			if(_abilitiesManager._cardToActivate == null) return;
 			
@@ -153,7 +157,7 @@ public partial class GameManager : Node2D
 			//Esci se non ci sono i sacrifici
 			if (c.sacrificesNeeded > _p1._slotsContainer.GetCreaturesCount()) 
 			{
-				_communicationLabel.UpdateText("Mancano le creature\nda sacrificare", true);
+				_communicationLabel.AddNewLine("Mancano le creature\nda sacrificare");
 				return;
 			}
 
@@ -161,9 +165,9 @@ public partial class GameManager : Node2D
 			_p1._hand.ShowOnlyThisCard(c); 
 
 			if (c.sacrificesNeeded - removedQueue.Count == 0) 
-				_communicationLabel.UpdateText("Seleziona lo slot per evocare", true);
+				PrintNewHint("Seleziona lo slot per evocare");
 			else
-				_communicationLabel.UpdateText("Sacrifica " + (c.sacrificesNeeded - removedQueue.Count), false);
+				_communicationLabel.WriteText("Sacrifica " + (c.sacrificesNeeded - removedQueue.Count));
 			
 			_cardToSummon = c;
 		}
@@ -176,8 +180,9 @@ public partial class GameManager : Node2D
 			c.GetAdoptedFrom(c.isToken ? _p1._tokensDeck : _p1._removedDeck);
 
 			if(_cardToSummon.sacrificesNeeded - removedQueue.Count > 0)
-				_communicationLabel.UpdateText("Ancora " + (_cardToSummon.sacrificesNeeded - removedQueue.Count) + " sacrifici", false);
-			else _communicationLabel.UpdateText("Seleziona lo slot", true);
+				_communicationLabel.WriteText("Ancora " + (_cardToSummon.sacrificesNeeded - removedQueue.Count) + " sacrifici");
+			else 
+				PrintNewHint("Seleziona lo slot"); 
 		}
 	#endregion
 	public void DrawFromThisDeck(Deck deck)
@@ -186,7 +191,6 @@ public partial class GameManager : Node2D
 		if (deck.cardArray.Count <= 0)
 		{
 			PrintNewHint("Non ci sono carte nel mazzo");
-			//_communicationLabel.UpdateText("Non ci sono carte nel mazzo", true);
 			return;
 		}
 		
@@ -209,20 +213,14 @@ public partial class GameManager : Node2D
 		//Libera le variabili
 		_cardToSummon = null;
 		removedQueue.Clear();
-		_communicationLabel.UpdateText("", true);
+		_communicationLabel.AddNewLine("");
 	}
-
-	public void CancelAbilityCasting()
-	{
-		_abilitiesManager._cardToActivate = null;
-		//_detailsToShow = null;
-	}
-
+	
 	public async Task GameOver(string winnerName)
 	{
 		activePlayer = 0;
 		
-		_communicationLabel.UpdateText(winnerName + " ha vinto!", false);
+		_communicationLabel.WriteText(winnerName + " ha vinto!");
 		await Task.Delay(1500);
 		GetTree().Quit();
 	}
@@ -234,13 +232,12 @@ public partial class GameManager : Node2D
 	}
 	
 	private List<string> hintList = new List<string>();
-
 	public void PrintNewHint(string newHint)
 	{
 		if(newHint != null) hintList.Add(newHint);
 		if (hintList.Count <= 0) return;
 		
-		_communicationLabel.UpdateText(hintList[0], true);
+		_communicationLabel.AddNewLine(hintList[0]);
 		hintList.RemoveAt(0);
 	}
 	
@@ -267,18 +264,16 @@ public partial class GameManager : Node2D
 				case 1:
 					if (hasP1Drawn) hasP1Drawn = false;
 					PrintNewHint("Pesca da un mazzo");
-					//_communicationLabel.UpdateText("Pesca da un mazzo", true);
 					_p1.BeginTurn();
 					_passButton.ResetTimer();
 					break;
 				
 				case 2:
-					_communicationLabel.UpdateText("Tocca al P2", false);
+					_communicationLabel.WriteText("Tocca al P2");
 					_p2.BeginTurn();
 					await _p2.PlayTurn();
 					EndTurn();
 					PrintNewHint("Il P2 ha passato");
-					//_communicationLabel.UpdateText("Il P2 ha passato", true);
 					break;
 			}
 		}
@@ -396,7 +391,7 @@ public partial class GameManager : Node2D
 
 		public void SetCardDetailsModal(CardDetailsModal cdm)
 		{
-			_detailsModal = cdm;
+			_abilitiesManager.detailsModal = cdm;
 		}
 	#endregion
 }

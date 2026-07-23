@@ -1,11 +1,14 @@
 using Godot;
-using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 public partial class CommunicationLabel : Control
 {
 	[Export] private Label _label; 
 	[Export] private Timer _timer;
+
+	private List<string> stringList = new List<string>();
+	private bool isBusy = false;
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -18,22 +21,33 @@ public partial class CommunicationLabel : Control
 	{
 	}
 
-	public async void UpdateText(string newText, bool fadeout)
+	public void AddNewLine(string newString)
 	{
+		stringList.Add(newString);
+		if(!isBusy) WriteTextWithFadeout(newString);
+	}
+
+	public async Task WriteText(string line)
+	{
+		SetVisible(true);
 		_label.Text = "";
-		
-		foreach (Char c in newText)
+
+		isBusy = true;
+		foreach (char c in line)
 		{
-			_timer.Start(.01f);
-			await ToSignal(_timer, Timer.SignalName.Timeout);
+			await Task.Delay(40);
 			_label.Text += c;
-		
-			if(!IsVisible()) SetVisible(true);
 		}
 
-		if (!fadeout) return;
-		_timer.Start(.4f);
-		await ToSignal(_timer,  Timer.SignalName.Timeout);
+		isBusy = false;
+	}
+
+	private async Task WriteTextWithFadeout(string newText)
+	{
+		await WriteText(newText);
+
+		await Task.Delay(100);
+		_label.Text = "";
 		SetVisible(false);
 		GameManager.Instance.PrintNewHint(null);
 	}
