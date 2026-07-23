@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Collections.Generic;
 
 public partial class AbilitiesManager : Control
 {
@@ -12,32 +13,64 @@ public partial class AbilitiesManager : Control
 			draw1Token,
 			draw1Card,
 		};
-		
-		public Godot.Collections.Dictionary<AbilitiesNames, int> abilitiesCost = new Godot.Collections.Dictionary<AbilitiesNames, int>()
+
+		public struct AbilitiesManualEntry
 		{
-			{ AbilitiesNames.attackBuff , 1},
-			{ AbilitiesNames.oppAttackNerf, 2},
-			{ AbilitiesNames.healthBuff , 3},
-			{ AbilitiesNames.draw1Token , 3},
-			{ AbilitiesNames.draw1Card , 4},
-		};
+			public AbilitiesNames name;
+			public int cost;
+			public string description;
+
+			public AbilitiesManualEntry(AbilitiesNames n, int c, string d)
+			{
+				name = n;
+				cost = c;
+				description = d;
+			}
+		}
+		
+		List<AbilitiesManualEntry> abilitiesInfo = new List<AbilitiesManualEntry>();
+		private void FillAbilitiesList()
+		{
+			abilitiesInfo.Add( new AbilitiesManualEntry(AbilitiesNames.attackBuff, 2, "Aumenta di 1 l'attacco della carta"));
+			abilitiesInfo.Add(new AbilitiesManualEntry(AbilitiesNames.oppAttackNerf, 3, "Pesca 1 carta dal mazzo dei token"));
+			abilitiesInfo.Add(new AbilitiesManualEntry(AbilitiesNames.healthBuff, 3, "Aumenta di 1 la salute della carta"));
+			abilitiesInfo.Add(new AbilitiesManualEntry(AbilitiesNames.draw1Token, 3, "Pesca 1 carta dal mazzo dei token"));
+			abilitiesInfo.Add(new AbilitiesManualEntry(AbilitiesNames.draw1Card, 4, "Pesca 1 carta dal mazzo"));
+		}
+		
+		private AbilitiesManualEntry hoveredAbility;
 	#endregion
 
 	private TestPlayerSide p1, p2;
-	private Card _cardToActivate;
+	public Card _cardToActivate;
+	public CardDetailsModal detailsModal;
 
 	
 	public override void _Ready()
 	{
 		p1 = GameManager.Instance.GetPlayerRef(1);
 		p2 = GameManager.Instance.GetPlayerRef(2);
+		
+		FillAbilitiesList();
 	}
 
-	
+	public void ShowCardDetails(Card c)
+	{
+		if (detailsModal.IsVisible()) return;
+
+		_cardToActivate = c;
+		detailsModal._gigantCard = c;
+		detailsModal.ShowAbilityDetail(hoveredAbility);
+	}
 	
 	public void CastAbility(AbilitiesNames abilityNames)
 	{
-		if (p1._manabar.mana < abilitiesCost[abilityNames]) return;
+		if (p1._manabar.maxMana < abilitiesInfo[(int)abilityNames].cost)
+		{
+			GameManager.Instance.PrintNewHint("Non hai abbastanza mana");
+			return;
+		}
+		
 		switch (abilityNames)
 		{
 			case AbilitiesNames.draw1Card:
@@ -56,6 +89,7 @@ public partial class AbilitiesManager : Control
 				OppAttackNerf(IsInGroup("P1") ? p2 : p1);
 				break;
 		}
+		p1._manabar.SpendMana(abilitiesInfo[(int)abilityNames].cost);
 	}
 
 	public void Draw1Card()
@@ -86,13 +120,8 @@ public partial class AbilitiesManager : Control
 		tempCard.UpdateStats(tempCard.GetAttack() - 1, tempCard.GetHealth());
 	}
 
-	public void CardToActivate(Card c)
+	public void SetHoveredAbility(AbilitiesNames ability)
 	{
-		_cardToActivate = c;
-	}
-
-	public Card GetCardToActivate()
-	{
-		return _cardToActivate;
+		hoveredAbility = abilitiesInfo[(int)ability];
 	}
 }

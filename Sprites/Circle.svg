@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="543" height="543" viewBox="0 0 1080 1080" xml:space="preserve">
+<desc>Created with Fabric.js 6.5.3</desc>
+<defs>
+</defs>
+<g transform="matrix(0.2445 0 0 0.2468 35 35)"  >
+<g style=""   >
+		<g transform="matrix(0.5528 0 0 0.5528 -1.365 0)"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-256, -256)" d="M 0 0 L 512 0 L 512 512 L 0 512 Z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(0.5933 0 0 0.5933 4.6623 -2.9663)"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,255,255); fill-rule: nonzero; opacity: 1;"  transform=" translate(-255.975, -255.975)" d="M 256 23.05 C 127.5 23.05 23.05 127.5 23.05 256 C 23.05 384.5 127.5 488.9 256 488.9 C 384.5 488.9 488.9 384.5 488.9 256 C 488.9 127.5 384.5 23.05 256 23.05 Z" stroke-linecap="round" />
+</g>
+</g>
+</g>
+</svg>

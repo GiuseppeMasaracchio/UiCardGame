@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://i4jt503lp88k"
-path="res://.godot/imported/body-background.png-cd8c53e83fa801f0a0b8008a4b470c1e.ctex"
+uid="uid://3x5nt1ig05ax"
+path="res://.godot/imported/WhiteSprite.png-fbf3dcbd69dcaaef19e5ecfa1266939a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/body-background.png"
-dest_files=["res://.godot/imported/body-background.png-cd8c53e83fa801f0a0b8008a4b470c1e.ctex"]
+source_file="res://Sprites/WhiteSprite.png"
+dest_files=["res://.godot/imported/WhiteSprite.png-fbf3dcbd69dcaaef19e5ecfa1266939a.ctex"]
 
 [params]
 

@@ -11,6 +11,7 @@ public partial class GameManager : Node2D
 	private Card _cardToSummon;
 	private Dictionary<Card, int> removedQueue = new Dictionary<Card, int>();
 	private AbilitiesManager _abilitiesManager = new AbilitiesManager();
+	private CardDetailsModal _detailsModal;
 
 
 	private int ap = 0;
@@ -41,7 +42,7 @@ public partial class GameManager : Node2D
 	{
 		Instance = this;
 		
-		Input.MouseMode = Input.MouseModeEnum.Confined;
+		//Input.MouseMode = Input.MouseModeEnum.Confined;
 	}
 
 	public override async void _PhysicsProcess(double delta)
@@ -61,7 +62,7 @@ public partial class GameManager : Node2D
 		}	
 	}
 	#region Buttons Methods
-		public void OnThisCardClick(Card c)
+		public void OnCardClick(Card c)
 		{
 			if (c.IsInGroup("P2")) return;
 			if(activePlayer != 1) return;
@@ -75,26 +76,18 @@ public partial class GameManager : Node2D
 					break;
 				
 				 case Card.CardStates.onBoard:
-				//To do: capire come collegare _cardToSummon all'abilityManager
-					if (_cardToSummon == null)
-					{
-						_abilitiesManager.CardToActivate(c);
-					}
+
+					if (_cardToSummon == null
+					    && _abilitiesManager._cardToActivate == null)
+						return;
+						
+					
 					
 					if (_cardToSummon != null 
 					    && _cardToSummon.sacrificesNeeded > 0) 
 						SacrificeCreature(c);
 					break;
 			}
-		}
-
-		public void OnAbilityClick(AbilitiesManager.AbilitiesNames ability)
-		{
-			if (!hasP1Drawn) return;
-			if(activePlayer != 1) return;
-			if (_abilitiesManager.GetCardToActivate() == null) return;
-			
-			_abilitiesManager.CastAbility(ability);
 		}
 		
 		public void OnSlotClick(EmptySlot s)
@@ -106,7 +99,7 @@ public partial class GameManager : Node2D
 			if(_cardToSummon.sacrificesNeeded != removedQueue.Count) return; //se non si sono sacrificate abbastanza carte
 			
 			//Carta reparentata allo slot
-			s.SummonThisCreature(_cardToSummon);
+			_cardToSummon.GetAdoptedFrom(s);
 			
 			//Ri-mostra la mano
 			_p1._hand.ShowHand(true);
@@ -125,7 +118,6 @@ public partial class GameManager : Node2D
 			DrawFromThisDeck(deck);
 			PrintNewHint("Seleziona la carta\nin mano da evocare");
 			PrintNewHint("oppure una carta in campo\nper attivarne l'effetto");
-			//_communicationLabel.UpdateText("Seleziona la carta da evocare", true);
 			
 			hasP1Drawn = true;
 		}
@@ -137,6 +129,21 @@ public partial class GameManager : Node2D
 			if (_cardToSummon != null) return;
 			
 			EndTurn();
+		}
+		
+		public void OnAbilityClick(AbilitiesManager.AbilitiesNames ability)
+		{
+			if (_abilitiesManager._cardToActivate == null) return;
+			
+			_abilitiesManager.CastAbility(ability);
+		}
+
+		public void OnAbilityHover(AbilitiesManager.AbilitiesNames ability)
+		{
+			if(_abilitiesManager.detailsModal.IsVisible()) return;
+			if(_abilitiesManager._cardToActivate == null) return;
+			
+			_abilitiesManager.SetHoveredAbility(ability);
 		}
 	#endregion
 	
@@ -165,9 +172,9 @@ public partial class GameManager : Node2D
 		{
 			//Coda nell'eventualità di cancellare l'evocazione
 			removedQueue.Add(c, c.GetParent().GetIndex());
-			
-			c.GetAdoptedFrom(_p1._removedDeck);
-			
+
+			c.GetAdoptedFrom(c.isToken ? _p1._tokensDeck : _p1._removedDeck);
+
 			if(_cardToSummon.sacrificesNeeded - removedQueue.Count > 0)
 				_communicationLabel.UpdateText("Ancora " + (_cardToSummon.sacrificesNeeded - removedQueue.Count) + " sacrifici", false);
 			else _communicationLabel.UpdateText("Seleziona lo slot", true);
@@ -194,7 +201,7 @@ public partial class GameManager : Node2D
 		//Ri-aggiunta delle carte sacrificate
 		foreach (KeyValuePair<Card, int> kvp in removedQueue)
 		{
-			if(kvp.Key.isToken) kvp.Key.SetVisible(true);
+			if(kvp.Key.isToken) kvp.Key.ShowBack(false);
 			kvp.Key.GetAdoptedFrom(_p1._slotsContainer.GetChildren()[kvp.Value]);
 		}
 		//Ri-mostra la mano
@@ -207,7 +214,7 @@ public partial class GameManager : Node2D
 
 	public void CancelAbilityCasting()
 	{
-		_abilitiesManager.CardToActivate(null);
+		_abilitiesManager._cardToActivate = null;
 		//_detailsToShow = null;
 	}
 
@@ -385,6 +392,11 @@ public partial class GameManager : Node2D
 		public void SetPassButton(PassButton pb)
 		{
 			_passButton = pb;
+		}
+
+		public void SetCardDetailsModal(CardDetailsModal cdm)
+		{
+			_detailsModal = cdm;
 		}
 	#endregion
 }

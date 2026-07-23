@@ -8,13 +8,18 @@ public partial class Card : Control
 		inDeck,
 		inHand,
 		onBoard,
-		removed
+		removed,
+		inDetailModal
 	}
 	
-	[Export] private Panel _cardBack;
-	[Export] private Ability _ability;
-	[ExportGroup("Labels")]
-	[Export] private Label _nameLabel, _attackLabel, _healthLabel, _sacrificesLabel;
+	//[Export] private Panel _cardBack;
+	[Export] private NinePatchRect _cardBack;
+
+	[ExportGroup("Labels")] 
+	[ExportSubgroup("Header")] 
+	[Export] private Label _nameLabel, _sacrificesLabel;
+	[ExportSubgroup("Body")]
+	[Export] private Label _attackLabel, _healthLabel;
 
 	private Vector2 startingStats;
 	private Vector2 currentStats;
@@ -34,7 +39,7 @@ public partial class Card : Control
 	{
 		if(@event is InputEventMouseButton mb && mb.Pressed && mb.ButtonIndex == MouseButton.Left)
 		{ 
-			GameManager.Instance.OnThisCardClick(this);
+			GameManager.Instance.OnCardClick(this);
 		}
 	}
 	
@@ -98,7 +103,7 @@ public partial class Card : Control
 
 	public void ShowBack(bool b)
 	{
-		_cardBack.SetVisible(b);
+		_cardBack?.SetVisible(b);
 	}
 
 	public void GetAdoptedFrom<T>(T toBeParent)
@@ -119,7 +124,7 @@ public partial class Card : Control
 			}
 			else
 			{
-				if(isToken) SetVisible(false);
+				//if(isToken) SetVisible(false);
 				UpdateStats((int)startingStats.X,  (int)startingStats.Y);
 				UpdateStatus(CardStates.removed);
 			}

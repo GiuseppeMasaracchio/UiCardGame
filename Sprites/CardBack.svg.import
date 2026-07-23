@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c632e513xu862"
-path="res://.godot/imported/header-background.png-2b6f8d723071d272f453bbda2d64f091.ctex"
+uid="uid://dsrp8csed07aj"
+path="res://.godot/imported/CardBack.svg-c95f7773aa7060d133ffe13a351bf576.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/header-background.png"
-dest_files=["res://.godot/imported/header-background.png-2b6f8d723071d272f453bbda2d64f091.ctex"]
+source_file="res://Sprites/CardBack.svg"
+dest_files=["res://.godot/imported/CardBack.svg-c95f7773aa7060d133ffe13a351bf576.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

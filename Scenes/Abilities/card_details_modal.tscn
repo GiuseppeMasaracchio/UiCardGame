@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://dy0w10jynynv0"]
+
+[ext_resource type="Script" uid="uid://6ndxcifuudvs" path="res://Scripts/Abilities/CardDetailsModal.cs" id="1_x6a20"]
+[ext_resource type="PackedScene" uid="uid://bk6omleni5tl0" path="res://Scenes/card.tscn" id="2_6lrvw"]
+[ext_resource type="Texture2D" uid="uid://ibgfe3un2bgp" path="res://Sprites/half-background.png" id="2_a1gyq"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bf4xg"]
+texture = ExtResource("2_a1gyq")
+modulate_color = Color(0.13803378, 0.13803375, 0.13803375, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6lrvw"]
+bg_color = Color(0.15727392, 0.15727398, 0.15727383, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a1gyq"]
+bg_color = Color(0.63648045, 0.6364805, 0.63648033, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[node name="CardDetailsModal" type="Control" unique_id=676370702 node_paths=PackedStringArray("_gigantCard", "_labelsContainer")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_x6a20")
+_gigantCard = NodePath("GiantCard")
+_labelsContainer = NodePath("LabelsContainer")
+
+[node name="Hint" type="Label" parent="." unique_id=589395382]
+layout_mode = 1
+offset_left = 455.99997
+offset_right = 10846.0
+offset_bottom = 1514.0
+scale = Vector2(0.1, 0.1)
+theme_override_font_sizes/font_size = 1111
+theme_override_styles/normal = SubResource("StyleBoxTexture_bf4xg")
+text = "Seleziona un'abilità"
+horizontal_alignment = 1
+
+[node name="GiantCard" parent="." unique_id=235308065 instance=ExtResource("2_6lrvw")]
+layout_mode = 1
+offset_top = 180.0
+offset_bottom = 360.0
+scale = Vector2(5, 5)
+
+[node name="LabelsContainer" type="VBoxContainer" parent="." unique_id=537843242]
+custom_minimum_size = Vector2(960, 0)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -980.0
+offset_top = 151.0
+offset_bottom = -187.0
+grow_horizontal = 0
+grow_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="LabelsContainer" unique_id=650182817]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 150
+text = "Prova"
+
+[node name="CastButton" type="Button" parent="." unique_id=2085202445]
+visible = false
+layout_mode = 0
+offset_left = 1222.0
+offset_top = 893.0
+offset_right = 1722.0
+offset_bottom = 1073.0
+theme_override_font_sizes/font_size = 130
+theme_override_styles/normal = SubResource("StyleBoxFlat_6lrvw")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_a1gyq")
+text = "Cast"

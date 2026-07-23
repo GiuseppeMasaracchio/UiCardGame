@@ -3,7 +3,6 @@ using System;
 using Godot.Collections;
 using Godot.NativeInterop;
 
-//TO DO: cambiare il tipo da Control a VboxContainer con distanza dei figli -10
 public partial class Deck : Control
 {
 	public Godot.Collections.Array<Card> cardArray = new Godot.Collections.Array<Card>();

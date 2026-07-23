@@ -3,8 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://bjyk3sokfrpl3" path="res://Scenes/UI/manabar.tscn" id="1_syyrk"]
 [ext_resource type="PackedScene" uid="uid://vs65j2rr0iis" path="res://Scenes/slots_container.tscn" id="1_vkdmi"]
 [ext_resource type="Script" uid="uid://cgk6ihnt1ubyw" path="res://Scripts/Deck.cs" id="2_dt8a4"]
-[ext_resource type="PackedScene" uid="uid://bk6omleni5tl0" path="res://Scenes/card.tscn" id="3_oc4ag"]
 [ext_resource type="Script" uid="uid://dko2xgq6uagxw" path="res://Scripts/Hand.cs" id="4_8k2vf"]
+[ext_resource type="PackedScene" uid="uid://bk6omleni5tl0" path="res://Scenes/card.tscn" id="4_syyrk"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mwb40"]
 corner_radius_top_left = 15
@@ -49,7 +49,7 @@ offset_bottom = 1015.0
 theme_override_constants/separation = -184
 script = ExtResource("2_dt8a4")
 isDeck = true
-_cardScene = ExtResource("3_oc4ag")
+_cardScene = ExtResource("4_syyrk")
 
 [node name="background" type="Panel" parent="AspectRatioContainer/Deck" unique_id=1112749967 groups=["P1"]]
 custom_minimum_size = Vector2(130, 180)
@@ -66,7 +66,7 @@ offset_bottom = 1015.0
 theme_override_constants/separation = -184
 script = ExtResource("2_dt8a4")
 isTokensDeck = true
-_cardScene = ExtResource("3_oc4ag")
+_cardScene = ExtResource("4_syyrk")
 
 [node name="background" type="Panel" parent="AspectRatioContainer/TokensDeck" unique_id=1325507215 groups=["P1"]]
 custom_minimum_size = Vector2(130, 180)
@@ -84,6 +84,7 @@ rotation = 1.5707964
 theme_override_constants/separation = -135
 script = ExtResource("2_dt8a4")
 isRemovedDeck = true
+_cardScene = ExtResource("4_syyrk")
 
 [node name="background" type="Panel" parent="AspectRatioContainer/RemovedDeck" unique_id=1978408064 groups=["P1"]]
 custom_minimum_size = Vector2(130, 180)

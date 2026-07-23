@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cirnb85qlsvy6"
-path="res://.godot/imported/arrow.svg-b600feb6476eb1db90bc6e9d549ba814.ctex"
+uid="uid://dsxg3r8rja3vk"
+path="res://.godot/imported/Circle.svg-2ecb6310bacc53aa9bf5cd5c0e940f0e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/arrow.svg"
-dest_files=["res://.godot/imported/arrow.svg-b600feb6476eb1db90bc6e9d549ba814.ctex"]
+source_file="res://Sprites/Circle.svg"
+dest_files=["res://.godot/imported/Circle.svg-2ecb6310bacc53aa9bf5cd5c0e940f0e.ctex"]
 
 [params]
 

@@ -11,8 +11,14 @@ public partial class Ability : Control
 		sword,
 		cards,
 	}
-	private AbilitiesManager.AbilitiesNames current;
-	[Export] private TextureRect[] allIcons = new  TextureRect[4];
+	public AbilitiesManager.AbilitiesNames abilityName;
+	[Export] private Control[] allIcons;
+
+
+	public override void _Ready()
+	{
+		MouseEntered += () => { GameManager.Instance.OnAbilityHover(abilityName); };
+	}
 
 	public override void _GuiInput(InputEvent @event)
 	{
@@ -20,13 +26,13 @@ public partial class Ability : Control
 			&& mb.ButtonIndex == MouseButton.Left
 			&& mb.Pressed)
 		{
-			GameManager.Instance.OnAbilityClick(current);
+			GameManager.Instance.OnAbilityClick(abilityName);
 		}
 	}
 
 	private void ChangeIcons(AbilitiesManager.AbilitiesNames newAbilityNames)
 	{
-		foreach (TextureRect icon in allIcons)
+		foreach (Control icon in allIcons)
 		{
 			icon.SetVisible(false);
 		}

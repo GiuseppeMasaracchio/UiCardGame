@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1dqft67fvil8"
-path="res://.godot/imported/plain-circle.svg-6b18d670786e3d76e10b8e81fb0219a2.ctex"
+uid="uid://bu55n72hc1rkh"
+path="res://.godot/imported/down-arrow.svg-c1f08eb7f37c2175991fe1b2c3f49d5a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/plain-circle.svg"
-dest_files=["res://.godot/imported/plain-circle.svg-6b18d670786e3d76e10b8e81fb0219a2.ctex"]
+source_file="res://Sprites/down-arrow.svg"
+dest_files=["res://.godot/imported/down-arrow.svg-c1f08eb7f37c2175991fe1b2c3f49d5a.ctex"]
 
 [params]
 

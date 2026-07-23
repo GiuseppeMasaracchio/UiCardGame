@@ -70,7 +70,7 @@ public class TestPlayerSide
 		
 		if (_manabar == null) return;
 		
-		_manabar.AddEmptyMana();
+		_manabar.IncreaseMaxMana();
 		_manabar.Refillmana();
 	}
 	
