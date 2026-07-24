@@ -12,8 +12,8 @@ public partial class Card : Control
 		inDetailModal
 	}
 	
-	//[Export] private Panel _cardBack;
 	[Export] private NinePatchRect _cardBack;
+	[Export] public GridContainer _abliitiesContainer;
 
 	[ExportGroup("Labels")] 
 	[ExportSubgroup("Header")] 

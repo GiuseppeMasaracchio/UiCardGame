@@ -39,6 +39,8 @@ public partial class AbilitiesManager : Control
 		}
 		
 		private AbilitiesManualEntry hoveredAbility;
+
+		private PackedScene _abilityButtonScene = GD.Load<PackedScene>("res://Abilities/AbilitiesButton.tscn");
 	#endregion
 
 	private TestPlayerSide p1, p2;
@@ -54,6 +56,11 @@ public partial class AbilitiesManager : Control
 		FillAbilitiesList();
 	}
 
+	public void AddAbilityToCard(Card c, AbilitiesNames ability)
+	{
+		
+	}
+	
 	public void ShowDetailsModal(Card c)
 	{
 		if (detailsModal == null) return;
@@ -62,7 +69,6 @@ public partial class AbilitiesManager : Control
 
 		_cardToActivate = c;
 		detailsModal._gigantCard = c;
-		//detailsModal.ShowAbilityDetail(hoveredAbility);
 		detailsModal.UpdateDetails(hoveredAbility.description);
 		detailsModal.SetVisible(true);
 	}

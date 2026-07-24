@@ -1,0 +1,168 @@
+[gd_scene format=3 uid="uid://2xhmi85i226w"]
+
+[ext_resource type="Texture2D" uid="uid://ibgfe3un2bgp" path="res://Sprites/half-background.png" id="1_u6o4q"]
+[ext_resource type="Texture2D" uid="uid://x0cbk2xi7sxo" path="res://Sprites/half-background.svg" id="2_75wlt"]
+[ext_resource type="Texture2D" uid="uid://dsrp8csed07aj" path="res://Sprites/CardBack.svg" id="3_7icfc"]
+[ext_resource type="Texture2D" uid="uid://ddr0r0xx0gris" path="res://Sprites/sword-icon.svg" id="3_75wlt"]
+[ext_resource type="Texture2D" uid="uid://dlw5ckfa63isb" path="res://Sprites/shield-icon.svg" id="4_7icfc"]
+[ext_resource type="Texture2D" uid="uid://goacguytlydx" path="res://Sprites/card-background.png" id="4_sb5a7"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sb5a7"]
+texture = ExtResource("1_u6o4q")
+region_rect = Rect2(0, 4, 64, 28)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_idtr2"]
+load_path = "res://.godot/imported/WhiteSprite.png-fbf3dcbd69dcaaef19e5ecfa1266939a.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_unw82"]
+texture = SubResource("CompressedTexture2D_idtr2")
+modulate_color = Color(0, 0.21960784, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_x4njo"]
+texture = ExtResource("2_75wlt")
+
+[node name="Card2" type="Control" unique_id=1674313984]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = -830.0
+offset_bottom = -360.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FrontLayout" type="VBoxContainer" parent="." unique_id=764258217]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="Header" type="PanelContainer" parent="FrontLayout" unique_id=354544888]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+theme_override_styles/panel = SubResource("StyleBoxTexture_sb5a7")
+
+[node name="Labels" type="Control" parent="FrontLayout/Header" unique_id=1310737705]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="FrontLayout/Header/Labels" unique_id=1351375271]
+layout_mode = 1
+offset_left = 27.999998
+offset_right = 768.0
+offset_bottom = 342.0
+scale = Vector2(0.1, 0.1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 250
+text = "Token"
+
+[node name="SacrificesLabel" type="Label" parent="FrontLayout/Header/Labels" unique_id=343401100]
+layout_mode = 1
+offset_left = 102.00001
+offset_top = 13.999999
+offset_right = 842.0
+offset_bottom = 356.0
+scale = Vector2(0.1, 0.1)
+theme_override_colors/font_color = Color(0.9993146, 5.8719515e-06, 9.62615e-07, 1)
+theme_override_font_sizes/font_size = 200
+text = "///"
+
+[node name="Body" type="PanelContainer" parent="FrontLayout" unique_id=1861747941]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxTexture_unw82")
+
+[node name="Footer" type="PanelContainer" parent="FrontLayout" unique_id=50205527]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxTexture_x4njo")
+
+[node name="Layout" type="HBoxContainer" parent="FrontLayout/Footer" unique_id=1316363200]
+layout_mode = 2
+
+[node name="Attack" type="Control" parent="FrontLayout/Footer/Layout" unique_id=561523329]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SwordIcon" type="TextureRect" parent="FrontLayout/Footer/Layout/Attack" unique_id=1818783482]
+layout_mode = 0
+offset_left = -8.0
+offset_right = 32.0
+offset_bottom = 40.0
+texture = ExtResource("3_75wlt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AttackLabel" type="Label" parent="FrontLayout/Footer/Layout/Attack" unique_id=1900517842]
+layout_mode = 0
+offset_left = 6.0000005
+offset_top = 38.999996
+offset_right = 120.0
+offset_bottom = 312.0
+scale = Vector2(0.1, 0.1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 200
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Abilities" type="TextureRect" parent="FrontLayout/Footer/Layout" unique_id=1701427732]
+self_modulate = Color(0, 1, 1, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+texture = ExtResource("4_sb5a7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="IconsContainer" type="GridContainer" parent="FrontLayout/Footer/Layout/Abilities" unique_id=1643683989]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Health" type="Control" parent="FrontLayout/Footer/Layout" unique_id=754726882]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ShieldIcon" type="TextureRect" parent="FrontLayout/Footer/Layout/Health" unique_id=1713088692]
+layout_mode = 0
+offset_left = -3.0
+offset_top = 34.0
+offset_right = 37.0
+offset_bottom = 74.0
+texture = ExtResource("4_7icfc")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HealthLabel" type="Label" parent="FrontLayout/Footer/Layout/Health" unique_id=34002369]
+layout_mode = 0
+offset_left = 9.0
+offset_right = 123.0
+offset_bottom = 273.0
+scale = Vector2(0.1, 0.1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 200
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1789698259]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_7icfc")
+region_rect = Rect2(84, 74, 902, 1347.0344)

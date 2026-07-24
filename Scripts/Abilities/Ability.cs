@@ -10,7 +10,8 @@ public partial class Ability : Control
 		sword,
 		cards,
 	}
-	public AbilitiesManager.AbilitiesNames abilityName;
+	
+	public AbilitiesManager.AbilitiesNames id;
 	[Export] private Control[] allIcons;
 
 
@@ -18,7 +19,7 @@ public partial class Ability : Control
 	{
 		MouseEntered += () =>
 		{
-			GameManager.Instance.OnAbilityHover(abilityName);
+			GameManager.Instance.OnAbilityHover(id);
 		};
 	}
 
@@ -28,7 +29,7 @@ public partial class Ability : Control
 			&& mb.ButtonIndex == MouseButton.Left
 			&& mb.Pressed)
 		{
-			GameManager.Instance.OnAbilityClick(abilityName);
+			GameManager.Instance.OnAbilityClick(id);
 		}
 	}
 
@@ -40,10 +41,11 @@ public partial class Ability : Control
 		}
 	}
 
-	private void ChangeIcons(AbilitiesManager.AbilitiesNames newAbilityNames)
+	private void ChangeIcons(AbilitiesManager.AbilitiesNames newAbilityName)
 	{
+		id = newAbilityName;
 		HideIcons();
-		switch (newAbilityNames)
+		switch (newAbilityName)
 		{
 			case AbilitiesManager.AbilitiesNames.attackBuff:
 				allIcons[(int)AbilitiesIcons.sword].SetVisible(true);

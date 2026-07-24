@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://b3sf0itdw5eyh"]
+
+[ext_resource type="Texture2D" uid="uid://b5c5lis2nrhrf" path="res://Sprites/up-arrow.svg" id="1_byfim"]
+[ext_resource type="Script" uid="uid://tc8ef2ieqiu5" path="res://Scripts/Abilities/Ability.cs" id="1_oqhsk"]
+[ext_resource type="Texture2D" uid="uid://bu55n72hc1rkh" path="res://Sprites/down-arrow.svg" id="2_oqhsk"]
+[ext_resource type="Texture2D" uid="uid://dlw5ckfa63isb" path="res://Sprites/shield-icon.svg" id="3_nyo31"]
+[ext_resource type="Texture2D" uid="uid://ddr0r0xx0gris" path="res://Sprites/sword-icon.svg" id="4_63nil"]
+[ext_resource type="Texture2D" uid="uid://uytspcpg8fpb" path="res://Sprites/cards-icon.svg" id="5_ykxpn"]
+
+[node name="Ability2" type="Control" unique_id=1488447736 node_paths=PackedStringArray("allIcons")]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_oqhsk")
+allIcons = [NodePath("BackgroudIcons/UpArrow"), NodePath("BackgroudIcons/DownArrow"), NodePath(""), NodePath("ForegroundIcons/Sword"), NodePath("ForegroundIcons/Cards")]
+
+[node name="BackgroudIcons" type="Control" parent="." unique_id=1728126748]
+anchors_preset = 0
+
+[node name="UpArrow" type="TextureRect" parent="BackgroudIcons" unique_id=485356141]
+visible = false
+layout_mode = 1
+offset_right = 67.0
+offset_bottom = 67.0
+texture = ExtResource("1_byfim")
+stretch_mode = 5
+
+[node name="DownArrow" type="TextureRect" parent="BackgroudIcons" unique_id=1340109880]
+layout_mode = 1
+offset_top = 21.0
+offset_right = 900.0
+offset_bottom = 921.0
+texture = ExtResource("2_oqhsk")
+stretch_mode = 5
+
+[node name="ForegroundIcons" type="Control" parent="." unique_id=1426043730]
+anchors_preset = 0
+
+[node name="Shield" type="TextureRect" parent="ForegroundIcons" unique_id=1824550995]
+visible = false
+layout_mode = 0
+offset_left = 187.0
+offset_top = 172.0
+offset_right = 784.0
+offset_bottom = 769.0
+texture = ExtResource("3_nyo31")
+stretch_mode = 5
+
+[node name="Sword" type="TextureRect" parent="ForegroundIcons" unique_id=291143943]
+visible = false
+layout_mode = 0
+offset_left = 167.0
+offset_top = 131.0
+offset_right = 764.0
+offset_bottom = 728.0
+texture = ExtResource("4_63nil")
+stretch_mode = 5
+
+[node name="Cards" type="TextureRect" parent="ForegroundIcons" unique_id=1236008896]
+layout_mode = 0
+offset_left = 205.0
+offset_top = 214.0
+offset_right = 705.0
+offset_bottom = 714.0
+texture = ExtResource("5_ykxpn")
+stretch_mode = 5

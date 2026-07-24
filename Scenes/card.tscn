@@ -5,7 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://3x5nt1ig05ax" path="res://Sprites/WhiteSprite.png" id="2_brehn"]
 [ext_resource type="Texture2D" uid="uid://ddr0r0xx0gris" path="res://Sprites/sword-icon.svg" id="2_e6po8"]
 [ext_resource type="Texture2D" uid="uid://dlw5ckfa63isb" path="res://Sprites/shield-icon.svg" id="3_e6po8"]
-[ext_resource type="PackedScene" uid="uid://drvclb3hlvsse" path="res://Scenes/Abilities/abilities_container.tscn" id="6_u5wvb"]
+[ext_resource type="Texture2D" uid="uid://goacguytlydx" path="res://Sprites/card-background.png" id="5_xnv4g"]
+[ext_resource type="PackedScene" uid="uid://b3sf0itdw5eyh" path="res://Scenes/Abilities/ability_2.tscn" id="6_u5wvb"]
 [ext_resource type="Texture2D" uid="uid://dsrp8csed07aj" path="res://Sprites/CardBack.svg" id="8_u5wvb"]
 
 [node name="Card" type="Control" unique_id=235308065 node_paths=PackedStringArray("_cardBack", "_nameLabel", "_sacrificesLabel", "_attackLabel", "_healthLabel")]
@@ -143,9 +144,27 @@ text = "1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AbilitiesContainer" parent="FrontLayout/Body/Background/Layout" unique_id=320489915 instance=ExtResource("6_u5wvb")]
+[node name="NinePatchRect" type="NinePatchRect" parent="FrontLayout/Body/Background/Layout" unique_id=1290358358]
+self_modulate = Color(0.48439813, 0.4843982, 0.48439813, 1)
+custom_minimum_size = Vector2(72, 67)
 layout_mode = 2
-mouse_filter = 2
+texture = ExtResource("5_xnv4g")
+
+[node name="GridContainer" type="GridContainer" parent="FrontLayout/Body/Background/Layout/NinePatchRect" unique_id=726640933]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Ability2" parent="FrontLayout/Body/Background/Layout/NinePatchRect/GridContainer" unique_id=1488447736 node_paths=PackedStringArray("allIcons") instance=ExtResource("6_u5wvb")]
+layout_mode = 2
+allIcons = [NodePath("BackgroudIcons/UpArrow"), NodePath("BackgroudIcons/DownArrow"), null, NodePath("ForegroundIcons/Sword"), NodePath("ForegroundIcons/Cards")]
+
+[node name="Ability3" parent="FrontLayout/Body/Background/Layout/NinePatchRect/GridContainer" unique_id=1685256857 node_paths=PackedStringArray("allIcons") instance=ExtResource("6_u5wvb")]
+layout_mode = 2
+allIcons = [NodePath("BackgroudIcons/UpArrow"), NodePath("BackgroudIcons/DownArrow"), null, NodePath("ForegroundIcons/Sword"), NodePath("ForegroundIcons/Cards")]
 
 [node name="Health" type="Control" parent="FrontLayout/Body/Background/Layout" unique_id=1243866981]
 custom_minimum_size = Vector2(30, 80)
