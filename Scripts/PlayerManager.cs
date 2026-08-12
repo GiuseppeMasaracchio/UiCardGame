@@ -2,7 +2,7 @@ using Godot;
 using System;
 using System.Threading.Tasks;
 
-public class TestPlayerSide
+public class PlayerManager
 {
 	public Hand _hand;
 	public Deck _deck, _tokensDeck, _removedDeck, _fusionsDeck;
@@ -22,7 +22,7 @@ public class TestPlayerSide
 		//Evoca tutti quelli che non necessitano sacrifici
 		for (int i = currentHand.Count - 1; i >= 0; i--)
 		{
-			if (currentHand[i].sacrificesNeeded == 0)
+			if (currentHand[i].GetSacrifices() == 0)
 			{
 				currentHand[i].ShowBack(false);
 				currentHand[i].GetAdoptedFrom(_slotsContainer.GetRandomEmptySlot());
@@ -32,10 +32,10 @@ public class TestPlayerSide
 		//Evoca le carte forti
 		for (int i = 0; i < currentHand.Count; i++)
 		{
-			if (currentHand[i].GetCurrentStatus() != Card.CardStates.inHand) continue; 
-			if (currentHand[i].sacrificesNeeded > _slotsContainer.GetCreaturesCount()) continue;
+			if (currentHand[i].GetCurrentCondition() != CardConditions.ConditionsEnum.inHand) continue; 
+			if (currentHand[i].GetSacrifices() > _slotsContainer.GetCreaturesCount()) continue;
 
-			for (int k = 0; k < currentHand[i].sacrificesNeeded; k++)
+			for (int k = 0; k < currentHand[i].GetSacrifices(); k++)
 			{
 				_slotsContainer.GetRandomCreature().GetAdoptedFrom(_removedDeck);
 				await Task.Delay(1000);

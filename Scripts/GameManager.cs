@@ -9,7 +9,7 @@ public partial class GameManager : Node2D
 	private Card _cardToSummon;
 	private Dictionary<Card, int> removedQueue = new Dictionary<Card, int>();
 	private AbilitiesManager _abilitiesManager = new AbilitiesManager();
-
+	private CardManager _cardManager = new CardManager();
 
 	private int ap = 0;
 	private int activePlayer
@@ -32,7 +32,8 @@ public partial class GameManager : Node2D
 	private Healthbar _healthbar;
 	private CommunicationLabel _communicationLabel;
 	private PassButton _passButton;
-	private TestPlayerSide _p1 = new TestPlayerSide(), _p2 = new TestPlayerSide();
+	
+	private PlayerManager _p1 = new PlayerManager(), _p2 = new PlayerManager();
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -67,13 +68,13 @@ public partial class GameManager : Node2D
 			
 			if (!hasP1Drawn) return;
 			
-			switch (c.GetCurrentStatus())
+			switch (c.GetCurrentCondition())
 			{
-				case Card.CardStates.inHand:
+				case CardConditions.ConditionsEnum.inHand:
 					SelectCreatureToSummon(c);
 					break;
 				
-				 case Card.CardStates.onBoard:
+				 case CardConditions.ConditionsEnum.onBoard:
 
 					if (_cardToSummon == null
 					    && _abilitiesManager._cardToActivate == null)
@@ -81,7 +82,7 @@ public partial class GameManager : Node2D
 						_abilitiesManager.ShowDetailsModal(c);
 					
 					if (_cardToSummon != null 
-					    && removedQueue.Count < _cardToSummon.sacrificesNeeded) 
+					    && removedQueue.Count < _cardToSummon.GetSacrifices()) 
 						
 						SacrificeCreature(c);
 					break;
@@ -94,7 +95,7 @@ public partial class GameManager : Node2D
 			if (activePlayer != 1) return;
 			
 			if (_cardToSummon == null) return; //se non c'è la carta
-			if(_cardToSummon.sacrificesNeeded != removedQueue.Count) return; //se non si sono sacrificate abbastanza carte
+			if(_cardToSummon.GetSacrifices() != removedQueue.Count) return; //se non si sono sacrificate abbastanza carte
 			
 			//Carta reparentata allo slot
 			_cardToSummon.GetAdoptedFrom(s);
@@ -155,7 +156,7 @@ public partial class GameManager : Node2D
 		public void SelectCreatureToSummon(Card c)
 		{
 			//Esci se non ci sono i sacrifici
-			if (c.sacrificesNeeded > _p1._slotsContainer.GetCreaturesCount()) 
+			if (c.GetSacrifices() > _p1._slotsContainer.GetCreaturesCount()) 
 			{
 				_communicationLabel.AddNewLine("Mancano le creature\nda sacrificare");
 				return;
@@ -164,10 +165,10 @@ public partial class GameManager : Node2D
 			//Evidenzia la carta che stai evocando
 			_p1._hand.ShowOnlyThisCard(c); 
 
-			if (c.sacrificesNeeded - removedQueue.Count == 0) 
+			if (c.GetSacrifices() - removedQueue.Count == 0) 
 				PrintNewHint("Seleziona lo slot per evocare");
 			else
-				_communicationLabel.WriteText("Sacrifica " + (c.sacrificesNeeded - removedQueue.Count));
+				_communicationLabel.WriteText("Sacrifica " + (c.GetSacrifices() - removedQueue.Count));
 			
 			_cardToSummon = c;
 		}
@@ -179,8 +180,8 @@ public partial class GameManager : Node2D
 
 			c.GetAdoptedFrom(c.isToken ? _p1._tokensDeck : _p1._removedDeck);
 
-			if(_cardToSummon.sacrificesNeeded - removedQueue.Count > 0)
-				_communicationLabel.WriteText("Ancora " + (_cardToSummon.sacrificesNeeded - removedQueue.Count) + " sacrifici");
+			if(_cardToSummon.GetSacrifices() - removedQueue.Count > 0)
+				_communicationLabel.WriteText("Ancora " + (_cardToSummon.GetSacrifices() - removedQueue.Count) + " sacrifici");
 			else 
 				PrintNewHint("Seleziona lo slot"); 
 		}
@@ -225,7 +226,7 @@ public partial class GameManager : Node2D
 		GetTree().Quit();
 	}
 
-	public TestPlayerSide GetPlayerRef(int i)
+	public PlayerManager GetPlayerRef(int i)
 	{
 		if (i == 1) return _p1;
 		return _p2;
@@ -327,12 +328,12 @@ public partial class GameManager : Node2D
 			{
 				if (deck.isTokensDeck)
 				{
-					deck.InitTokensDeck();
+					_cardManager.InitTokensDeck(deck, "P1");
 					_p1._tokensDeck = deck;
 				}
 				if (deck.isDeck)
 				{
-					deck.InitTestDeck();
+					_cardManager.InitTestDeck(deck, "P1");
 					_p1._deck = deck;
 				}
 				if(deck.isFusionsDeck) _p1._fusionsDeck = deck;
@@ -343,12 +344,12 @@ public partial class GameManager : Node2D
 			{
 				if(deck.isTokensDeck)
 				{
-					deck.InitTokensDeck();
+					_cardManager.InitTokensDeck(deck, "P2");
 					_p2._tokensDeck = deck;
 				}
 				if (deck.isDeck)
 				{
-					deck.InitTestDeck();
+					_cardManager.InitTestDeck(deck, "P2");
 					_p2._deck = deck;
 				}
 				if (deck.isFusionsDeck) _p2._fusionsDeck = deck;

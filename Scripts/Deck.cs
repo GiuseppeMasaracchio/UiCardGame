@@ -1,15 +1,12 @@
 using Godot;
 using System;
 using Godot.Collections;
-using Godot.NativeInterop;
 
 public partial class Deck : Control
 {
-	public Godot.Collections.Array<Card> cardArray = new Godot.Collections.Array<Card>();
+	public Array<Card> cardArray = new Array<Card>();
 
 	[Export] public bool isDeck, isTokensDeck, isRemovedDeck, isFusionsDeck;
-	[Export] public PackedScene _cardScene;
-	private Card tempCard;
 		
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Ready()
@@ -31,44 +28,5 @@ public partial class Deck : Control
 		var temp = cardArray[0];
 		cardArray.RemoveAt(0);
 		return temp;
-	}
-
-	public Card GenerateCard(string name, int attack, int health, int sacrifices, string group)
-	{
-		tempCard = _cardScene.Instantiate<Card>();
-		tempCard.UpdateName(name);
-		tempCard.UpdateStats(attack, health);
-		tempCard.UpdateSacrifices(sacrifices);
-		tempCard.AddToGroup(group);
-		
-		return tempCard;
-	}
-	
-	public void InitTokensDeck()
-	{
-		for (int i = 0; i < 21; i++)
-		{
-			 tempCard = GenerateCard("Token", 0, 1, 0, GetGroups()[0]);
-			 tempCard.isToken = true;
-			 
-			 cardArray.Add(tempCard);
-			 tempCard.GetAdoptedFrom(this);
-		}
-	}
-
-	public void InitTestDeck()
-	{
-		for (int i = 0; i < 4; i++)
-		{
-			for (int k = 0; k < 3; k++)
-			{
-				if (i == 0) tempCard = GenerateCard("Lvl " + i, 0, 1, i, GetGroups()[0]);
-				else tempCard = GenerateCard("Lvl " + i, i, i, i, GetGroups()[0]);
-				
-				cardArray.Add(tempCard);
-				tempCard.GetAdoptedFrom(this);
-			}
-		}
-		cardArray.Shuffle();
 	}
 }

@@ -159,12 +159,16 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Ability2" parent="FrontLayout/Body/Background/Layout/NinePatchRect/GridContainer" unique_id=1488447736 node_paths=PackedStringArray("allIcons") instance=ExtResource("6_u5wvb")]
+visible = false
 layout_mode = 2
-allIcons = [NodePath("BackgroudIcons/UpArrow"), NodePath("BackgroudIcons/DownArrow"), null, NodePath("ForegroundIcons/Sword"), NodePath("ForegroundIcons/Cards")]
+size_flags_horizontal = 6
+size_flags_vertical = 6
+allIcons = []
 
 [node name="Ability3" parent="FrontLayout/Body/Background/Layout/NinePatchRect/GridContainer" unique_id=1685256857 node_paths=PackedStringArray("allIcons") instance=ExtResource("6_u5wvb")]
+visible = false
 layout_mode = 2
-allIcons = [NodePath("BackgroudIcons/UpArrow"), NodePath("BackgroudIcons/DownArrow"), null, NodePath("ForegroundIcons/Sword"), NodePath("ForegroundIcons/Cards")]
+allIcons = []
 
 [node name="Health" type="Control" parent="FrontLayout/Body/Background/Layout" unique_id=1243866981]
 custom_minimum_size = Vector2(30, 80)

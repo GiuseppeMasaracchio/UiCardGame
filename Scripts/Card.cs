@@ -3,37 +3,27 @@ using System;
 
 public partial class Card : Control
 {
-	public enum CardStates
-	{
-		inDeck,
-		inHand,
-		onBoard,
-		removed,
-		inDetailModal
-	}
+	
 	
 	[Export] private NinePatchRect _cardBack;
 	[Export] public GridContainer _abliitiesContainer;
 
+
+	[ExportGroup("AdditionalScripts")]
+	[Export] private CardStats stats;
+	[Export] private CardConditions conditions;
 	[ExportGroup("Labels")] 
 	[ExportSubgroup("Header")] 
 	[Export] private Label _nameLabel, _sacrificesLabel;
 	[ExportSubgroup("Body")]
 	[Export] private Label _attackLabel, _healthLabel;
 
-	private Vector2 startingStats;
-	private Vector2 currentStats;
 	
-	private CardStates status;
-	public int sacrificesNeeded;
+	
 	public bool isToken = false;
 
 	
-	// Called when the node enters the scene tree for the first time.
-	public override void _Ready()
-	{
-		startingStats = currentStats;
-	}
+	
 	
 	public override void _GuiInput(InputEvent @event)
 	{
@@ -43,28 +33,20 @@ public partial class Card : Control
 		}
 	}
 	
-	public void UpdateStatus(CardStates newState)
+	public void UpdateCondition(CardConditions.ConditionsEnum newState)
 	{
-		status = newState;
-		switch (newState)
-		{
-			case  CardStates.inDeck:
-				MouseFilter = MouseFilterEnum.Ignore;
-				break;
+		conditions.Update(newState);
+
+		if (newState is CardConditions.ConditionsEnum.removed 
+		    or CardConditions.ConditionsEnum.inDeck)
+			MouseFilter = MouseFilterEnum.Ignore;
 			
-			case CardStates.removed:
-				MouseFilter = MouseFilterEnum.Ignore;
-				break;
 			
-			case CardStates.inHand:
-				MouseFilter = MouseFilterEnum.Stop;
-				break;
-			
-			case CardStates.onBoard:
-				MouseFilter = MouseFilterEnum.Stop;
-				break;
-		}
+		if(newState is CardConditions.ConditionsEnum.inHand 
+		   or CardConditions.ConditionsEnum.onBoard)
+			MouseFilter = MouseFilterEnum.Stop;
 	}
+	
 	public void UpdateName(string newName)
 	{
 		Name = newName;
@@ -73,32 +55,38 @@ public partial class Card : Control
 
 	public void UpdateStats(int attack, int health)
 	{
-		currentStats = new Vector2(attack, health);
+		stats.Update(attack, health);
 
-		_attackLabel.Text = currentStats.X.ToString();
-		_healthLabel.Text = currentStats.Y.ToString();
+		_attackLabel.Text = stats.currentStats.X.ToString();
+		_healthLabel.Text = stats.currentStats.Y.ToString();
 	}
 
 	public void UpdateSacrifices(int sacrifices)
 	{
-		sacrificesNeeded = sacrifices;
+		stats.sacrificesNeeded = sacrifices;
+		
 		for (int i = 0; i < sacrifices; i++)
 			_sacrificesLabel.Text += "/";
 	}
-
+	
 	public int GetAttack()
 	{
-		return (int)currentStats.X;
+		return stats.currentStats.X;
 	}
 
 	public int GetHealth()
 	{
-		return (int)currentStats.Y;
+		return stats.currentStats.Y;
 	}
 
-	public CardStates GetCurrentStatus()
+	public int GetSacrifices()
 	{
-		return status;
+		return stats.sacrificesNeeded;
+	}
+
+	public CardConditions.ConditionsEnum GetCurrentCondition()
+	{
+		return conditions.currentCondition;
 	}
 
 	public void ShowBack(bool b)
@@ -108,32 +96,33 @@ public partial class Card : Control
 
 	public void GetAdoptedFrom<T>(T toBeParent)
 	{
-		if (toBeParent is not Node) return;
-		
-		
-		if(toBeParent is Hand) UpdateStatus(CardStates.inHand);
-		if (toBeParent is EmptySlot) UpdateStatus(CardStates.onBoard);
-		if(toBeParent is Deck)
+		switch (toBeParent)
 		{
-			Deck deck =  toBeParent as Deck;
+			case Hand:
+				UpdateCondition(CardConditions.ConditionsEnum.inHand);
+				break;
 			
-			if(!deck.isRemovedDeck)
-			{
-				UpdateStatus(CardStates.inDeck);
+			case EmptySlot:
+				UpdateCondition(CardConditions.ConditionsEnum.onBoard);
+				break;
+			
+			case Deck d:
+				if (d.isRemovedDeck)
+				{
+					stats.Reset();
+					UpdateStats(stats.currentStats.X,  stats.currentStats.Y);
+					UpdateCondition(CardConditions.ConditionsEnum.removed);
+					break;
+				}
+				UpdateCondition(CardConditions.ConditionsEnum.inDeck);
 				ShowBack(true);
-			}
-			else
-			{
-				//if(isToken) SetVisible(false);
-				UpdateStats((int)startingStats.X,  (int)startingStats.Y);
-				UpdateStatus(CardStates.removed);
-			}
+				break;
+			
 		}
-		
 		Node temp = toBeParent as Node;
-		if(GetParent() != null) Reparent(toBeParent as Node, false); 
-		else temp.AddChild(this);
 		
+		if(GetParent() != null) Reparent(temp, false); 
+		else temp.AddChild(this);
 		SetPosition(Vector2.Zero);
 	}
 }

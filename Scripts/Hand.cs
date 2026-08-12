@@ -43,7 +43,6 @@ public partial class Hand : HBoxContainer
 
 	public List<Card> GetCurrentHand()
 	{
-		Card temp;
 		var cardArray = currentHand.ToList();
 		cardArray.Sort((a, b) => b.GetAttack().CompareTo(a.GetAttack()));
 		return cardArray;
@@ -54,7 +53,7 @@ public partial class Hand : HBoxContainer
 		Godot.Collections.Array<Card> temp = new Godot.Collections.Array<Card>();
 		foreach (Node n in GetChildren())
 		{
-			if(n is Card c && c.sacrificesNeeded == 0)
+			if(n is Card c && c.GetSacrifices() == 0)
 				temp.Add(c);
 		}
 

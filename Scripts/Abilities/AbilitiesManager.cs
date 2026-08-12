@@ -43,7 +43,7 @@ public partial class AbilitiesManager : Control
 		private PackedScene _abilityButtonScene = GD.Load<PackedScene>("res://Abilities/AbilitiesButton.tscn");
 	#endregion
 
-	private TestPlayerSide p1, p2;
+	private PlayerManager p1, p2;
 	public Card _cardToActivate;
 	public CardDetailsModal detailsModal;
 
@@ -132,7 +132,7 @@ public partial class AbilitiesManager : Control
 		p1._tokensDeck.TakeFirst().GetAdoptedFrom(p1._hand);
 	}
 
-	public void OppAttackNerf(TestPlayerSide oppRef)
+	public void OppAttackNerf(PlayerManager oppRef)
 	{
 		int index = GetParent().GetIndex();
 		Card tempCard = oppRef._slotsContainer.GetCardInSlot(4-index);
