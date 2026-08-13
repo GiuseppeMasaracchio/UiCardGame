@@ -40,7 +40,7 @@ public partial class GameManager : Node2D
 	{
 		Instance = this;
 		
-		Input.MouseMode = Input.MouseModeEnum.Confined;
+		//Input.MouseMode = Input.MouseModeEnum.Confined;
 	}
 
 	public override async void _PhysicsProcess(double delta)
@@ -188,7 +188,8 @@ public partial class GameManager : Node2D
 	#endregion
 	public void DrawFromThisDeck(Deck deck)
 	{
-		if (deck.isRemovedDeck) return;
+		if (deck.type == Deck.DeckTypes.removed) return;
+		
 		if (deck.cardArray.Count <= 0)
 		{
 			PrintNewHint("Non ci sono carte nel mazzo");
@@ -326,34 +327,44 @@ public partial class GameManager : Node2D
 		{
 			if (deck.IsInGroup("P1"))
 			{
-				if (deck.isTokensDeck)
+				switch (deck.type)
 				{
-					_cardManager.InitTokensDeck(deck, "P1");
-					_p1._tokensDeck = deck;
+					case Deck.DeckTypes.tokens:
+						_cardManager.InitTokensDeck(deck, "P1");
+						_p1._tokensDeck = deck;
+						break;
+					case Deck.DeckTypes.creatures:
+						_cardManager.InitTestDeck(deck, "P1");
+						_p1._deck =  deck;
+						break;
+					case Deck.DeckTypes.removed:
+						_p1._removedDeck = deck;
+						break;
+					case Deck.DeckTypes.fusions:
+						_p1._fusionsDeck = deck;
+						break;
 				}
-				if (deck.isDeck)
-				{
-					_cardManager.InitTestDeck(deck, "P1");
-					_p1._deck = deck;
-				}
-				if(deck.isFusionsDeck) _p1._fusionsDeck = deck;
-				if (deck.isRemovedDeck) _p1._removedDeck = deck;
 			}
 
 			if (deck.IsInGroup("P2"))
 			{
-				if(deck.isTokensDeck)
+				switch (deck.type)
 				{
-					_cardManager.InitTokensDeck(deck, "P2");
-					_p2._tokensDeck = deck;
+					case Deck.DeckTypes.tokens:
+						_cardManager.InitTokensDeck(deck, "P2");
+						_p2._tokensDeck = deck;
+						break;
+					case Deck.DeckTypes.creatures:
+						_cardManager.InitTestDeck(deck, "P2");
+						_p2._deck = deck;
+						break;
+					case Deck.DeckTypes.removed:
+						_p2._removedDeck = deck;
+						break;
+					case Deck.DeckTypes.fusions:
+						_p2._fusionsDeck = deck;
+						break;
 				}
-				if (deck.isDeck)
-				{
-					_cardManager.InitTestDeck(deck, "P2");
-					_p2._deck = deck;
-				}
-				if (deck.isFusionsDeck) _p2._fusionsDeck = deck;
-				if (deck.isRemovedDeck) _p2._removedDeck = deck;
 			}
 		}
 

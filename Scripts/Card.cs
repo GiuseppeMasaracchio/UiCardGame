@@ -33,10 +33,10 @@ public partial class Card : Control
 		}
 	}
 	
-	public void UpdateCondition(CardConditions.ConditionsEnum newState)
+	private void UpdateCondition(CardConditions.ConditionsEnum newState)
 	{
 		conditions.Update(newState);
-
+	
 		if (newState is CardConditions.ConditionsEnum.removed 
 		    or CardConditions.ConditionsEnum.inDeck)
 			MouseFilter = MouseFilterEnum.Ignore;
@@ -107,7 +107,7 @@ public partial class Card : Control
 				break;
 			
 			case Deck d:
-				if (d.isRemovedDeck)
+				if(d.type == Deck.DeckTypes.removed)
 				{
 					stats.Reset();
 					UpdateStats(stats.currentStats.X,  stats.currentStats.Y);
@@ -120,6 +120,7 @@ public partial class Card : Control
 			
 		}
 		Node temp = toBeParent as Node;
+		if (temp == null) return;
 		
 		if(GetParent() != null) Reparent(temp, false); 
 		else temp.AddChild(this);

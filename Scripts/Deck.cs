@@ -4,14 +4,28 @@ using Godot.Collections;
 
 public partial class Deck : Control
 {
+	public enum DeckTypes
+	{
+		creatures,
+		tokens,
+		removed,
+		fusions
+	};
+
+	[Export] public DeckTypes type;
 	public Array<Card> cardArray = new Array<Card>();
 
-	[Export] public bool isDeck, isTokensDeck, isRemovedDeck, isFusionsDeck;
 		
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Ready()
 	{
 		GameManager.Instance.SetDecks(this);
+
+		if (type != DeckTypes.tokens) return;
+		ChildEnteredTree += (Node n) =>
+		{
+			if(n.GetIndex() > 10) ((Control)n).SetVisible(false);
+		};
 	}
 
 	public override void _GuiInput(InputEvent @event)

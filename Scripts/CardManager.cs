@@ -1,5 +1,4 @@
 using Godot;
-using System;
 
 public partial class CardManager : Node
 {
@@ -40,7 +39,7 @@ public partial class CardManager : Node
 				else tempCard = GenerateCard("Lvl " + i, i, i, i, group);
 				
 				testDeck.cardArray.Add(tempCard);
-				tempCard.GetAdoptedFrom(this);
+				tempCard.GetAdoptedFrom(testDeck);
 			}
 		}
 		testDeck.cardArray.Shuffle();
