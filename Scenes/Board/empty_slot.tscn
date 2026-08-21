@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cv2wq4fnmdqtn"]
+
+[ext_resource type="Script" uid="uid://capu5a1chpo54" path="res://Scripts/Board/EmptySlot.cs" id="1_vvlfd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f3jfm"]
+bg_color = Color(0.59313357, 0.5931336, 0.5931334, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[node name="EmptySlot" type="Panel" unique_id=1458910968]
+custom_minimum_size = Vector2(130, 180)
+offset_right = 130.0
+offset_bottom = 180.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_f3jfm")
+script = ExtResource("1_vvlfd")

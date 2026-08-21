@@ -7,8 +7,7 @@ public partial class GameManager : Node2D
 	public static GameManager Instance;
 
 	private Card _cardToSummon;
-	private Dictionary<Card, int> removedQueue = new Dictionary<Card, int>();
-	private AbilitiesManager _abilitiesManager = new AbilitiesManager();
+	private Dictionary<Card, int> removedQueue = new Dictionary<Card, int>(); 
 	private CardManager _cardManager = new CardManager();
 
 	private int ap = 0;
@@ -29,17 +28,24 @@ public partial class GameManager : Node2D
 	private bool hasP1Drawn = false;
 
 	
-	private Healthbar _healthbar;
-	private CommunicationLabel _communicationLabel;
-	private PassButton _passButton;
+	// private Healthbar _healthbar;
+	// private CommunicationLabel _communicationLabel;
+	// private PassButton _passButton;
 	
-	private PlayerManager _p1 = new PlayerManager(), _p2 = new PlayerManager();
+	private PlayerManager _p1, _p2;
+	private BoardUiManager _boardUiManager;
+
+	[Signal] public delegate void ActivateAbilityEventHandler(Card self, PlayerManager p1,  PlayerManager p2);
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		Instance = this;
 		
+		_p1 = GetNode<PlayerManager>("Player1Manager");
+		_p2 = GetNode<PlayerManager>("Player2Manager");
+		
+		_boardUiManager = GetNode<BoardUiManager>("BoardUiManager");
 		//Input.MouseMode = Input.MouseModeEnum.Confined;
 	}
 
@@ -57,7 +63,6 @@ public partial class GameManager : Node2D
 		if(Input.IsActionJustPressed("Right Click"))
 		{
 			if(_cardToSummon != null) CancelAction();
-			if (_abilitiesManager.detailsModal.IsVisible()) _abilitiesManager.HideDetailsModal();
 		}	
 	}
 	#region Buttons Methods
@@ -76,10 +81,9 @@ public partial class GameManager : Node2D
 				
 				 case CardConditions.ConditionsEnum.onBoard:
 
-					if (_cardToSummon == null
-					    && _abilitiesManager._cardToActivate == null)
+					if (_cardToSummon == null)
 						
-						_abilitiesManager.ShowDetailsModal(c);
+						//ActivateAbility						
 					
 					if (_cardToSummon != null 
 					    && removedQueue.Count < _cardToSummon.GetSacrifices()) 
@@ -101,7 +105,7 @@ public partial class GameManager : Node2D
 			_cardToSummon.GetAdoptedFrom(s);
 			
 			//Ri-mostra la mano
-			_p1._hand.ShowHand(true);
+			_p1.hand.ShowHand(true);
 			
 			//Liberare le variabili per una nuova evocazione
 			_cardToSummon = null;
@@ -129,46 +133,25 @@ public partial class GameManager : Node2D
 			
 			EndTurn();
 		}
-		
-		public void OnAbilityClick(AbilitiesManager.AbilitiesNames ability)
-		{
-			if (_abilitiesManager == null) return;
-			
-			if (activePlayer != 1) return;
-			if (_abilitiesManager._cardToActivate == null) return;
-			
-			_abilitiesManager.CastAbility(ability);
-		}
-
-		public void OnAbilityHover(AbilitiesManager.AbilitiesNames ability)
-		{
-			if (_abilitiesManager == null || _abilitiesManager.detailsModal == null) return;
-			
-			if (activePlayer != 1) return;
-			if(_abilitiesManager.detailsModal.IsVisible()) return;
-			if(_abilitiesManager._cardToActivate == null) return;
-			
-			_abilitiesManager.SetHoveredAbility(ability);
-		}
 	#endregion
 	
 	#region Summoning Mechanic
 		public void SelectCreatureToSummon(Card c)
 		{
 			//Esci se non ci sono i sacrifici
-			if (c.GetSacrifices() > _p1._slotsContainer.GetCreaturesCount()) 
+			if (c.GetSacrifices() > _p1.slotsContainer.GetCreaturesCount()) 
 			{
-				_communicationLabel.AddNewLine("Mancano le creature\nda sacrificare");
+				_boardUiManager.communicationLabel.AddNewLine("Mancano le creature\nda sacrificare");
 				return;
 			}
 
 			//Evidenzia la carta che stai evocando
-			_p1._hand.ShowOnlyThisCard(c); 
+			_p1.hand.ShowOnlyThisCard(c); 
 
 			if (c.GetSacrifices() - removedQueue.Count == 0) 
 				PrintNewHint("Seleziona lo slot per evocare");
 			else
-				_communicationLabel.WriteText("Sacrifica " + (c.GetSacrifices() - removedQueue.Count));
+				_boardUiManager.communicationLabel.WriteText("Sacrifica " + (c.GetSacrifices() - removedQueue.Count));
 			
 			_cardToSummon = c;
 		}
@@ -178,10 +161,10 @@ public partial class GameManager : Node2D
 			//Coda nell'eventualità di cancellare l'evocazione
 			removedQueue.Add(c, c.GetParent().GetIndex());
 
-			c.GetAdoptedFrom(c.isToken ? _p1._tokensDeck : _p1._removedDeck);
+			c.GetAdoptedFrom(c.isToken ? _p1.tokensDeck : _p1.removedDeck);
 
 			if(_cardToSummon.GetSacrifices() - removedQueue.Count > 0)
-				_communicationLabel.WriteText("Ancora " + (_cardToSummon.GetSacrifices() - removedQueue.Count) + " sacrifici");
+				_boardUiManager.communicationLabel.WriteText("Ancora " + (_cardToSummon.GetSacrifices() - removedQueue.Count) + " sacrifici");
 			else 
 				PrintNewHint("Seleziona lo slot"); 
 		}
@@ -197,7 +180,7 @@ public partial class GameManager : Node2D
 		}
 		
 		if (removedQueue.Count > 0) return;
-		deck.TakeFirst().GetAdoptedFrom(_p1._hand);
+		deck.TakeFirst().GetAdoptedFrom(_p1.hand);
 	}
 
 	public void CancelAction()
@@ -208,29 +191,23 @@ public partial class GameManager : Node2D
 		foreach (KeyValuePair<Card, int> kvp in removedQueue)
 		{
 			if(kvp.Key.isToken) kvp.Key.ShowBack(false);
-			kvp.Key.GetAdoptedFrom(_p1._slotsContainer.GetChildren()[kvp.Value]);
+			kvp.Key.GetAdoptedFrom(_p1.slotsContainer.GetChildren()[kvp.Value]);
 		}
 		//Ri-mostra la mano
-		_p1._hand.ShowHand(true);
+		_p1.hand.ShowHand(true);
 		//Libera le variabili
 		_cardToSummon = null;
 		removedQueue.Clear();
-		_communicationLabel.AddNewLine("");
+		_boardUiManager.communicationLabel.AddNewLine("");
 	}
 	
 	public async Task GameOver(string winnerName)
 	{
 		activePlayer = 0;
 		
-		_communicationLabel.WriteText(winnerName + " ha vinto!");
+		_boardUiManager.communicationLabel.WriteText(winnerName + " ha vinto!");
 		await Task.Delay(1500);
 		GetTree().Quit();
-	}
-
-	public PlayerManager GetPlayerRef(int i)
-	{
-		if (i == 1) return _p1;
-		return _p2;
 	}
 	
 	private List<string> hintList = new List<string>();
@@ -239,7 +216,7 @@ public partial class GameManager : Node2D
 		if(newHint != null) hintList.Add(newHint);
 		if (hintList.Count <= 0) return;
 		
-		_communicationLabel.AddNewLine(hintList[0]);
+		_boardUiManager.communicationLabel.AddNewLine(hintList[0]);
 		hintList.RemoveAt(0);
 	}
 	
@@ -249,13 +226,9 @@ public partial class GameManager : Node2D
 		{
 			hasGameStarted = true;
 			
-			if (_p1 == null || _p2 == null) return;
 			_p1.DrawStartingHand();
 			_p2.DrawStartingHand();
 			
-			if (_passButton == null) return;
-			if (_communicationLabel == null) return;
-
 			activePlayer = GD.RandRange(1, 2);
 		}
 
@@ -267,11 +240,11 @@ public partial class GameManager : Node2D
 					if (hasP1Drawn) hasP1Drawn = false;
 					PrintNewHint("Pesca da un mazzo");
 					_p1.BeginTurn();
-					_passButton.ResetTimer();
+					_boardUiManager.passButton.ResetTimer();
 					break;
 				
 				case 2:
-					_communicationLabel.WriteText("Tocca al P2");
+					_boardUiManager.communicationLabel.WriteText("Tocca al P2");
 					_p2.BeginTurn();
 					await _p2.PlayTurn();
 					EndTurn();
@@ -294,8 +267,8 @@ public partial class GameManager : Node2D
 			Godot.Collections.Array<Node> attackerSlots = null, defenderSlots = null;
 			Card attacker = null, defender = null;
 			
-			attackerSlots = (activePlayer == 1) ? _p1._slotsContainer.GetChildren() : _p2._slotsContainer.GetChildren();
-			defenderSlots = (activePlayer == 1) ? _p2._slotsContainer.GetChildren() : _p1._slotsContainer.GetChildren();
+			attackerSlots = (activePlayer == 1) ? _p1.slotsContainer.GetChildren() : _p2.slotsContainer.GetChildren();
+			defenderSlots = (activePlayer == 1) ? _p2.slotsContainer.GetChildren() : _p1.slotsContainer.GetChildren();
 
 			for (int i = 0; i < 5; i++)
 			{
@@ -306,104 +279,19 @@ public partial class GameManager : Node2D
 				
 				if(defender == null)
 				{
-					_healthbar.AttackPlayer(playerToAttack, attacker.GetAttack());
+					_boardUiManager.healthbar.AttackPlayer(playerToAttack, attacker.GetAttack());
 					continue;
 				}
 
 				if (defender.GetHealth() - attacker.GetAttack() <= 0)
 				{
-					if(defender.IsInGroup("P1")) defender.GetAdoptedFrom(_p1._removedDeck);
-					if(defender.IsInGroup("P2")) defender.GetAdoptedFrom(_p2._removedDeck);
+					if(defender.IsInGroup("P1")) defender.GetAdoptedFrom(_p1.removedDeck);
+					if(defender.IsInGroup("P2")) defender.GetAdoptedFrom(_p2.removedDeck);
 					continue;
 				}
 				
 				defender.UpdateStats(defender.GetAttack(), defender.GetHealth() - attacker.GetAttack() );
 			}
-		}
-	#endregion
-
-	#region InitMethods
-		public void SetDecks(Deck deck)
-		{
-			if (deck.IsInGroup("P1"))
-			{
-				switch (deck.type)
-				{
-					case Deck.DeckTypes.tokens:
-						_cardManager.InitTokensDeck(deck, "P1");
-						_p1._tokensDeck = deck;
-						break;
-					case Deck.DeckTypes.creatures:
-						_cardManager.InitTestDeck(deck, "P1");
-						_p1._deck =  deck;
-						break;
-					case Deck.DeckTypes.removed:
-						_p1._removedDeck = deck;
-						break;
-					case Deck.DeckTypes.fusions:
-						_p1._fusionsDeck = deck;
-						break;
-				}
-			}
-
-			if (deck.IsInGroup("P2"))
-			{
-				switch (deck.type)
-				{
-					case Deck.DeckTypes.tokens:
-						_cardManager.InitTokensDeck(deck, "P2");
-						_p2._tokensDeck = deck;
-						break;
-					case Deck.DeckTypes.creatures:
-						_cardManager.InitTestDeck(deck, "P2");
-						_p2._deck = deck;
-						break;
-					case Deck.DeckTypes.removed:
-						_p2._removedDeck = deck;
-						break;
-					case Deck.DeckTypes.fusions:
-						_p2._fusionsDeck = deck;
-						break;
-				}
-			}
-		}
-
-		public void SetSlotsContainer(SlotsContainer s)
-		{
-			if (s.IsInGroup("P1")) _p1._slotsContainer = s;
-			if (s.IsInGroup("P2")) _p2._slotsContainer = s;
-		}
-
-		public void SetHand(Hand h)
-		{
-			if(h.IsInGroup("P1")) _p1._hand = h;
-			if(h.IsInGroup("P2")) _p2._hand = h;
-		}
-
-		public void SetManabar(Manabar mb)
-		{
-			if(mb.IsInGroup("P1")) _p1._manabar = mb;
-			if(mb.IsInGroup("P2")) _p2._manabar = mb;
-		}
-
-		public void SetHealthbar(Healthbar hb)
-		{
-			_healthbar = hb;
-		}
-
-		public void SetCommunicationLabel(CommunicationLabel cl)
-		{
-			_communicationLabel = cl;
-		}
-
-		public void SetPassButton(PassButton pb)
-		{
-			_passButton = pb;
-		}
-
-		public void SetCardDetailsModal(CardDetailsModal cdm)
-		{
-			_abilitiesManager.detailsModal = cdm;
 		}
 	#endregion
 }

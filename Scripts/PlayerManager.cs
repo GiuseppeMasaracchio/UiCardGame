@@ -2,12 +2,13 @@ using Godot;
 using System;
 using System.Threading.Tasks;
 
-public class PlayerManager
+public partial class PlayerManager : Node
 {
-	public Hand _hand;
-	public Deck _deck, _tokensDeck, _removedDeck, _fusionsDeck;
-	public SlotsContainer _slotsContainer;
-	public Manabar _manabar;
+	[Export] public Hand hand;
+	[Export] public SlotsContainer slotsContainer;
+	[Export] public Manabar manabar;
+	[ExportGroup("Decks")] 
+	[Export] public Deck creaturesDeck, tokensDeck, removedDeck, fusionsDeck;
 
 	private bool playersFirstTurn = true;
 	
@@ -15,17 +16,17 @@ public class PlayerManager
 	public async Task PlayTurn()
 	{
 		//Pesca random
-		 if(GD.RandRange(0, 1) == 1) _tokensDeck.TakeFirst().GetAdoptedFrom(_hand);
-		 else _deck.TakeFirst().GetAdoptedFrom(_hand);
+		 if(GD.RandRange(0, 1) == 1) tokensDeck.TakeFirst().GetAdoptedFrom(hand);
+		 else creaturesDeck.TakeFirst().GetAdoptedFrom(hand);
 		
-		var currentHand = _hand.GetCurrentHand();
+		var currentHand = hand.GetCurrentHand();
 		//Evoca tutti quelli che non necessitano sacrifici
 		for (int i = currentHand.Count - 1; i >= 0; i--)
 		{
 			if (currentHand[i].GetSacrifices() == 0)
 			{
 				currentHand[i].ShowBack(false);
-				currentHand[i].GetAdoptedFrom(_slotsContainer.GetRandomEmptySlot());
+				currentHand[i].GetAdoptedFrom(slotsContainer.GetRandomEmptySlot());
 				await Task.Delay(1000);
 			}
 		}
@@ -33,16 +34,16 @@ public class PlayerManager
 		for (int i = 0; i < currentHand.Count; i++)
 		{
 			if (currentHand[i].GetCurrentCondition() != CardConditions.ConditionsEnum.inHand) continue; 
-			if (currentHand[i].GetSacrifices() > _slotsContainer.GetCreaturesCount()) continue;
+			if (currentHand[i].GetSacrifices() > slotsContainer.GetCreaturesCount()) continue;
 
 			for (int k = 0; k < currentHand[i].GetSacrifices(); k++)
 			{
-				_slotsContainer.GetRandomCreature().GetAdoptedFrom(_removedDeck);
+				slotsContainer.GetRandomCreature().GetAdoptedFrom(removedDeck);
 				await Task.Delay(1000);
 			}
 			//evoca esattamente la prima carta possibile e poi passa
 			currentHand[i].ShowBack(false);
-			currentHand[i].GetAdoptedFrom(_slotsContainer.GetRandomEmptySlot());
+			currentHand[i].GetAdoptedFrom(slotsContainer.GetRandomEmptySlot());
 			break;
 		}
 		await Task.Delay(1000);
@@ -50,14 +51,13 @@ public class PlayerManager
 
 	public void DrawStartingHand()
 	{
-		if (_hand == null || _deck == null) return;
+		if (hand == null || creaturesDeck == null) return;
 			
 		for(int i = 0; i < 4; i++)
-			_deck.TakeFirst().GetAdoptedFrom(_hand);
+			creaturesDeck.TakeFirst().GetAdoptedFrom(hand);
 	}
-	
 
-		public void BeginTurn()
+	public void BeginTurn()
 	{
 		//Partiamo da 0 mana
 		if (playersFirstTurn)
@@ -66,10 +66,9 @@ public class PlayerManager
 			return;
 		}
 		
-		if (_manabar == null) return;
+		if (manabar == null) return;
 		
-		_manabar.IncreaseMaxMana();
-		_manabar.Refillmana();
+		manabar.IncreaseMaxMana();
+		manabar.Refillmana();
 	}
-	
 }
