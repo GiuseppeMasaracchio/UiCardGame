@@ -2,7 +2,7 @@ using Godot;
 
 public partial class CardManager : Node
 {
-	public PackedScene _cardScene = GD.Load<PackedScene>("res://Scenes/card_2.tscn");
+	public PackedScene _cardScene = GD.Load<PackedScene>("res://Scenes/card.tscn");
 	private Card tempCard;
 	
 	
@@ -10,8 +10,8 @@ public partial class CardManager : Node
 	{
 		tempCard = _cardScene.Instantiate<Card>();
 		tempCard.UpdateName(name);
-		tempCard.UpdateStats(attack, health);
-		tempCard.UpdateSacrifices(sacrifices);
+		tempCard.body.SetStats(attack, health);
+		tempCard.body.SetSacrifices(sacrifices);
 		tempCard.AddToGroup(group);
 		
 		return tempCard;

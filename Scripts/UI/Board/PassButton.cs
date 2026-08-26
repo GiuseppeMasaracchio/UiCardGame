@@ -20,7 +20,7 @@ public partial class PassButton : Control
 		if (@event is InputEventMouseButton mb && mb.ButtonIndex == MouseButton.Left && mb.Pressed)
 		{
 			_container.HideAllBars();
-			GameManager.Instance.OnPassButtonClick();
+			Mediator.Instance.OnPassButtonClick();
 		}
 	}
 
@@ -52,7 +52,7 @@ public partial class PassButton : Control
 				_container.HideAllBars();
 				_label.SetText("End Turn");
 				showRemaningTime = false;
-				GameManager.Instance.EndTurn();
+				Mediator.Instance.OnPassButtonClick();
 				break;
 		}
 		timeoutCount++;

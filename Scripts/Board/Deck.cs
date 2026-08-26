@@ -19,7 +19,7 @@ public partial class Deck : Control
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Ready()
 	{
-		if (type == DeckTypes.tokens) return;
+		if (type != DeckTypes.tokens) return;
 		ChildEnteredTree += (Node n) =>
 		{
 			if(n.GetIndex() > 10) ((Control)n).SetVisible(false);
@@ -31,7 +31,7 @@ public partial class Deck : Control
 		if (@event is InputEventMouseButton mb && mb.Pressed && mb.ButtonIndex == MouseButton.Left ||
 			@event is InputEventScreenTouch st && st.Pressed)
 		{
-			GameManager.Instance.OnDeckClick(this);
+			Mediator.Instance.OnDeckClick(this);
 		}
 	}
 

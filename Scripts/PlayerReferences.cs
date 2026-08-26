@@ -2,7 +2,7 @@ using Godot;
 using System;
 using System.Threading.Tasks;
 
-public partial class PlayerManager : Node
+public partial class PlayerReferences : Node
 {
 	[Export] public Hand hand;
 	[Export] public SlotsContainer slotsContainer;
@@ -23,7 +23,7 @@ public partial class PlayerManager : Node
 		//Evoca tutti quelli che non necessitano sacrifici
 		for (int i = currentHand.Count - 1; i >= 0; i--)
 		{
-			if (currentHand[i].GetSacrifices() == 0)
+			if (currentHand[i].body.GetSacrifices() == 0)
 			{
 				currentHand[i].ShowBack(false);
 				currentHand[i].GetAdoptedFrom(slotsContainer.GetRandomEmptySlot());
@@ -33,14 +33,15 @@ public partial class PlayerManager : Node
 		//Evoca le carte forti
 		for (int i = 0; i < currentHand.Count; i++)
 		{
-			if (currentHand[i].GetCurrentCondition() != CardConditions.ConditionsEnum.inHand) continue; 
-			if (currentHand[i].GetSacrifices() > slotsContainer.GetCreaturesCount()) continue;
+			if (currentHand[i].GetCurrentCondition() != CardStates.StatesEnum.inHand) continue; 
+			if (currentHand[i].body.GetSacrifices() > slotsContainer.GetCreaturesCount()) continue;
 
-			for (int k = 0; k < currentHand[i].GetSacrifices(); k++)
+			for (int k = 0; k < currentHand[i].body.GetSacrifices(); k++)
 			{
 				slotsContainer.GetRandomCreature().GetAdoptedFrom(removedDeck);
 				await Task.Delay(1000);
 			}
+			
 			//evoca esattamente la prima carta possibile e poi passa
 			currentHand[i].ShowBack(false);
 			currentHand[i].GetAdoptedFrom(slotsContainer.GetRandomEmptySlot());
@@ -57,7 +58,7 @@ public partial class PlayerManager : Node
 			creaturesDeck.TakeFirst().GetAdoptedFrom(hand);
 	}
 
-	public void BeginTurn()
+	public void StartTurn()
 	{
 		//Partiamo da 0 mana
 		if (playersFirstTurn)

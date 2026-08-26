@@ -2,8 +2,7 @@
 
 [ext_resource type="Script" uid="uid://r7v7obaqlmel" path="res://Scripts/Card/Card.cs" id="1_c26c2"]
 [ext_resource type="Script" uid="uid://cp2t0ujl6hait" path="res://Scripts/Card/CardStats.cs" id="2_h04vv"]
-[ext_resource type="Script" uid="uid://bg7fkc0buljwu" path="res://Scripts/Card/CardConditions.cs" id="3_l01fu"]
-[ext_resource type="Script" uid="uid://b2ciu8f8eeyxm" path="res://Scripts/Card/CardAbilities.cs" id="4_5ofw8"]
+[ext_resource type="Script" uid="uid://bg7fkc0buljwu" path="res://Scripts/Card/CardStates.cs" id="3_l01fu"]
 [ext_resource type="Texture2D" uid="uid://goacguytlydx" path="res://Sprites/card-background.png" id="5_w5h2i"]
 [ext_resource type="Texture2D" uid="uid://3x5nt1ig05ax" path="res://Sprites/WhiteSprite.png" id="6_8tisi"]
 [ext_resource type="Texture2D" uid="uid://ddr0r0xx0gris" path="res://Sprites/sword-icon.svg" id="7_5lf16"]
@@ -11,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://bjagq7qeqxkou" path="res://Sprites/CardHighlight.svg" id="9_itwsp"]
 [ext_resource type="Texture2D" uid="uid://dsrp8csed07aj" path="res://Sprites/CardBack.svg" id="10_uw4vw"]
 
-[node name="Card" type="Control" unique_id=1926004840 node_paths=PackedStringArray("_highlightFrame", "_cardBack", "stats", "conditions", "_nameLabel", "_sacrificesLabel", "_attackLabel", "_healthLabel")]
+[node name="Card" type="Control" unique_id=1926004840 node_paths=PackedStringArray("_highlightFrame", "_cardBack", "_nameLabel")]
 custom_minimum_size = Vector2(130, 180)
 layout_mode = 3
 anchors_preset = 0
@@ -20,23 +19,19 @@ offset_bottom = 180.0
 script = ExtResource("1_c26c2")
 _highlightFrame = NodePath("HighlightFrame")
 _cardBack = NodePath("Back")
-stats = NodePath("AdditionalScripts/CardStats")
-conditions = NodePath("AdditionalScripts/CardConditions")
 _nameLabel = NodePath("Front/Header/Labels/NameLabel")
-_sacrificesLabel = NodePath("Front/Header/Labels/SacrificesLabel")
-_attackLabel = NodePath("Front/Body/Attack/AttackLabel")
-_healthLabel = NodePath("Front/Body/Health/HealthLabel")
 
 [node name="AdditionalScripts" type="Node" parent="." unique_id=135785872]
 
-[node name="CardStats" type="Node" parent="AdditionalScripts" unique_id=409741516]
+[node name="CardBody" type="Node" parent="AdditionalScripts" unique_id=409741516 node_paths=PackedStringArray("_abilitiesContainer", "_sacrificesLabel", "_attackLabel", "_healthLabel")]
 script = ExtResource("2_h04vv")
+_abilitiesContainer = NodePath("../../Front/Body/Abilities/IconsContainer")
+_sacrificesLabel = NodePath("../../Front/Header/Labels/SacrificesLabel")
+_attackLabel = NodePath("../../Front/Body/Attack/AttackLabel")
+_healthLabel = NodePath("../../Front/Body/Health/HealthLabel")
 
-[node name="CardConditions" type="Node" parent="AdditionalScripts" unique_id=743925536]
+[node name="CardStates" type="Node" parent="AdditionalScripts" unique_id=743925536]
 script = ExtResource("3_l01fu")
-
-[node name="CardAbilities" type="Node" parent="AdditionalScripts" unique_id=1896186399]
-script = ExtResource("4_5ofw8")
 
 [node name="Front" type="NinePatchRect" parent="." unique_id=872287667]
 layout_mode = 1
@@ -197,6 +192,7 @@ patch_margin_right = 10
 patch_margin_bottom = 10
 
 [node name="Back" type="NinePatchRect" parent="." unique_id=482615437]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

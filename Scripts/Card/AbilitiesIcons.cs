@@ -13,9 +13,9 @@ public partial class AbilitiesIcons : Control
 	};
 	[Export] private Control[] _icons;
 
-	public CardAbilities.AbilitiesEnum currentAbility;
+	public CardAbilities.AbilityID currentAbility;
 
-	private CardAbilities.AbilitiesEnum _ca
+	private CardAbilities.AbilityID _ca
 	{
 		get => currentAbility;
 		set
@@ -31,27 +31,27 @@ public partial class AbilitiesIcons : Control
 	{
 	}
 
-	private void UpdateIcon(CardAbilities.AbilitiesEnum ability)
+	private void UpdateIcon(CardAbilities.AbilityID ability)
 	{
 		foreach(Control c in _icons)
 			c.SetVisible(false);
 		
 		switch (ability)
 		{
-			case CardAbilities.AbilitiesEnum.buffAttack:
+			case CardAbilities.AbilityID.buffAttack:
 				_icons[(int)IconsEnum.upArrow].SetVisible(true);
 				_icons[(int)IconsEnum.sword].SetVisible(true);
 				break;
 			
-			case CardAbilities.AbilitiesEnum.buffHealth:
+			case CardAbilities.AbilityID.buffHealth:
 				_icons[(int)IconsEnum.upArrow].SetVisible(true);
 				_icons[(int)IconsEnum.shield].SetVisible(true);
 				break;
 			
-			case CardAbilities.AbilitiesEnum.drawCard:
+			case CardAbilities.AbilityID.drawCard:
 				break;
 			
-			case CardAbilities.AbilitiesEnum.drawToken:
+			case CardAbilities.AbilityID.drawToken:
 				break;
 		}
 	}

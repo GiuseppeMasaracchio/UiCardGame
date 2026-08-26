@@ -3,19 +3,16 @@ using System;
 
 public partial class Card : Control
 {
-
-	private int boardIndex;
+	public int boardIndex;
 	[Export] private NinePatchRect _highlightFrame;
 	[Export] private NinePatchRect _cardBack;
+	
+	[Export] private Label _nameLabel;
 
 	[ExportGroup("AdditionalScripts")]
-	[Export] private CardStats stats;
-	[Export] private CardConditions conditions;
-	[ExportGroup("Labels")] 
-	[ExportSubgroup("Header")] 
-	[Export] private Label _nameLabel, _sacrificesLabel;
-	[ExportSubgroup("Body")]
-	[Export] private Label _attackLabel, _healthLabel;
+	[Export] public CardBody body;
+	[Export] public CardStates state;
+	
 	
 	public bool isToken = false;
 
@@ -24,23 +21,25 @@ public partial class Card : Control
 	
 	public override void _GuiInput(InputEvent @event)
 	{
-		if(@event is InputEventMouseButton mb && mb.Pressed && mb.ButtonIndex == MouseButton.Left)
+		if(@event is InputEventMouseButton mb 
+		   && mb.Pressed 
+		   && mb.ButtonIndex == MouseButton.Left)
 		{ 
-			GameManager.Instance.OnCardClick(this);
+			Mediator.Instance.OnCardClick(this);
 		}
 	}
 	
-	private void UpdateCondition(CardConditions.ConditionsEnum newState)
+	private void UpdateCondition(CardStates.StatesEnum newState)
 	{
-		conditions.Update(newState);
+		state.Update(newState);
 	
-		if (newState is CardConditions.ConditionsEnum.removed 
-		    or CardConditions.ConditionsEnum.inDeck)
+		if (newState is CardStates.StatesEnum.removed 
+		    or CardStates.StatesEnum.inDeck)
 			MouseFilter = MouseFilterEnum.Ignore;
 			
 			
-		if(newState is CardConditions.ConditionsEnum.inHand 
-		   or CardConditions.ConditionsEnum.onBoard)
+		if(newState is CardStates.StatesEnum.inHand 
+		   or CardStates.StatesEnum.onBoard)
 			MouseFilter = MouseFilterEnum.Stop;
 	}
 	
@@ -49,41 +48,10 @@ public partial class Card : Control
 		Name = newName;
 		_nameLabel.Text = newName;
 	}
-
-	public void UpdateStats(int attack, int health)
-	{
-		stats.Update(attack, health);
-
-		_attackLabel.Text = stats.currentStats.X.ToString();
-		_healthLabel.Text = stats.currentStats.Y.ToString();
-	}
-
-	public void UpdateSacrifices(int sacrifices)
-	{
-		stats.sacrificesNeeded = sacrifices;
-		
-		for (int i = 0; i < sacrifices; i++)
-			_sacrificesLabel.Text += "/";
-	}
 	
-	public int GetAttack()
+	public CardStates.StatesEnum GetCurrentCondition()
 	{
-		return stats.currentStats.X;
-	}
-
-	public int GetHealth()
-	{
-		return stats.currentStats.Y;
-	}
-
-	public int GetSacrifices()
-	{
-		return stats.sacrificesNeeded;
-	}
-
-	public CardConditions.ConditionsEnum GetCurrentCondition()
-	{
-		return conditions.currentCondition;
+		return state.CurrentState;
 	}
 
 	public void ShowBack(bool b)
@@ -91,28 +59,33 @@ public partial class Card : Control
 		_cardBack?.SetVisible(b);
 	}
 
+	public void Highlighted(bool b)
+	{
+		_highlightFrame.SetVisible(b);
+	}
+
 	public void GetAdoptedFrom<T>(T toBeParent)
 	{
 		switch (toBeParent)
 		{
 			case Hand:
-				UpdateCondition(CardConditions.ConditionsEnum.inHand);
+				UpdateCondition(CardStates.StatesEnum.inHand);
 				break;
 			
 			case EmptySlot e:
-				UpdateCondition(CardConditions.ConditionsEnum.onBoard);
+				UpdateCondition(CardStates.StatesEnum.onBoard);
 				boardIndex = e.GetIndex();
 				break;
 			
 			case Deck d:
 				if(d.type == Deck.DeckTypes.removed)
 				{
-					stats.Reset();
-					UpdateStats(stats.currentStats.X,  stats.currentStats.Y);
-					UpdateCondition(CardConditions.ConditionsEnum.removed);
+					body.Reset();
+					body.SetStats(body.currentStats.X,  body.currentStats.Y);
+					UpdateCondition(CardStates.StatesEnum.removed);
 					break;
 				}
-				UpdateCondition(CardConditions.ConditionsEnum.inDeck);
+				UpdateCondition(CardStates.StatesEnum.inDeck);
 				ShowBack(true);
 				break;
 		}

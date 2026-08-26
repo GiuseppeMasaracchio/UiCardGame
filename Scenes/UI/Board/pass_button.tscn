@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://nvoqrdqtt5ch"]
 
-[ext_resource type="Script" uid="uid://bsvgbeymyojxb" path="res://Scripts/Board/PassButton.cs" id="1_bdjsf"]
+[ext_resource type="Script" uid="uid://bsvgbeymyojxb" path="res://Scripts/UI/Board/PassButton.cs" id="1_bdjsf"]
 [ext_resource type="Texture2D" uid="uid://dex51notq2ss8" path="res://Sprites/ArcoDiCirconferenza1-10.png" id="1_rpekm"]
-[ext_resource type="Script" uid="uid://bxc4py7om3wo4" path="res://Scripts/Board/BarsContainer.cs" id="2_jgtj0"]
+[ext_resource type="Script" uid="uid://bxc4py7om3wo4" path="res://Scripts/UI/Board/BarsContainer.cs" id="2_jgtj0"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m3hwu"]
 bg_color = Color(0.5237806, 0.5237806, 0.52378047, 1)
