@@ -5,6 +5,7 @@ using Godot.Collections;
 public partial  class BoardReferences : Node 
 {
 	[Export] public PlayerReferences _p1, _p2;
+	
 	[ExportGroup("UI")]
 	[Export] private Healthbar _healthbar;
 	[Export] private PassButton _passButton;
@@ -21,51 +22,82 @@ public partial  class BoardReferences : Node
 		{
 			if (activePlayer == value) return;
 			activePlayer = value;
-			ChangeActivePlayer();
+			OnActivePlayerChange();
 		}
 	}
 
 	private bool hasP1Drawn = false;
 	private bool canAttack = false;
 
-	public bool IsSummoning()
+	public void BoardReference(Deck p1Creatures, Deck p2Creatures)
 	{
-		return _creatureToSummon != null;
-	}
-
-	public void StartMatch()
-	{
-		_p1.creaturesDeck.cardArray.Shuffle();
-		_p2.creaturesDeck.cardArray.Shuffle();
+		if(p1Creatures != null) 
+			_p1.creaturesDeck = p1Creatures;
 		
-		_p1.DrawStartingHand();
-		_p2.DrawStartingHand();
-
-		activePlayer = GD.RandRange(1, 2);
+		if(p2Creatures != null) 
+			_p2.creaturesDeck = p2Creatures ;
 	}
 
-	public void PassTurn()
+	public override void _Ready()
 	{
-		if (_creatureToSummon != null) return;
-		if (activePlayer != 1) return;
-		if (!hasP1Drawn) return;
-		
-		if (canAttack) Fight();
-		else canAttack = true;
-
-		activePlayer = activePlayer == 1 ? 2 : 1;
+		StartMatch();
 	}
 
-	public async void EndMatch(string winner)
-	{
-		activePlayer = 0;
+	#region Match
+		private void StartMatch()
+		{
+			_p1.DrawStartingHand();
+			_p2.DrawStartingHand();
+
+			activePlayer = GD.RandRange(1, 2);
+		}
+	
+		public void PassTurn()
+		{
+			if (_creatureToSummon != null) return;
+			if (activePlayer != 1) return;
+			if (!hasP1Drawn) return;
+			
+			if (canAttack) Fight();
+			else canAttack = true;
+
+			activePlayer = activePlayer == 1 ? 2 : 1;
+		}
 		
-		Mediator.Instance.PrintNewHint($"{winner} wins!");
-		await Task.Delay(1500);
-		GetTree().Quit();
-	}
+		private async void OnActivePlayerChange()
+		{
+			if (activePlayer == 2)
+			{
+				Mediator.Instance.PrintNewHint("Player2 is playing");
+				_p2.StartTurn();
+				await _p2.PlayTurn();
+				PassTurn();
+				Mediator.Instance.PrintNewHint("Player2 turn has ended");
+				return;
+			}
+			
+			_p1.StartTurn();
+			hasP1Drawn = false;
+			Mediator.Instance.PrintNewHint("Select a deck to draw");
+			_passButton.ResetTimer();
+		}
+
+		public async void EndMatch(string winner)
+		{
+			activePlayer = 0;
+			
+			Mediator.Instance.PrintNewHint($"{winner} wins!");
+			await Task.Delay(1500);
+			GetTree().Quit();
+		}
+	#endregion
 
 	#region Summoning
+		public bool IsSummoning()
+		{
+			return _creatureToSummon != null;
+		}
+
 		public void SetCreatureToSummon(Card c)
 		{
 			if (!hasP1Drawn) return;
@@ -131,100 +163,73 @@ public partial  class BoardReferences : Node
 
 	public void DrawFormDeck(Deck d)
 	{
-		if(d.type == Deck.DeckTypes.removed) return;
+		if (removedCreaturesQueue.Count != 0
+		    || hasP1Drawn) return;
 
-		if (d.cardArray.Count == 0)
-		{
-			Mediator.Instance.PrintNewHint("This deck is empty");
-			return;
-		}
-
-		if (removedCreaturesQueue.Count != 0) return;
-
-		if (hasP1Drawn) return;
-		
-		d.TakeFirst().GetAdoptedFrom(_p1.hand);
+		_p1.Draw(d);
 		hasP1Drawn = true;
-		
-		Mediator.Instance.PrintNewHint("Select a card");
 	}
 
-	Card attacker, defender;
-	private void Fight()
-	{
-		if (activePlayer == 1)
+	#region Fighting
+		Card attacker, defender;
+		private void Fight()
 		{
-			Player1Fights();
-			return;
+			if (activePlayer == 1)
+			{
+				Player1Fights();
+				return;
+			}
+			Player2Fights();
 		}
-		Player2Fights();
-	}
 
-	private void Player1Fights()
-	{
-		for (int i = 0; i < _p1.slotsContainer.GetChildCount(); i++)
+		private void Player1Fights()
 		{
-			attacker = _p1.slotsContainer.GetCardAtIndex(i);
-			if (attacker == null) continue;
+			for (int i = 0; i < _p1.slotsContainer.GetChildCount(); i++)
+			{
+				attacker = _p1.slotsContainer.GetCardAtIndex(i);
+				if (attacker == null) continue;
+					
+				defender = _p2.slotsContainer.GetCardAtIndex(i);
+				if(defender == null)
+				{
+					_healthbar.AttackPlayer2(attacker.body.GetAttack());
+					continue;
+				}
+
+				var newHealth = defender.body.GetHealth() - attacker.body.GetAttack();
+				if (newHealth <= 0)
+				{
+					defender.GetAdoptedFrom(_p2.removedDeck);
+					continue;
+				}
+					
+				defender.body.SetStats(defender.body.GetAttack(), newHealth);
+			}
+		}
+
+		private void Player2Fights()
+		{
+			for (int i = 0; i < _p2.slotsContainer.GetChildCount(); i++)
+			{
+				attacker = _p2.slotsContainer.GetCardAtIndex(i);
+				if (attacker == null) continue;
 				
-			defender = _p2.slotsContainer.GetCardAtIndex(i);
-			if(defender == null)
-			{
-				_healthbar.AttackPlayer2(attacker.body.GetAttack());
-				continue;
-			}
+				defender = _p1.slotsContainer.GetCardAtIndex(i);
+				if (defender == null)
+				{
+					_healthbar.AttackPlayer1(attacker.body.GetAttack());
+					continue;
+				}
 
-			var newHealth = defender.body.GetHealth() - attacker.body.GetAttack();
-			if (newHealth <= 0)
-			{
-				defender.GetAdoptedFrom(_p2.removedDeck);
-				continue;
-			}
+				int newHealth = defender.body.GetHealth() - attacker.body.GetAttack();
+				if (newHealth <= 0)
+				{
+					defender.GetAdoptedFrom(_p1.removedDeck);
+					continue;
+				}
 				
-			defender.body.SetStats(defender.body.GetAttack(), newHealth);
-		}
-	}
-
-	private void Player2Fights()
-	{
-		for (int i = 0; i < _p2.slotsContainer.GetChildCount(); i++)
-		{
-			attacker = _p2.slotsContainer.GetCardAtIndex(i);
-			if (attacker == null) continue;
-			
-			defender = _p1.slotsContainer.GetCardAtIndex(i);
-			if (defender == null)
-			{
-				_healthbar.AttackPlayer1(attacker.body.GetAttack());
-				continue;
+				defender.body.SetStats(defender.body.GetAttack(), newHealth);
 			}
-
-			int newHealth = defender.body.GetHealth() - attacker.body.GetAttack();
-			if (newHealth <= 0)
-			{
-				defender.GetAdoptedFrom(_p1.removedDeck);
-				continue;
-			}
-			
-			defender.body.SetStats(defender.body.GetAttack(), newHealth);
 		}
-	}
-
-	private async void ChangeActivePlayer()
-	{
-		if (activePlayer == 2)
-		{
-			Mediator.Instance.PrintNewHint("Player2 is playing");
-			_p2.StartTurn();
-			await _p2.PlayTurn();
-			PassTurn();
-			Mediator.Instance.PrintNewHint("Player2 turn has ended");
-			return;
-		}
-		
-		_p1.StartTurn();
-		hasP1Drawn = false;
-		Mediator.Instance.PrintNewHint("Select a deck to draw");
-		_passButton.ResetTimer();
-	}
+	#endregion
 }

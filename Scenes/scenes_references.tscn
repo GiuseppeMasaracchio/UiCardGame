@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://p5q2qmoutxbe"]
+
+[ext_resource type="Script" uid="uid://dgr3ba0gcmpr4" path="res://Scripts/ScenesReferences.cs" id="1_w8a0q"]
+[ext_resource type="PackedScene" uid="uid://0xv4v0k84yfh" path="res://Scenes/UI/Menu/main_menu.tscn" id="2_kq1hd"]
+[ext_resource type="PackedScene" uid="uid://iicrjm5qq3hi" path="res://Scenes/Match/board.tscn" id="3_ou64k"]
+
+[node name="ScenesReferences" type="Node" unique_id=674063998]
+script = ExtResource("1_w8a0q")
+mainMenuScene = ExtResource("2_kq1hd")
+matchScene = ExtResource("3_ou64k")

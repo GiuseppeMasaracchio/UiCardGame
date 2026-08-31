@@ -17,6 +17,11 @@ public partial class CardBody : Node
 		startingStats = currentStats;
 	}
 
+	public void SetAbility(CardAbilities.AbilityID id)
+	{
+		//Mediator.Instance.GetAbility(id);
+	}
+	
 	public void SetStats(int attack, int health)
 	{
 		currentStats.X = attack;

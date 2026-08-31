@@ -16,8 +16,8 @@ public partial class PlayerReferences : Node
 	public async Task PlayTurn()
 	{
 		//Pesca random
-		 if(GD.RandRange(0, 1) == 1) tokensDeck.TakeFirst().GetAdoptedFrom(hand);
-		 else creaturesDeck.TakeFirst().GetAdoptedFrom(hand);
+		 if(GD.RandRange(0, 1) == 1) Draw(tokensDeck);
+		 else Draw(creaturesDeck);
 		
 		var currentHand = hand.GetCurrentHand();
 		//Evoca tutti quelli che non necessitano sacrifici
@@ -56,6 +56,20 @@ public partial class PlayerReferences : Node
 			
 		for(int i = 0; i < 4; i++)
 			creaturesDeck.TakeFirst().GetAdoptedFrom(hand);
+	}
+
+	public void Draw(Deck d)
+	{
+		if (d.type == Deck.DeckTypes.removed) return;
+		
+		if (d.cardArray.Count == 0)
+		{
+			Mediator.Instance.PrintNewHint("This deck is empty");
+			return;
+		}
+		d.TakeFirst().GetAdoptedFrom(hand);
+		
+		Mediator.Instance.PrintNewHint("Select a card");
 	}
 
 	public void StartTurn()

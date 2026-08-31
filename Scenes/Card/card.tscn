@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://2xhmi85i226w"]
 
 [ext_resource type="Script" uid="uid://r7v7obaqlmel" path="res://Scripts/Card/Card.cs" id="1_c26c2"]
-[ext_resource type="Script" uid="uid://cp2t0ujl6hait" path="res://Scripts/Card/CardStats.cs" id="2_h04vv"]
+[ext_resource type="Script" uid="uid://cp2t0ujl6hait" path="res://Scripts/Card/CardBody.cs" id="2_hebtv"]
 [ext_resource type="Script" uid="uid://bg7fkc0buljwu" path="res://Scripts/Card/CardStates.cs" id="3_l01fu"]
 [ext_resource type="Texture2D" uid="uid://goacguytlydx" path="res://Sprites/card-background.png" id="5_w5h2i"]
 [ext_resource type="Texture2D" uid="uid://3x5nt1ig05ax" path="res://Sprites/WhiteSprite.png" id="6_8tisi"]
@@ -10,21 +10,25 @@
 [ext_resource type="Texture2D" uid="uid://bjagq7qeqxkou" path="res://Sprites/CardHighlight.svg" id="9_itwsp"]
 [ext_resource type="Texture2D" uid="uid://dsrp8csed07aj" path="res://Sprites/CardBack.svg" id="10_uw4vw"]
 
-[node name="Card" type="Control" unique_id=1926004840 node_paths=PackedStringArray("_highlightFrame", "_cardBack", "_nameLabel")]
+[node name="Card" type="Control" unique_id=1926004840 node_paths=PackedStringArray("_highlightFrame", "_cardBack", "_nameLabel", "body", "state")]
 custom_minimum_size = Vector2(130, 180)
 layout_mode = 3
-anchors_preset = 0
-offset_right = 130.0
-offset_bottom = 180.0
+anchor_right = 0.067708336
+anchor_bottom = 0.16666667
+size_flags_horizontal = 3
+size_flags_vertical = 3
 script = ExtResource("1_c26c2")
 _highlightFrame = NodePath("HighlightFrame")
 _cardBack = NodePath("Back")
 _nameLabel = NodePath("Front/Header/Labels/NameLabel")
+body = NodePath("AdditionalScripts/CardBody")
+state = NodePath("AdditionalScripts/CardStates")
+metadata/_edit_use_anchors_ = true
 
 [node name="AdditionalScripts" type="Node" parent="." unique_id=135785872]
 
 [node name="CardBody" type="Node" parent="AdditionalScripts" unique_id=409741516 node_paths=PackedStringArray("_abilitiesContainer", "_sacrificesLabel", "_attackLabel", "_healthLabel")]
-script = ExtResource("2_h04vv")
+script = ExtResource("2_hebtv")
 _abilitiesContainer = NodePath("../../Front/Body/Abilities/IconsContainer")
 _sacrificesLabel = NodePath("../../Front/Header/Labels/SacrificesLabel")
 _attackLabel = NodePath("../../Front/Body/Attack/AttackLabel")
@@ -47,13 +51,17 @@ region_rect = Rect2(0, 4, 64, 56)
 [node name="Header" type="Control" parent="Front" unique_id=1544941116]
 custom_minimum_size = Vector2(130, 30)
 anchors_preset = 0
-offset_right = 130.0
-offset_bottom = 25.0
+anchor_right = 1.0
+anchor_bottom = 0.16666667
+offset_bottom = -5.0
 mouse_filter = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Labels" type="Control" parent="Front/Header" unique_id=1089898920]
+layout_mode = 1
 anchors_preset = 0
 mouse_filter = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="NameLabel" type="Label" parent="Front/Header/Labels" unique_id=139843402]
 layout_mode = 1
@@ -64,7 +72,8 @@ scale = Vector2(0.1, 0.1)
 mouse_filter = 1
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 250
-text = "Token"
+text = "Name"
+metadata/_edit_use_anchors_ = true
 
 [node name="SacrificesLabel" type="Label" parent="Front/Header/Labels" unique_id=1632813001]
 layout_mode = 1
@@ -76,22 +85,26 @@ scale = Vector2(0.1, 0.1)
 mouse_filter = 1
 theme_override_colors/font_color = Color(0.9993146, 5.8719515e-06, 9.62615e-07, 1)
 theme_override_font_sizes/font_size = 200
+metadata/_edit_use_anchors_ = true
 
 [node name="Sprite" type="TextureRect" parent="Front" unique_id=76030363]
-self_modulate = Color(0, 0, 1, 1)
+self_modulate = Color(0.5132329, 0.5132329, 0.5132329, 1)
 custom_minimum_size = Vector2(130, 80)
 layout_mode = 0
-offset_top = 30.0
-offset_right = 130.0
-offset_bottom = 100.0
+anchor_top = 0.16666667
+anchor_right = 1.0
+anchor_bottom = 0.6111111
+offset_bottom = -10.0
 texture = ExtResource("6_8tisi")
 expand_mode = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Body" type="Control" parent="Front" unique_id=1178041533]
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchor_right = 0.30769232
+anchor_bottom = 0.22222222
 mouse_filter = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Attack" type="Control" parent="Front/Body" unique_id=2034337853]
 anchors_preset = 0
@@ -101,6 +114,7 @@ offset_right = 2.0
 offset_bottom = 110.0
 size_flags_horizontal = 3
 mouse_filter = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="SwordIcon" type="TextureRect" parent="Front/Body/Attack" unique_id=1191870886]
 layout_mode = 0
@@ -110,6 +124,7 @@ offset_bottom = 40.0
 texture = ExtResource("7_5lf16")
 expand_mode = 1
 stretch_mode = 5
+metadata/_edit_use_anchors_ = true
 
 [node name="AttackLabel" type="Label" parent="Front/Body/Attack" unique_id=1591312115]
 layout_mode = 0
@@ -124,9 +139,10 @@ theme_override_font_sizes/font_size = 200
 text = "1"
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Abilities" type="TextureRect" parent="Front/Body" unique_id=1966735789]
-self_modulate = Color(0, 1, 1, 1)
+self_modulate = Color(0.34906504, 0.34906504, 0.34906498, 1)
 layout_mode = 0
 offset_left = 32.0
 offset_top = 113.0
@@ -135,6 +151,7 @@ offset_bottom = 177.0
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
 texture = ExtResource("5_w5h2i")
+metadata/_edit_use_anchors_ = true
 
 [node name="IconsContainer" type="GridContainer" parent="Front/Body/Abilities" unique_id=1320616306]
 layout_mode = 1
@@ -143,6 +160,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="Health" type="Control" parent="Front/Body" unique_id=669027258]
 anchors_preset = 0
@@ -152,6 +170,7 @@ offset_right = 98.0
 offset_bottom = 110.0
 size_flags_horizontal = 3
 mouse_filter = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="ShieldIcon" type="TextureRect" parent="Front/Body/Health" unique_id=1481544355]
 layout_mode = 0
@@ -160,6 +179,7 @@ offset_right = 35.0
 offset_bottom = 70.0
 texture = ExtResource("8_w5408")
 expand_mode = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="HealthLabel" type="Label" parent="Front/Body/Health" unique_id=1241056151]
 layout_mode = 0
@@ -173,12 +193,12 @@ theme_override_font_sizes/font_size = 200
 text = "1"
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="HighlightFrame" type="NinePatchRect" parent="." unique_id=7625163]
 visible = false
 self_modulate = Color(1, 1, 0, 1)
-layout_mode = 1
-anchors_preset = 15
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
@@ -190,11 +210,11 @@ patch_margin_left = 10
 patch_margin_top = 10
 patch_margin_right = 10
 patch_margin_bottom = 10
+metadata/_edit_use_anchors_ = true
 
 [node name="Back" type="NinePatchRect" parent="." unique_id=482615437]
 visible = false
-layout_mode = 1
-anchors_preset = 15
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
@@ -202,3 +222,4 @@ grow_vertical = 2
 mouse_filter = 1
 texture = ExtResource("10_uw4vw")
 region_rect = Rect2(84, 74, 902, 1346)
+metadata/_edit_use_anchors_ = true

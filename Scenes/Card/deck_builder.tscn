@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://bfcc2wfypthw2"]
+
+[ext_resource type="PackedScene" uid="uid://q7j2wpc54tky" path="res://Scenes/Card/CardDetails.tscn" id="1_0a2ij"]
+[ext_resource type="Script" uid="uid://dpw38rtbrm2k4" path="res://Scripts/DeckBuilder.cs" id="1_a0mbk"]
+
+[node name="DeckBuilder" type="Control" unique_id=920641343 node_paths=PackedStringArray("nameEdit", "confirmButton", "attackBuff", "attackNerf", "healthBuff", "healthNerf")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_a0mbk")
+nameEdit = NodePath("Buttons/NameEdit")
+confirmButton = NodePath("Buttons/Confirm")
+attackBuff = NodePath("Buttons/Attack/Increase")
+attackNerf = NodePath("Buttons/Attack/Decrease")
+healthBuff = NodePath("Buttons/Health/Increase")
+healthNerf = NodePath("Buttons/Health/Decrease")
+
+[node name="CardDetails" parent="." unique_id=297985448 instance=ExtResource("1_0a2ij")]
+layout_mode = 1
+offset_left = -5.0
+offset_top = -40.0
+offset_right = -5.0
+offset_bottom = -40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=948923878]
+custom_minimum_size = Vector2(100, 1080)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Buttons" type="Control" parent="." unique_id=1345293348]
+anchors_preset = 0
+offset_left = -5.0
+offset_top = -40.0
+offset_right = 35.0
+
+[node name="NameEdit" type="LineEdit" parent="Buttons" unique_id=1798667827]
+layout_mode = 0
+offset_left = 154.0
+offset_top = 54.0
+offset_right = 730.0
+offset_bottom = 267.0
+theme_override_font_sizes/font_size = 150
+placeholder_text = "Insert Name"
+
+[node name="Confirm" type="Button" parent="Buttons" unique_id=1714291380]
+layout_mode = 0
+offset_left = 223.0
+offset_top = 978.0
+offset_right = 737.0
+offset_bottom = 1123.0
+theme_override_font_sizes/font_size = 100
+text = "Confirm"
+
+[node name="Attack" type="Control" parent="Buttons" unique_id=340335724]
+anchors_preset = 0
+offset_left = 124.0
+offset_top = 762.0
+offset_right = 164.0
+offset_bottom = 802.0
+
+[node name="Increase" type="Button" parent="Buttons/Attack" unique_id=4040879]
+layout_mode = 1
+offset_right = 27.0
+offset_bottom = 31.0
+scale = Vector2(0.1, 0.1)
+theme_override_font_sizes/font_size = 800
+text = " + "
+
+[node name="Decrease" type="Button" parent="Buttons/Attack" unique_id=1216099409]
+layout_mode = 1
+offset_top = 190.0
+offset_right = 27.0
+offset_bottom = 221.0
+scale = Vector2(0.1, 0.1)
+theme_override_font_sizes/font_size = 1000
+text = " - "
+
+[node name="Health" type="Control" parent="Buttons" unique_id=615204930]
+anchors_preset = 0
+offset_left = 617.0
+offset_top = 563.0
+offset_right = 657.0
+offset_bottom = 603.0
+
+[node name="Increase" type="Button" parent="Buttons/Health" unique_id=1138099550]
+layout_mode = 1
+offset_right = 27.0
+offset_bottom = 31.0
+scale = Vector2(0.1, 0.1)
+theme_override_font_sizes/font_size = 800
+text = " + "
+
+[node name="Decrease" type="Button" parent="Buttons/Health" unique_id=110233816]
+layout_mode = 1
+offset_top = 190.0
+offset_right = 27.0
+offset_bottom = 221.0
+scale = Vector2(0.1, 0.1)
+theme_override_font_sizes/font_size = 1000
+text = " - "

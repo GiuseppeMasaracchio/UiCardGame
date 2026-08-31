@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://q7j2wpc54tky"]
+
+[ext_resource type="PackedScene" uid="uid://2xhmi85i226w" path="res://Scenes/Card/card.tscn" id="1_8px6m"]
+
+[node name="CardDetails" type="Control" unique_id=297985448]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" parent="." unique_id=1926004840 instance=ExtResource("1_8px6m")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -857.0
+offset_top = -449.0
+offset_right = -727.0
+offset_bottom = -269.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(5, 5)
+
+[node name="LabelContainer" type="VBoxContainer" parent="." unique_id=907886536]
+custom_minimum_size = Vector2(900, 1080)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1120.0
+offset_right = -220.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/separation = 270
+alignment = 1
+
+[node name="Control" type="Control" parent="LabelContainer" unique_id=534085604]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="LabelContainer/Control" unique_id=950617902]
+layout_mode = 0
+offset_left = 32.999996
+offset_top = -108.000015
+offset_right = 2804.0
+offset_bottom = 2619.0
+scale = Vector2(0.1, 0.1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 1000
+text = "Prova
+"

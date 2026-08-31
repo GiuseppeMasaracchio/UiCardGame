@@ -29,7 +29,7 @@ public partial class Card : Control
 		}
 	}
 	
-	private void UpdateCondition(CardStates.StatesEnum newState)
+	private void SetState(CardStates.StatesEnum newState)
 	{
 		state.Update(newState);
 	
@@ -43,7 +43,7 @@ public partial class Card : Control
 			MouseFilter = MouseFilterEnum.Stop;
 	}
 	
-	public void UpdateName(string newName)
+	public void SetCreaturesName(string newName)
 	{
 		Name = newName;
 		_nameLabel.Text = newName;
@@ -69,11 +69,11 @@ public partial class Card : Control
 		switch (toBeParent)
 		{
 			case Hand:
-				UpdateCondition(CardStates.StatesEnum.inHand);
+				SetState(CardStates.StatesEnum.inHand);
 				break;
 			
 			case EmptySlot e:
-				UpdateCondition(CardStates.StatesEnum.onBoard);
+				SetState(CardStates.StatesEnum.onBoard);
 				boardIndex = e.GetIndex();
 				break;
 			
@@ -82,10 +82,10 @@ public partial class Card : Control
 				{
 					body.Reset();
 					body.SetStats(body.currentStats.X,  body.currentStats.Y);
-					UpdateCondition(CardStates.StatesEnum.removed);
+					SetState(CardStates.StatesEnum.removed);
 					break;
 				}
-				UpdateCondition(CardStates.StatesEnum.inDeck);
+				SetState(CardStates.StatesEnum.inDeck);
 				ShowBack(true);
 				break;
 		}

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://db1lne058cdhj"]
 
-[ext_resource type="Script" uid="uid://dqehlas0y6akk" path="res://Scripts/UI/Menu/ButtonsContainer.cs" id="1_jqiti"]
+[ext_resource type="Script" uid="uid://dqehlas0y6akk" path="res://Scripts/UI/Menu/MainMenuButtons.cs" id="1_qn5rm"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jqiti"]
 bg_color = Color(0.3791798, 0.37917984, 0.3791797, 1)
@@ -23,20 +23,20 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
-[node name="ButtonsContainer" type="VBoxContainer" unique_id=1079845367 node_paths=PackedStringArray("_singlePlayerButton", "_multiplayerButton", "_settingsButton", "_quitButton")]
+[node name="MainMenuButtons" type="VBoxContainer" unique_id=1079845367 node_paths=PackedStringArray("_newGameButton", "_continueButton", "_settingsButton", "_quitButton")]
 custom_minimum_size = Vector2(500, 1080)
 offset_left = 710.0
 offset_right = 1666.0
 offset_bottom = 1080.0
 theme_override_constants/separation = 95
 alignment = 1
-script = ExtResource("1_jqiti")
-_singlePlayerButton = NodePath("SinglePlayerButton")
-_multiplayerButton = NodePath("MultiplayerButton")
+script = ExtResource("1_qn5rm")
+_newGameButton = NodePath("NewGameButton")
+_continueButton = NodePath("ContinueButton")
 _settingsButton = NodePath("SettingsButton")
 _quitButton = NodePath("QuitButton")
 
-[node name="SinglePlayerButton" type="Button" parent="." unique_id=1349089221]
+[node name="NewGameButton" type="Button" parent="." unique_id=1349089221]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -45,9 +45,9 @@ theme_override_font_sizes/font_size = 50
 theme_override_styles/normal = SubResource("StyleBoxFlat_jqiti")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_tu4cd")
 theme_override_styles/hover = SubResource("StyleBoxFlat_1g18m")
-text = "Single player"
+text = "New Game"
 
-[node name="MultiplayerButton" type="Button" parent="." unique_id=1846366153]
+[node name="ContinueButton" type="Button" parent="." unique_id=1846366153]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -56,7 +56,7 @@ theme_override_font_sizes/font_size = 50
 theme_override_styles/normal = SubResource("StyleBoxFlat_jqiti")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_tu4cd")
 theme_override_styles/hover = SubResource("StyleBoxFlat_1g18m")
-text = "Multiplayer"
+text = "Continue"
 
 [node name="SettingsButton" type="Button" parent="." unique_id=14031787]
 custom_minimum_size = Vector2(0, 100)

@@ -6,6 +6,10 @@ public partial class Mediator : Node2D
 {
 	public static Mediator Instance;
 	private BoardReferences _boardReferences;
+	private CardAbilities _abilities;
+	private ScenesReferences _scenes = new();
+
+	private Card _toActivate;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -34,7 +38,8 @@ public partial class Mediator : Node2D
 				 case CardStates.StatesEnum.onBoard:
 					if (_boardReferences.IsSummoning())
 						_boardReferences.SacrificeCreature(c);
-					//else c.ActivateAbility();
+					else 
+					_toActivate = c;
 					break;
 			}
 		}
@@ -53,7 +58,22 @@ public partial class Mediator : Node2D
 		{
 			_boardReferences.PassTurn();
 		}
+
+		public void OnAbilityClick(AbilityIcon ab)
+		{
+			ab.currentAbility.Activate(_toActivate, _boardReferences._p1, _boardReferences._p2);
+		}
+
+		public void OnCardGenerated(string name, int attack, int health, CardAbilities.AbilityID ability, string group)
+		{
+			
+		}
 	#endregion
+
+	public void NewScene(ScenesReferences.ScenesID newId)
+	{
+		_scenes.ChangeScene(newId);
+	}
 	
 	private List<string> hintList = new List<string>();
 	public void PrintNewHint(string newHint)

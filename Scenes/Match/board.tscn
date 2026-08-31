@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://iicrjm5qq3hi"]
 
-[ext_resource type="PackedScene" uid="uid://bjnuwqt2n1qwo" path="res://Scenes/Board/player_1_side.tscn" id="1_tnbny"]
+[ext_resource type="PackedScene" uid="uid://bjnuwqt2n1qwo" path="res://Scenes/Match/player_1_side.tscn" id="1_tnbny"]
 [ext_resource type="Script" uid="uid://f3kqmyw4sc3h" path="res://Scripts/Board/BoardReferences.cs" id="1_whwkc"]
-[ext_resource type="PackedScene" uid="uid://batvq4m2q3461" path="res://Scenes/Board/player_2_side.tscn" id="2_2wvcj"]
+[ext_resource type="PackedScene" uid="uid://batvq4m2q3461" path="res://Scenes/Match/player_2_side.tscn" id="2_2wvcj"]
 [ext_resource type="PackedScene" uid="uid://dkllkriu7a04u" path="res://Scenes/UI/Board/healthbar.tscn" id="4_7ohde"]
 [ext_resource type="PackedScene" uid="uid://nvoqrdqtt5ch" path="res://Scenes/UI/Board/pass_button.tscn" id="5_x1pfr"]
 [ext_resource type="Script" uid="uid://ci6h082sybk0j" path="res://Scripts/UI/Board/CommunicationLabel.cs" id="6_4l5f1"]

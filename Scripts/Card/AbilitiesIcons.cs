@@ -1,7 +1,8 @@
 using Godot;
 using System;
+using System.Collections.Generic;
 
-public partial class AbilitiesIcons : Control
+public partial class AbilityIcon : Control
 {
 	private enum IconsEnum
 	{
@@ -13,22 +14,25 @@ public partial class AbilitiesIcons : Control
 	};
 	[Export] private Control[] _icons;
 
-	public CardAbilities.AbilityID currentAbility;
+	public CardAbilities.AbilityInfo currentAbility;
 
-	private CardAbilities.AbilityID _ca
+	private CardAbilities.AbilityInfo _cA
 	{
 		get => currentAbility;
 		set
 		{
-			if (currentAbility == value) return;
-			UpdateIcon(value);
+			if (currentAbility.Equals(value)) return;
 			currentAbility = value;
+			UpdateIcon(currentAbility.id);
 		}
 	}
-	
-	// Called when the node enters the scene tree for the first time.
-	public override void _Ready()
+
+	public override void _GuiInput(InputEvent @event)
 	{
+		if (@event is InputEventMouseButton mb
+		    && mb.ButtonIndex == MouseButton.Left
+		    && mb.Pressed)
+			Mediator.Instance.OnAbilityClick(this);
 	}
 
 	private void UpdateIcon(CardAbilities.AbilityID ability)
@@ -48,7 +52,7 @@ public partial class AbilitiesIcons : Control
 				_icons[(int)IconsEnum.shield].SetVisible(true);
 				break;
 			
-			case CardAbilities.AbilityID.drawCard:
+			case CardAbilities.AbilityID.drawCreature:
 				break;
 			
 			case CardAbilities.AbilityID.drawToken:
