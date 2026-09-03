@@ -4,9 +4,8 @@ using System.Net.Http.Headers;
 
 public partial class ScenesReferences : Node
 {
-	[Export] public PackedScene mainMenuScene;
-	[Export] public PackedScene tutorialMatch;
-	[Export] public PackedScene matchScene;
+	private PackedScene mainMenuScene = GD.Load<PackedScene>("res://Scenes/UI/Menu/main_menu.tscn");
+	private PackedScene matchScene = GD.Load<PackedScene>("res://Scenes/Match/board.tscn");
 
 	
 	public enum ScenesID
@@ -27,13 +26,23 @@ public partial class ScenesReferences : Node
 		switch (id)
 		{
 			case ScenesID.MainMenu:
-				currentScene = ScenesID.MainMenu;
-				GetTree().ChangeSceneToNode(mainMenuScene.Instantiate());
+				Mediator.Instance.GetTree().ChangeSceneToNode(mainMenuScene.Instantiate());
 				break;
+			
+			case ScenesID.tutorialMatch:
+				var scene = matchScene.Instantiate<BoardReferences>();
+				if (scene == null) return;
+				
+				scene._p1.creaturesDeck.cardArray = Mediator.Instance.GetTutorialDeck("P1");
+				scene._p2.creaturesDeck.cardArray = Mediator.Instance.GetTutorialDeck("P2");
+				Mediator.Instance.GetTree().ChangeSceneToNode(scene);
+				break;
+			
 			case ScenesID.SinglePlayerMatch:
-				currentScene = ScenesID.SinglePlayerMatch;
-				GetTree().ChangeSceneToNode(matchScene.Instantiate());
+				Mediator.Instance.GetTree().ChangeSceneToNode(matchScene.Instantiate());
 				break;
 		}
+
+		currentScene = id;
 	}
 }

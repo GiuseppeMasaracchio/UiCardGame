@@ -11,7 +11,7 @@ public partial class Card : Control
 
 	[ExportGroup("AdditionalScripts")]
 	[Export] public CardBody body;
-	[Export] public CardStates state;
+	[Export] private CardStates state;
 	
 	
 	public bool isToken = false;
@@ -29,6 +29,12 @@ public partial class Card : Control
 		}
 	}
 	
+	public void SetCreaturesName(string newName)
+	{
+		Name = newName;
+		_nameLabel.Text = newName;
+	}
+	
 	private void SetState(CardStates.StatesEnum newState)
 	{
 		state.Update(newState);
@@ -43,13 +49,7 @@ public partial class Card : Control
 			MouseFilter = MouseFilterEnum.Stop;
 	}
 	
-	public void SetCreaturesName(string newName)
-	{
-		Name = newName;
-		_nameLabel.Text = newName;
-	}
-	
-	public CardStates.StatesEnum GetCurrentCondition()
+	public CardStates.StatesEnum GetState()
 	{
 		return state.CurrentState;
 	}

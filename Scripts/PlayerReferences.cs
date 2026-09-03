@@ -33,7 +33,7 @@ public partial class PlayerReferences : Node
 		//Evoca le carte forti
 		for (int i = 0; i < currentHand.Count; i++)
 		{
-			if (currentHand[i].GetCurrentCondition() != CardStates.StatesEnum.inHand) continue; 
+			if (currentHand[i].GetState() != CardStates.StatesEnum.inHand) continue; 
 			if (currentHand[i].body.GetSacrifices() > slotsContainer.GetCreaturesCount()) continue;
 
 			for (int k = 0; k < currentHand[i].body.GetSacrifices(); k++)

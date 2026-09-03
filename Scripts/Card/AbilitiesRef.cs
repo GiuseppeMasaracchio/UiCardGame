@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class CardAbilities : Node
+public partial class AbilitiesRef : Node
 {
 	public enum AbilityID
 	{
@@ -20,6 +20,7 @@ public partial class CardAbilities : Node
 		public int minSacrifices = _minSacrifices;
 		public Action<Card, PlayerReferences, PlayerReferences> Activate = _activate;
 	}
+	
 
 	public AbilityInfo[] allAbliities =
 	[
@@ -28,8 +29,15 @@ public partial class CardAbilities : Node
 		new (AbilityID.drawCreature, 5, "Draw a creature from its deck", 1, DrawCreature),
 		new (AbilityID.drawToken, 4, "Draw a token from its deck", 1, DrawToken),
 	];
-	private PackedScene iconsScene = GD.Load<PackedScene>("res://Scenes/Card/abilities_icons.tscn");
+	private PackedScene iconsScene = GD.Load<PackedScene>("res://Scenes/Card/ability_icon.tscn");
 
+	public AbilityIcon GetIcon(AbilityID _id)
+	{
+		AbilityIcon temp = iconsScene.Instantiate<AbilityIcon>();
+		temp.currentAbility = allAbliities[(int)_id];
+		
+		return temp;
+	}
 	private static void BuffAttack(Card self, PlayerReferences p1, PlayerReferences p2)
 	{
 		self.body.SetStats(self.body.GetAttack() + 1, self.body.GetHealth());

@@ -40,6 +40,7 @@ public partial  class BoardReferences : Node
 
 	public override void _Ready()
 	{
+		Mediator.Instance.SetMatch(this);
 		StartMatch();
 	}
 

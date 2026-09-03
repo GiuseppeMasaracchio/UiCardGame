@@ -1,13 +1,17 @@
 using Godot;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Godot.Collections;
 
 public partial class Mediator : Node2D
 {
 	public static Mediator Instance;
+	
 	private BoardReferences _boardReferences;
-	private CardAbilities _abilities;
+	
 	private ScenesReferences _scenes = new();
+	private AbilitiesRef _abilitiesRef = new();
+	private CardSpawner _cardSpawner = new();
 
 	private Card _toActivate;
 
@@ -29,7 +33,7 @@ public partial class Mediator : Node2D
 	#region Buttons Methods
 		public void OnCardClick(Card c)
 		{
-			switch (c.GetCurrentCondition())
+			switch (c.GetState())
 			{
 				case CardStates.StatesEnum.inHand:
 					_boardReferences.SetCreatureToSummon(c);
@@ -59,22 +63,42 @@ public partial class Mediator : Node2D
 			_boardReferences.PassTurn();
 		}
 
-		public void OnAbilityClick(AbilityIcon ab)
+		public void OnAbilityIconClick(AbilityIcon ab)
 		{
 			ab.currentAbility.Activate(_toActivate, _boardReferences._p1, _boardReferences._p2);
 		}
 
-		public void OnCardGenerated(string name, int attack, int health, CardAbilities.AbilityID ability, string group)
-		{
-			
-		}
+		
 	#endregion
+	public void GenerateCard(string name, int attack, int health, AbilitiesRef.AbilityID ability, string group)
+	{
+			
+	}
 
+	public Array<Card> GetTutorialDeck(string group)
+	{
+		return _cardSpawner.GenerateTutorialsDeck(group);
+	}
+
+	public AbilityIcon GetAbilityIcon(AbilitiesRef.AbilityID id)
+	{
+		return _abilitiesRef.GetIcon(id);
+	}
+
+	public AbilitiesRef.AbilityInfo GetAbilityInfo(AbilitiesRef.AbilityID id)
+	{
+		return _abilitiesRef.allAbliities[(int)id];
+	}
+	
 	public void NewScene(ScenesReferences.ScenesID newId)
 	{
 		_scenes.ChangeScene(newId);
 	}
-	
+
+	public void SetMatch(BoardReferences boardRef)
+	{
+		_boardReferences = boardRef;
+	}
 	private List<string> hintList = new List<string>();
 	public void PrintNewHint(string newHint)
 	{

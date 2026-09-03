@@ -9,7 +9,7 @@ public partial class DeckBuilder : Control
 
     private int attack = 0, health = 1;
     private string name;
-    private CardAbilities.AbilityID ability;
+    private AbilitiesRef.AbilityID ability;
 
     private int sacrifices => (attack + health) - 1;
     
@@ -44,6 +44,6 @@ public partial class DeckBuilder : Control
         };
 
 
-        confirmButton.Pressed += () => Mediator.Instance.OnCardGenerated(name, attack, health, ability, "P1");
+        confirmButton.Pressed += () => Mediator.Instance.GenerateCard(name, attack, health, ability, "P1");
     }
 }

@@ -17,9 +17,9 @@ public partial class CardBody : Node
 		startingStats = currentStats;
 	}
 
-	public void SetAbility(CardAbilities.AbilityID id)
+	public void SetAbility(AbilityIcon icon)
 	{
-		//Mediator.Instance.GetAbility(id);
+		_abilitiesContainer.AddChild(icon);
 	}
 	
 	public void SetStats(int attack, int health)

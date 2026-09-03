@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://blli84sep25qt"]
 
-[ext_resource type="Script" uid="uid://y53qt7vhwrvp" path="res://Scripts/Card/AbilitiesIcons.cs" id="1_b3keo"]
+[ext_resource type="Script" uid="uid://y53qt7vhwrvp" path="res://Scripts/Card/AbilityIcon.cs" id="1_b3keo"]
 [ext_resource type="Texture2D" uid="uid://dqe6q4e077241" path="res://Sprites/plain-arrow.svg" id="2_si2op"]
 [ext_resource type="Texture2D" uid="uid://ddr0r0xx0gris" path="res://Sprites/sword-icon.svg" id="3_1yapb"]
 [ext_resource type="Texture2D" uid="uid://dlw5ckfa63isb" path="res://Sprites/shield-icon.svg" id="4_5j0id"]
 [ext_resource type="Texture2D" uid="uid://blfx6aht66u64" path="res://Sprites/white-plus-icon.svg" id="5_1vf5x"]
+[ext_resource type="Texture2D" uid="uid://uwnqdku8mchg" path="res://Sprites/card-draw.svg" id="6_e5xog"]
 
-[node name="AbilitiesIcons" type="Control" unique_id=853367929]
+[node name="AbilityIcon" type="Control" unique_id=853367929 node_paths=PackedStringArray("_icons")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,6 +15,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_b3keo")
+_icons = [NodePath("UpArrow"), NodePath("DownArrow"), NodePath("Sword"), NodePath("Shield"), NodePath("Plus")]
 
 [node name="UpArrow" type="TextureRect" parent="." unique_id=496941193]
 visible = false
@@ -33,6 +35,7 @@ stretch_mode = 4
 flip_v = true
 
 [node name="DownArrow" type="TextureRect" parent="." unique_id=380899732]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -60,6 +63,7 @@ expand_mode = 1
 stretch_mode = 4
 
 [node name="Shield" type="TextureRect" parent="." unique_id=2143087470]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -89,5 +93,21 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("5_1vf5x")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="CardDraw" type="TextureRect" parent="." unique_id=1224020023]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 159.00002
+offset_top = 141.0
+offset_right = 159.0
+offset_bottom = 141.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("6_e5xog")
 expand_mode = 1
 stretch_mode = 4

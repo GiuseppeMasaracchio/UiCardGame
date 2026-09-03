@@ -1,9 +1,8 @@
 using Godot;
-using System;
-using System.Collections.Generic;
 
 public partial class AbilityIcon : Control
 {
+	[Export] public Godot.Collections.Array<Control> _icons = new();
 	private enum IconsEnum
 	{
 		upArrow,
@@ -11,12 +10,11 @@ public partial class AbilityIcon : Control
 		shield,
 		sword,
 		plus,
+		cardDraw,
 	};
-	[Export] private Control[] _icons;
 
-	public CardAbilities.AbilityInfo currentAbility;
-
-	private CardAbilities.AbilityInfo _cA
+	public AbilitiesRef.AbilityInfo currentAbility;
+	private AbilitiesRef.AbilityInfo _cA
 	{
 		get => currentAbility;
 		set
@@ -32,30 +30,32 @@ public partial class AbilityIcon : Control
 		if (@event is InputEventMouseButton mb
 		    && mb.ButtonIndex == MouseButton.Left
 		    && mb.Pressed)
-			Mediator.Instance.OnAbilityClick(this);
+			Mediator.Instance.OnAbilityIconClick(this);
 	}
 
-	private void UpdateIcon(CardAbilities.AbilityID ability)
+	private void UpdateIcon(AbilitiesRef.AbilityID ability)
 	{
 		foreach(Control c in _icons)
 			c.SetVisible(false);
 		
 		switch (ability)
 		{
-			case CardAbilities.AbilityID.buffAttack:
+			case AbilitiesRef.AbilityID.buffAttack:
 				_icons[(int)IconsEnum.upArrow].SetVisible(true);
 				_icons[(int)IconsEnum.sword].SetVisible(true);
 				break;
 			
-			case CardAbilities.AbilityID.buffHealth:
+			case AbilitiesRef.AbilityID.buffHealth:
 				_icons[(int)IconsEnum.upArrow].SetVisible(true);
 				_icons[(int)IconsEnum.shield].SetVisible(true);
 				break;
 			
-			case CardAbilities.AbilityID.drawCreature:
+			case AbilitiesRef.AbilityID.drawCreature:
+				_icons[(int)IconsEnum.cardDraw].SetVisible(true);
 				break;
 			
-			case CardAbilities.AbilityID.drawToken:
+			case AbilitiesRef.AbilityID.drawToken:
+				_icons[(int)IconsEnum.cardDraw].SetVisible(true);
 				break;
 		}
 	}

@@ -37,7 +37,9 @@ public partial class Deck : Control
 
 	public Card TakeFirst()
 	{
-		var temp = cardArray[0];
+		if (cardArray.Count == 0) return null;
+		
+		Card temp = cardArray[0];
 		cardArray.RemoveAt(0);
 		return temp;
 	}
@@ -46,7 +48,7 @@ public partial class Deck : Control
 	{
 		for (int i = 0; i < 4; i++)
 		{
-			Mediator.Instance.OnCardGenerated($"Lvl {i}", i, i+1, (CardAbilities.AbilityID)GD.RandRange(0, 4), group);
+			Mediator.Instance.GenerateCard($"Lvl {i}", i, i+1, (AbilitiesRef.AbilityID)GD.RandRange(0, 4), group);
 			
 		}
 		return this;
