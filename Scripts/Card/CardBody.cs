@@ -34,8 +34,9 @@ public partial class CardBody : Node
 	public void SetSacrifices(int sacrifices)
 	{
 		sacrificesNeeded = sacrifices;
-
-		_sacrificesLabel.Text = sacrificesNeeded.ToString();
+		
+		for(int i = 0; i < sacrifices; i++)
+			_sacrificesLabel.Text += "/";
 	}
 
 	public void Reset()

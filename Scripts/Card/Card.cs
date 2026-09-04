@@ -66,6 +66,8 @@ public partial class Card : Control
 
 	public void GetAdoptedFrom<T>(T toBeParent)
 	{
+		if (toBeParent is not Node temp) return;
+		
 		switch (toBeParent)
 		{
 			case Hand:
@@ -89,7 +91,6 @@ public partial class Card : Control
 				ShowBack(true);
 				break;
 		}
-		if (toBeParent is not Node temp) return;
 		
 		if(GetParent() != null) Reparent(temp, false); 
 		else temp.AddChild(this);

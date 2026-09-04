@@ -33,8 +33,11 @@ public partial class ScenesReferences : Node
 				var scene = matchScene.Instantiate<BoardReferences>();
 				if (scene == null) return;
 				
-				scene._p1.creaturesDeck.cardArray = Mediator.Instance.GetTutorialDeck("P1");
-				scene._p2.creaturesDeck.cardArray = Mediator.Instance.GetTutorialDeck("P2");
+				Mediator.Instance.GetTutorialDeck(scene._p1.creaturesDeck, "P1"); 
+				Mediator.Instance.GetTokensDeck(scene._p1.tokensDeck, "P1");
+				Mediator.Instance.GetTutorialDeck(scene._p2.creaturesDeck, "P2");
+				Mediator.Instance.GetTokensDeck(scene._p2.tokensDeck, "P2");
+				
 				Mediator.Instance.GetTree().ChangeSceneToNode(scene);
 				break;
 			

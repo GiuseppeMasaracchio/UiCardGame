@@ -15,7 +15,11 @@ public partial class Deck : Control
 	[Export] public DeckTypes type;
 	public Array<Card> cardArray = new();
 
-		
+	// public Deck(DeckTypes _type)
+	// {
+	// 	type = _type;
+	// }
+	
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Ready()
 	{
@@ -42,15 +46,5 @@ public partial class Deck : Control
 		Card temp = cardArray[0];
 		cardArray.RemoveAt(0);
 		return temp;
-	}
-
-	public Deck GetTutorialDeck(string group)
-	{
-		for (int i = 0; i < 4; i++)
-		{
-			Mediator.Instance.GenerateCard($"Lvl {i}", i, i+1, (AbilitiesRef.AbilityID)GD.RandRange(0, 4), group);
-			
-		}
-		return this;
 	}
 }

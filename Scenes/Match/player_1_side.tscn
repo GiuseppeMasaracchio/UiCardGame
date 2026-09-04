@@ -12,7 +12,7 @@ corner_radius_top_right = 15
 corner_radius_bottom_right = 15
 corner_radius_bottom_left = 15
 
-[node name="Player1Side" type="Control" unique_id=870676147 node_paths=PackedStringArray("hand", "slotsContainer", "manabar", "creaturesDeck", "tokensDeck", "removedDeck") groups=["P1"]]
+[node name="Player1Side" type="Control" unique_id=870676147 node_paths=PackedStringArray("hand", "slotsContainer", "manabar", "creaturesDeck", "tokensDeck", "removedDeck", "fusionsDeck") groups=["P1"]]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1920.0
@@ -22,9 +22,10 @@ script = ExtResource("1_1aaov")
 hand = NodePath("AspectRatioContainer/Hand")
 slotsContainer = NodePath("AspectRatioContainer/SlotsContainer")
 manabar = NodePath("AspectRatioContainer/Manabar")
-creaturesDeck = NodePath("AspectRatioContainer/Deck")
+creaturesDeck = NodePath("AspectRatioContainer/CreaturesDeck")
 tokensDeck = NodePath("AspectRatioContainer/TokensDeck")
 removedDeck = NodePath("AspectRatioContainer/FusionsDeck")
+fusionsDeck = NodePath("AspectRatioContainer/FusionsDeck")
 
 [node name="AspectRatioContainer" type="Control" parent="." unique_id=2079998370]
 anchors_preset = 0
@@ -47,7 +48,7 @@ offset_right = 1880.0
 offset_bottom = 752.0
 mouse_filter = 0
 
-[node name="Deck" type="VBoxContainer" parent="AspectRatioContainer" unique_id=224865584]
+[node name="CreaturesDeck" type="VBoxContainer" parent="AspectRatioContainer" unique_id=224865584]
 layout_mode = 0
 offset_left = 1732.0
 offset_top = 835.0
@@ -56,7 +57,7 @@ offset_bottom = 1015.0
 theme_override_constants/separation = -184
 script = ExtResource("2_dt8a4")
 
-[node name="background" type="Panel" parent="AspectRatioContainer/Deck" unique_id=1112749967]
+[node name="background" type="Panel" parent="AspectRatioContainer/CreaturesDeck" unique_id=1112749967]
 custom_minimum_size = Vector2(130, 180)
 layout_mode = 2
 mouse_filter = 2

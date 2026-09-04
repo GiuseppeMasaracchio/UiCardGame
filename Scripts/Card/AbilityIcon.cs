@@ -13,17 +13,18 @@ public partial class AbilityIcon : Control
 		cardDraw,
 	};
 
-	public AbilitiesRef.AbilityInfo currentAbility;
-	private AbilitiesRef.AbilityInfo _cA
+	private AbilitiesRef.AbilityInfo _cA;
+	public AbilitiesRef.AbilityInfo currentAbility
 	{
-		get => currentAbility;
+		get => _cA;
 		set
 		{
-			if (currentAbility.Equals(value)) return;
-			currentAbility = value;
-			UpdateIcon(currentAbility.id);
+			if (_cA.Equals(value)) return;
+			UpdateIcon(value.id);
+			_cA =  value;		
 		}
 	}
+
 
 	public override void _GuiInput(InputEvent @event)
 	{
@@ -35,9 +36,6 @@ public partial class AbilityIcon : Control
 
 	private void UpdateIcon(AbilitiesRef.AbilityID ability)
 	{
-		foreach(Control c in _icons)
-			c.SetVisible(false);
-		
 		switch (ability)
 		{
 			case AbilitiesRef.AbilityID.buffAttack:

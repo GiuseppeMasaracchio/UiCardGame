@@ -75,9 +75,14 @@ public partial class Mediator : Node2D
 			
 	}
 
-	public Array<Card> GetTutorialDeck(string group)
+	public void GetTutorialDeck(Deck d, string group)
 	{
-		return _cardSpawner.GenerateTutorialsDeck(group);
+		_cardSpawner.GenerateTutorialsDeck(d, group);
+	}
+
+	public void GetTokensDeck(Deck d, string group)
+	{
+		_cardSpawner.GenerateTokensDeck(d, group);
 	}
 
 	public AbilityIcon GetAbilityIcon(AbilitiesRef.AbilityID id)

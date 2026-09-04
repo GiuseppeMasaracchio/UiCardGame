@@ -167,7 +167,7 @@ public partial  class BoardReferences : Node
 		if (removedCreaturesQueue.Count != 0
 		    || hasP1Drawn) return;
 
-		_p1.Draw(d);
+		_p1.DrawFrom(d);
 		hasP1Drawn = true;
 	}
 

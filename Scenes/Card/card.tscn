@@ -15,8 +15,6 @@ custom_minimum_size = Vector2(130, 180)
 layout_mode = 3
 anchor_right = 0.067708336
 anchor_bottom = 0.16666667
-size_flags_horizontal = 3
-size_flags_vertical = 3
 script = ExtResource("1_c26c2")
 _highlightFrame = NodePath("HighlightFrame")
 _cardBack = NodePath("Back")
@@ -29,7 +27,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="CardBody" type="Node" parent="AdditionalScripts" unique_id=409741516 node_paths=PackedStringArray("_abilitiesContainer", "_sacrificesLabel", "_attackLabel", "_healthLabel")]
 script = ExtResource("2_hebtv")
-_abilitiesContainer = NodePath("../../Front/Body/Abilities/IconsContainer")
+_abilitiesContainer = NodePath("../../Front/Body/AbilitiesIcons/Container")
 _sacrificesLabel = NodePath("../../Front/Header/Labels/SacrificesLabel")
 _attackLabel = NodePath("../../Front/Body/Attack/AttackLabel")
 _healthLabel = NodePath("../../Front/Body/Health/HealthLabel")
@@ -141,8 +139,8 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="Abilities" type="TextureRect" parent="Front/Body" unique_id=1966735789]
-self_modulate = Color(0.34906504, 0.34906504, 0.34906498, 1)
+[node name="AbilitiesIcons" type="TextureRect" parent="Front/Body" unique_id=1000173362]
+self_modulate = Color(0.74138474, 0.7413847, 0.74138457, 1)
 layout_mode = 0
 offset_left = 32.0
 offset_top = 113.0
@@ -153,14 +151,13 @@ size_flags_stretch_ratio = 2.0
 texture = ExtResource("5_w5h2i")
 metadata/_edit_use_anchors_ = true
 
-[node name="IconsContainer" type="GridContainer" parent="Front/Body/Abilities" unique_id=1320616306]
+[node name="Container" type="GridContainer" parent="Front/Body/AbilitiesIcons" unique_id=1704189262]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/_edit_use_anchors_ = true
 
 [node name="Health" type="Control" parent="Front/Body" unique_id=669027258]
 anchors_preset = 0

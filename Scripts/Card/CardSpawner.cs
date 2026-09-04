@@ -27,49 +27,27 @@ public partial class CardSpawner : Node
 		return tempCard;
 	}
 	
-	public void InitTokensDeck(Deck tokensDeck, string group)
+	public void GenerateTokensDeck(Deck d, string group)
 	{
 		for (int i = 0; i < 21; i++)
 		{
 			tempCard = GenerateCard("Token", 0, 1, AbilitiesRef.AbilityID.nothing, group);
 			tempCard.isToken = true;
-			 
-			tokensDeck.cardArray.Add(tempCard);
-			tempCard.GetAdoptedFrom(tokensDeck);
+			tempCard.GetAdoptedFrom(d);
+			d.cardArray.Add(tempCard);
 		}
 	}
 
-	public Array<Card> GenerateTutorialsDeck(string group)
+	public void GenerateTutorialsDeck(Deck d, string group)
 	{
-		Array<Card> tempDeck = new();
-		Card tempCard;
 		int i;
 
-		for (int k = 0; k < 1; k++)
+		for(int k = 0; k < 4; k++)
+		for (i = 0; i < 3; i++)
 		{
-			for (i = 0; i < 3; i++)
-			{
-				tempCard = GenerateCard($"Lvl {i}", i - 1, i, (AbilitiesRef.AbilityID)i + 1, group);
-				tempDeck.Add(tempCard);
-			}
+			tempCard = GenerateCard($"Lvl {i}", i, i + 1, (AbilitiesRef.AbilityID)i, group);
+			tempCard.GetAdoptedFrom(d);
+			d.cardArray.Add(tempCard);
 		}
-
-		return tempDeck;
-	}
-	
-	public void InitTestDeck(Deck testDeck, string group)
-	{
-		for (int i = 0; i < 4; i++)
-		{
-			for (int k = 0; k < 3; k++)
-			{
-				if (i == 0) tempCard = GenerateCard("Lvl " + i, 0, 1, 0, group);
-				else tempCard = GenerateCard("Lvl " + i, i, i, AbilitiesRef.AbilityID.buffAttack, group);
-				
-				testDeck.cardArray.Add(tempCard);
-				tempCard.GetAdoptedFrom(testDeck);
-			}
-		}
-		testDeck.cardArray.Shuffle();
 	}
 }
