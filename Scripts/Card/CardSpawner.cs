@@ -29,7 +29,7 @@ public partial class CardSpawner : Node
 	
 	public void GenerateTokensDeck(Deck d, string group)
 	{
-		for (int i = 0; i < 21; i++)
+		for (int i = 0; i < 10; i++)
 		{
 			tempCard = GenerateCard("Token", 0, 1, AbilitiesRef.AbilityID.nothing, group);
 			tempCard.isToken = true;
@@ -45,7 +45,9 @@ public partial class CardSpawner : Node
 		for(int k = 0; k < 4; k++)
 		for (i = 0; i < 3; i++)
 		{
-			tempCard = GenerateCard($"Lvl {i}", i, i + 1, (AbilitiesRef.AbilityID)i, group);
+			if(i == 0)
+				tempCard = GenerateCard($"Lvl {i}", 0, 1, AbilitiesRef.AbilityID.nothing, group);
+			else tempCard = GenerateCard($"Lvl {i}", i, i + 1, (AbilitiesRef.AbilityID)GD.RandRange(0,3), group);
 			tempCard.GetAdoptedFrom(d);
 			d.cardArray.Add(tempCard);
 		}

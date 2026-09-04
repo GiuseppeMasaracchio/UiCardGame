@@ -24,7 +24,7 @@ slotsContainer = NodePath("AspectRatioContainer/SlotsContainer")
 manabar = NodePath("AspectRatioContainer/Manabar")
 creaturesDeck = NodePath("AspectRatioContainer/CreaturesDeck")
 tokensDeck = NodePath("AspectRatioContainer/TokensDeck")
-removedDeck = NodePath("AspectRatioContainer/FusionsDeck")
+removedDeck = NodePath("AspectRatioContainer/RemovedDeck")
 fusionsDeck = NodePath("AspectRatioContainer/FusionsDeck")
 
 [node name="AspectRatioContainer" type="Control" parent="." unique_id=2079998370]

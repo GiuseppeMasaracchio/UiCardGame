@@ -45,7 +45,7 @@ public partial class AbilityIcon : Control
 			
 			case AbilitiesRef.AbilityID.buffHealth:
 				_icons[(int)IconsEnum.upArrow].SetVisible(true);
-				_icons[(int)IconsEnum.shield].SetVisible(true);
+				_icons[3].SetVisible(true);
 				break;
 			
 			case AbilitiesRef.AbilityID.drawCreature:

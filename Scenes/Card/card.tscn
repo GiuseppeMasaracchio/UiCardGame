@@ -79,10 +79,11 @@ offset_left = 102.00001
 offset_top = 13.999999
 offset_right = 842.0
 offset_bottom = 356.0
-scale = Vector2(0.1, 0.1)
+scale = Vector2(0.0368435, 0.1)
 mouse_filter = 1
 theme_override_colors/font_color = Color(0.9993146, 5.8719515e-06, 9.62615e-07, 1)
 theme_override_font_sizes/font_size = 200
+clip_text = true
 metadata/_edit_use_anchors_ = true
 
 [node name="Sprite" type="TextureRect" parent="Front" unique_id=76030363]

@@ -31,8 +31,8 @@ slotsContainer = NodePath("AspectRatioContainer/SlotsContainer")
 manabar = NodePath("AspectRatioContainer/Manabar")
 creaturesDeck = NodePath("AspectRatioContainer/CreaturesDeck")
 tokensDeck = NodePath("AspectRatioContainer/TokensDeck")
-removedDeck = NodePath("AspectRatioContainer/FusionsDeck")
-fusionsDeck = NodePath("AspectRatioContainer/RemovedDeck")
+removedDeck = NodePath("AspectRatioContainer/RemovedDeck")
+fusionsDeck = NodePath("AspectRatioContainer/FusionsDeck")
 
 [node name="AspectRatioContainer" type="Control" parent="." unique_id=909887249]
 anchors_preset = 0
@@ -91,22 +91,6 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_4ersx")
 
-[node name="FusionsDeck" type="VBoxContainer" parent="AspectRatioContainer" unique_id=401907105]
-layout_mode = 0
-offset_left = 47.0
-offset_top = 835.0
-offset_right = 177.0
-offset_bottom = 1015.0
-theme_override_constants/separation = -184
-script = ExtResource("2_ypfgn")
-type = 3
-
-[node name="background" type="Panel" parent="AspectRatioContainer/FusionsDeck" unique_id=172491605]
-custom_minimum_size = Vector2(130, 180)
-layout_mode = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_4ersx")
-
 [node name="RemovedDeck" type="HBoxContainer" parent="AspectRatioContainer" unique_id=2102682003]
 layout_mode = 0
 offset_left = 1885.0
@@ -119,6 +103,22 @@ script = ExtResource("2_ypfgn")
 type = 2
 
 [node name="background" type="Panel" parent="AspectRatioContainer/RemovedDeck" unique_id=899557545]
+custom_minimum_size = Vector2(130, 180)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4ersx")
+
+[node name="FusionsDeck" type="VBoxContainer" parent="AspectRatioContainer" unique_id=401907105]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 835.0
+offset_right = 177.0
+offset_bottom = 1015.0
+theme_override_constants/separation = -184
+script = ExtResource("2_ypfgn")
+type = 3
+
+[node name="background" type="Panel" parent="AspectRatioContainer/FusionsDeck" unique_id=172491605]
 custom_minimum_size = Vector2(130, 180)
 layout_mode = 2
 mouse_filter = 2

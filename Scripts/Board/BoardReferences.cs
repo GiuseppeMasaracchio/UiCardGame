@@ -13,15 +13,15 @@ public partial  class BoardReferences : Node
 	
 	private Card _creatureToSummon = null;
 	private Dictionary<Card, int> removedCreaturesQueue = new();
-	
-	private int activePlayer = 0;
-	private int _aP
+
+	private int _aP = 0;
+	private int activePlayer
 	{
-		get => activePlayer;
+		get => _aP;
 		set
 		{
-			if (activePlayer == value) return;
-			activePlayer = value;
+			if (_aP == value) return;
+			_aP = value;
 			OnActivePlayerChange();
 		}
 	}
