@@ -25,11 +25,21 @@ public partial class PassButton : Control
 	}
 
 	private float timeLeft = 15f;
+	private int timeShown;
 	public override void _Process(double delta)	{
 		if (showRemaningTime)
 		{
 			timeLeft -= (float)delta;
-			_label.SetText(Mathf.CeilToInt(timeLeft).ToString());
+			timeShown = Mathf.CeilToInt(timeLeft);
+			_label.SetText($"{timeShown}");
+			if(timeShown == 0)
+			{
+				_container.Reset();
+				_label.SetText("End Turn");
+				showRemaningTime = false;
+				timeLeft = 15f;
+				Mediator.Instance.OnPassButtonClick();
+			} 
 		}
 	}
 
@@ -48,24 +58,16 @@ public partial class PassButton : Control
 				_container.ChangeRemainingBarsColor(Colors.Red);
 				showRemaningTime = true;
 				break;
-			case 10:
-				_container.HideAllBars();
-				_label.SetText("End Turn");
-				showRemaningTime = false;
-				Mediator.Instance.OnPassButtonClick();
-				break;
 		}
 		timeoutCount++;
 	}
 
-	public void ResetTimer()
+	public void Reset()
 	{
 		timeoutCount = 0;
-		_container.ResetLastBarIndex();
+		showRemaningTime = false;
+		_container.Reset();
 		_label.SetText("End Turn");
-		_container.ShowAllBars();
-		_container.ChangeRemainingBarsColor(Colors.White);
 		_timer.Start();
 	}
-	
 }

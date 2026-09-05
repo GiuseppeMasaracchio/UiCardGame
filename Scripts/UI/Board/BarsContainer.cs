@@ -19,8 +19,8 @@ public partial class BarsContainer : Control
 
 	public void ChangeRemainingBarsColor(Color c)
 	{
-		for(int i = 0; i < _bars.Length; i++)
-			_bars[i].SetModulate(c);
+		foreach (var b in _bars)
+			b.SetModulate(c);
 	}
 
 	public void HideAllBars()
@@ -35,8 +35,10 @@ public partial class BarsContainer : Control
 			bar.SetVisible(true);
 	}
 
-	public void ResetLastBarIndex()
+	public void Reset()
 	{
 		currentLast = _bars.Length - 1;
+		ChangeRemainingBarsColor(Colors.White);
+		ShowAllBars();
 	}
 }

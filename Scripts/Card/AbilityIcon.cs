@@ -25,6 +25,7 @@ public partial class AbilityIcon : Control
 		}
 	}
 
+	public Card owner;
 
 	public override void _GuiInput(InputEvent @event)
 	{

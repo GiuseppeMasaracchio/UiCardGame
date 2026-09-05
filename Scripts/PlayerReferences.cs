@@ -56,21 +56,13 @@ public partial class PlayerReferences : Node
 			
 		for(int i = 0; i < 4; i++)
 			DrawFrom(creaturesDeck);
-			//creaturesDeck.TakeFirst().GetAdoptedFrom(hand);
 	}
 
 	public void DrawFrom(Deck d)
 	{
 		if (d.type == Deck.DeckTypes.removed) return;
 		
-		if (d.cardArray.Count == 0)
-		{
-			Mediator.Instance.PrintNewHint("This deck is empty");
-			return;
-		}
 		d.TakeFirst().GetAdoptedFrom(hand);
-		
-		Mediator.Instance.PrintNewHint("Select a card");
 	}
 
 	public void StartTurn()

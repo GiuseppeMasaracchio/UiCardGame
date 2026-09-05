@@ -19,6 +19,7 @@ public partial class CardBody : Node
 
 	public void SetAbility(AbilityIcon icon)
 	{
+		icon.owner = GetParent().GetParent<Card>();
 		_abilitiesContainer.AddChild(icon);
 	}
 	

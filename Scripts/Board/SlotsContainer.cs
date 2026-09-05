@@ -68,9 +68,13 @@ public partial class SlotsContainer : BoxContainer
 
 	public Card GetCardAtIndex(int index)
 	{
-		if(IsInGroup("P2"))
-			return slots[^(index - 1)].GetChildOrNull<Card>(0);
+		Card result;
 		
-		return slots[index].GetChildOrNull<Card>(0);
+		if(GetParent().IsInGroup("P2"))
+			result = slots[slots.Count - 1 - index].GetChildOrNull<Card>(0);
+		else 
+			result = slots[index].GetChildOrNull<Card>(0);
+		
+		return result;
 	}
 }

@@ -12,6 +12,7 @@ public partial  class BoardReferences : Node
 	[Export] public CommunicationLabel _communicationLabel;
 	
 	private Card _creatureToSummon = null;
+	
 	private Dictionary<Card, int> removedCreaturesQueue = new();
 
 	private int _aP = 0;
@@ -28,15 +29,7 @@ public partial  class BoardReferences : Node
 
 	private bool hasP1Drawn = false;
 	private bool canAttack = false;
-
-	public void BoardReference(Deck p1Creatures, Deck p2Creatures)
-	{
-		if(p1Creatures != null) 
-			_p1.creaturesDeck = p1Creatures;
-		
-		if(p2Creatures != null) 
-			_p2.creaturesDeck = p2Creatures ;
-	}
+	
 
 	public override void _Ready()
 	{
@@ -52,42 +45,47 @@ public partial  class BoardReferences : Node
 
 			activePlayer = GD.RandRange(1, 2);
 		}
+
+		public void PassButtonPressed()
+		{
+			PassTurn();
+			_passButton.Reset();
+		}
 	
 		public void PassTurn()
 		{
 			if (_creatureToSummon != null) return;
-			if (activePlayer != 1) return;
-			if (!hasP1Drawn) return;
+			if (activePlayer == 1 && !hasP1Drawn) return;
 			
 			if (canAttack) Fight();
 			else canAttack = true;
 
-			activePlayer = activePlayer == 1 ? 2 : 1;
+			activePlayer = (activePlayer == 1) ? 2 : 1;
 		}
 		
 		private async void OnActivePlayerChange()
 		{
 			if (activePlayer == 2)
 			{
-				Mediator.Instance.PrintNewHint("Player2 is playing");
+				_communicationLabel.hintList.Add("Player2 is playing");
 				_p2.StartTurn();
 				await _p2.PlayTurn();
 				PassTurn();
-				Mediator.Instance.PrintNewHint("Player2 turn has ended");
+				_communicationLabel.hintList.Add("Player2 turn ended");
 				return;
 			}
 			
 			_p1.StartTurn();
 			hasP1Drawn = false;
-			Mediator.Instance.PrintNewHint("Select a deck to draw");
-			_passButton.ResetTimer();
+			_communicationLabel.hintList.Add("Select a deck to draw");
+			_passButton.Reset();
 		}
 
 		public async void EndMatch(string winner)
 		{
 			activePlayer = 0;
-			
-			Mediator.Instance.PrintNewHint($"{winner} wins!");
+
+			_communicationLabel.hintList.Add($"{winner} wins!");
 			await Task.Delay(1500);
 			GetTree().Quit();
 		}
@@ -101,18 +99,20 @@ public partial  class BoardReferences : Node
 
 		public void SetCreatureToSummon(Card c)
 		{
+			if (_creatureToSummon != null) return;
 			if (!hasP1Drawn) return;
 			
 			if (c.body.GetSacrifices() > _p1.slotsContainer.GetCreaturesCount())
 			{
-				Mediator.Instance.PrintNewHint("Not enough creatures\nto sacrifice!");
+				_communicationLabel.hintList.Add("Not enough creatures\nto sacrifice");
 				return;
 			}
-			
-			if(c.body.GetSacrifices() == removedCreaturesQueue.Count)
-				Mediator.Instance.PrintNewHint("Select a slot");
-			else 
-				Mediator.Instance.PrintNewHint($"Sacrifice {c.body.GetSacrifices() - removedCreaturesQueue.Count} more");
+
+			string hint = (c.body.GetSacrifices() == removedCreaturesQueue.Count)
+				? "Select a slot"
+				: $"Sacrifice {c.body.GetSacrifices() - removedCreaturesQueue.Count} more";
+				
+			_communicationLabel.hintList.Add(hint);
 			
 			c.Highlighted(true);
 			_creatureToSummon = c;
@@ -133,16 +133,18 @@ public partial  class BoardReferences : Node
 		public void SacrificeCreature(Card c)
 		{
 			if (!hasP1Drawn) return;
+			//Serve un modo per non far sacrificare più carte del necessario
 			
 			removedCreaturesQueue.Add(c, c.GetParent().GetIndex());
-			
 			//se è un token rimettilo nel mazzo
 			c.GetAdoptedFrom(c.isToken ? _p1.tokensDeck : _p1.removedDeck);
 			
-			if(_creatureToSummon.body.GetSacrifices() != removedCreaturesQueue.Count)
-				Mediator.Instance.PrintNewHint($"Sacrifice {_creatureToSummon.body.GetSacrifices() - removedCreaturesQueue.Count} more");
-			else
-				Mediator.Instance.PrintNewHint("Select a slot");
+			
+			string hint = (c.body.GetSacrifices() == removedCreaturesQueue.Count)
+				? "Select a slot"
+				: $"Sacrifice {c.body.GetSacrifices() - removedCreaturesQueue.Count} more";
+				
+			_communicationLabel.hintList.Add(hint);
 		}
 
 		public void CancelSummoning()
@@ -164,11 +166,30 @@ public partial  class BoardReferences : Node
 
 	public void DrawFormDeck(Deck d)
 	{
+		if (activePlayer != 1 
+		    || d.GetParent().IsInGroup("P2")) return;
+		
 		if (removedCreaturesQueue.Count != 0
 		    || hasP1Drawn) return;
 
+		if (d.cardArray.Count == 0)
+		{
+			_communicationLabel.hintList.Add("This deck is empty");
+			return;
+		}
 		_p1.DrawFrom(d);
 		hasP1Drawn = true;
+		_communicationLabel.hintList.Add("Select a card");
+	}
+
+	public void OnAbilityClick(AbilityIcon ab)
+	{
+		if (ab.owner.IsInGroup("P2")) return;
+		if (ab.owner.GetState() != CardStates.StatesEnum.onBoard) return;
+		if (ab.currentAbility.manaCost > _p1.manabar.currentMana) return;
+
+		_p1.manabar.currentMana -= ab.currentAbility.manaCost;
+		ab.currentAbility.Activate(ab.owner, _p1, _p2);
 	}
 
 	#region Fighting
@@ -185,7 +206,7 @@ public partial  class BoardReferences : Node
 
 		private void Player1Fights()
 		{
-			for (int i = 0; i < _p1.slotsContainer.GetChildCount(); i++)
+			for (int i = 0; i < 4; i++)
 			{
 				attacker = _p1.slotsContainer.GetCardAtIndex(i);
 				if (attacker == null) continue;
@@ -210,7 +231,7 @@ public partial  class BoardReferences : Node
 
 		private void Player2Fights()
 		{
-			for (int i = 0; i < _p2.slotsContainer.GetChildCount(); i++)
+			for (int i = 0; i < 4; i++)
 			{
 				attacker = _p2.slotsContainer.GetCardAtIndex(i);
 				if (attacker == null) continue;

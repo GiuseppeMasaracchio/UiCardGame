@@ -19,36 +19,29 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
 script = ExtResource("1_1aaov")
-hand = NodePath("AspectRatioContainer/Hand")
-slotsContainer = NodePath("AspectRatioContainer/SlotsContainer")
-manabar = NodePath("AspectRatioContainer/Manabar")
-creaturesDeck = NodePath("AspectRatioContainer/CreaturesDeck")
-tokensDeck = NodePath("AspectRatioContainer/TokensDeck")
-removedDeck = NodePath("AspectRatioContainer/RemovedDeck")
-fusionsDeck = NodePath("AspectRatioContainer/FusionsDeck")
+hand = NodePath("Hand")
+slotsContainer = NodePath("SlotsContainer")
+manabar = NodePath("Manabar")
+creaturesDeck = NodePath("CreaturesDeck")
+tokensDeck = NodePath("TokensDeck")
+removedDeck = NodePath("RemovedDeck")
+fusionsDeck = NodePath("FusionsDeck")
 
-[node name="AspectRatioContainer" type="Control" parent="." unique_id=2079998370]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-mouse_filter = 2
-
-[node name="Manabar" parent="AspectRatioContainer" unique_id=599140721 instance=ExtResource("1_syyrk")]
+[node name="Manabar" parent="." unique_id=599140721 instance=ExtResource("1_syyrk")]
 layout_mode = 1
-offset_left = 32.5
-offset_top = 680.0
-offset_right = 32.5
-offset_bottom = 680.0
+offset_left = -907.5
+offset_top = 160.0
+offset_right = -907.5
+offset_bottom = 160.0
 scale = Vector2(3, 3)
 
-[node name="SlotsContainer" parent="AspectRatioContainer" unique_id=1921379132 instance=ExtResource("1_vkdmi")]
+[node name="SlotsContainer" parent="." unique_id=1921379132 instance=ExtResource("1_vkdmi")]
 layout_mode = 1
-offset_top = 572.0
-offset_right = 1880.0
-offset_bottom = 752.0
+offset_top = 52.0
+offset_bottom = 232.0
 mouse_filter = 0
 
-[node name="CreaturesDeck" type="VBoxContainer" parent="AspectRatioContainer" unique_id=224865584]
+[node name="CreaturesDeck" type="VBoxContainer" parent="." unique_id=224865584]
 layout_mode = 0
 offset_left = 1732.0
 offset_top = 835.0
@@ -57,13 +50,13 @@ offset_bottom = 1015.0
 theme_override_constants/separation = -184
 script = ExtResource("2_dt8a4")
 
-[node name="background" type="Panel" parent="AspectRatioContainer/CreaturesDeck" unique_id=1112749967]
+[node name="background" type="Panel" parent="CreaturesDeck" unique_id=1112749967]
 custom_minimum_size = Vector2(130, 180)
 layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mwb40")
 
-[node name="TokensDeck" type="VBoxContainer" parent="AspectRatioContainer" unique_id=207822853]
+[node name="TokensDeck" type="VBoxContainer" parent="." unique_id=207822853]
 layout_mode = 0
 offset_left = 1576.0
 offset_top = 835.0
@@ -73,13 +66,13 @@ theme_override_constants/separation = -184
 script = ExtResource("2_dt8a4")
 type = 1
 
-[node name="background" type="Panel" parent="AspectRatioContainer/TokensDeck" unique_id=1325507215]
+[node name="background" type="Panel" parent="TokensDeck" unique_id=1325507215]
 custom_minimum_size = Vector2(130, 180)
 layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mwb40")
 
-[node name="RemovedDeck" type="HBoxContainer" parent="AspectRatioContainer" unique_id=1571287820]
+[node name="RemovedDeck" type="HBoxContainer" parent="." unique_id=1571287820]
 layout_mode = 0
 offset_left = 1885.0
 offset_top = 600.0
@@ -90,13 +83,13 @@ theme_override_constants/separation = -135
 script = ExtResource("2_dt8a4")
 type = 2
 
-[node name="background" type="Panel" parent="AspectRatioContainer/RemovedDeck" unique_id=541493918]
+[node name="background" type="Panel" parent="RemovedDeck" unique_id=541493918]
 custom_minimum_size = Vector2(130, 180)
 layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mwb40")
 
-[node name="FusionsDeck" type="HBoxContainer" parent="AspectRatioContainer" unique_id=134051216]
+[node name="FusionsDeck" type="HBoxContainer" parent="." unique_id=134051216]
 layout_mode = 0
 offset_left = 47.0
 offset_top = 835.0
@@ -106,13 +99,13 @@ theme_override_constants/separation = -135
 script = ExtResource("2_dt8a4")
 type = 3
 
-[node name="background" type="Panel" parent="AspectRatioContainer/FusionsDeck" unique_id=1978408064]
+[node name="background" type="Panel" parent="FusionsDeck" unique_id=1978408064]
 custom_minimum_size = Vector2(130, 180)
 layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mwb40")
 
-[node name="Hand" type="HBoxContainer" parent="AspectRatioContainer" unique_id=1772451054]
+[node name="Hand" type="HBoxContainer" parent="." unique_id=1772451054]
 layout_mode = 0
 offset_left = 258.0
 offset_top = 875.0

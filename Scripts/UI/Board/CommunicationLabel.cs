@@ -7,42 +7,35 @@ public partial class CommunicationLabel : Control
 	[Export] private Label _label; 
 	[Export] private Timer _timer;
 
-	private List<string> hintList = new();
-	private bool isBusy = false;
-
-	public async void AddHint(string newHint)
+	private List<string> hList = new();
+	public List<string> hintList
 	{
-		hintList.Add(newHint);
+		get => hList;
+		set
+		{
+			if (hList == value) return;
+			NextHint();
+			hList = value;
+		}
 	}
-	
-	public async void PrintHint()
+
+	private async void NextHint()
 	{
-		if (isBusy) return;
-
-		var tempList = hintList;
 		
-		isBusy = true;
-
 		_label.Text = "";
 		SetVisible(true);
 
-		foreach (char c in tempList[0])
+		foreach (char c in hintList[0])
 		{
-			await Task.Delay(40);
 			_label.Text += c;
+			await Task.Delay(40);
 		}
-		hintList.RemoveAt(0);
-		
-		isBusy = false;
-	}
 
-	public async void PrintHintWithFadeout()
-	{
-		PrintHint();
 		await Task.Delay(1000);
 		SetVisible(false);
 		_label.Text = "";
 		
-		if(hintList.Count > 0) PrintHintWithFadeout();
+		hintList.RemoveAt(0);
+		if(hintList.Count > 0) NextHint();
 	}
 }
