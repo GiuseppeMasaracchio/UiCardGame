@@ -4,7 +4,7 @@ using Godot.Collections;
 
 public partial class CardSpawner : Node
 {
-	public PackedScene _cardScene = GD.Load<PackedScene>("res://Scenes/Card/card.tscn");
+	private PackedScene _cardScene = GD.Load<PackedScene>("res://Scenes/Card/card.tscn");
 	private Card tempCard;
 	
 	
@@ -22,7 +22,19 @@ public partial class CardSpawner : Node
 			var icon = Mediator.Instance.GetAbilityIcon(abilityId);
 			tempCard.body.SetAbility(icon);
 		}
+		
+		
 		tempCard.AddToGroup(group);
+		
+		return tempCard;
+	}
+
+	public Card GenerateFusionCard(string name, int attack, int health, AbilitiesRef.AbilityID[] abilityId,
+		string group)
+	{
+		tempCard = _cardScene.Instantiate<Card>();
+		
+		
 		
 		return tempCard;
 	}
@@ -47,7 +59,7 @@ public partial class CardSpawner : Node
 		{
 			if(i == 0)
 				tempCard = GenerateCard($"Lvl {i}", 0, 1, AbilitiesRef.AbilityID.nothing, group);
-			else tempCard = GenerateCard($"Lvl {i}", i, i + 1, (AbilitiesRef.AbilityID)GD.RandRange(1,4), group);
+			else tempCard = GenerateCard($"Lvl {i}", i, i + 1, (AbilitiesRef.AbilityID)GD.RandRange(1,3), group);
 			tempCard.GetAdoptedFrom(d);
 			d.cardArray.Add(tempCard);
 		}

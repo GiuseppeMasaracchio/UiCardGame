@@ -18,13 +18,13 @@ public partial class CommunicationLabel : Control
 			if (_busy == value) return;
 
 			if (value || hintList.Count <= 0) return;
-			NextHint(hintList[0]);
+			NewHint(hintList[0]);
 			hintList.RemoveAt(0);
 			_busy = value;
 		}
 	}
 
-	public async void NextHint(string hint)
+	public async void NewHint(string hint)
 	{
 		if(busy) hintList.Add(hint);
 
