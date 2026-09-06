@@ -7,36 +7,35 @@ public partial class Healthbar : Control
 
 	public override void _Ready()
 	{
-		_p1Hp.ChildEnteredTree += (Node n) =>
+		_p1Hp.ChildEnteredTree += (Node n) => ((Panel)n).Modulate = Colors.Blue;
+		_p2Hp.ChildEnteredTree += (Node n) => ((Panel)n).Modulate = Colors.Red;
+
+		_p1Hp.ChildExitingTree += (Node n) =>
 		{
-			Panel p = (Panel)n;
-			p.Modulate = Colors.Blue;
+			if (GetChildCount() == 0)
+				Mediator.Instance.EndMatch("P2");
 		};
 
-		_p2Hp.ChildEnteredTree += (Node n) =>
+		_p2Hp.ChildExitingTree += (Node n) =>
 		{
-			Panel p = (Panel)n;
-			p.Modulate = Colors.Red;
+			if (GetChildCount() == 0)
+				Mediator.Instance.EndMatch("P1");
 		};
 	}
 
-	public void AttackPlayer1(int dmg)
+	public void DamagePlayer1(int dmg)
 	{
 		int target = Mathf.Max(0, _p1Hp.GetChildCount() - dmg);
 		
 		for (int i = _p1Hp.GetChildCount() - 1; i > target; i--)
 			_p1Hp.GetChild(i).Reparent(_p2Hp);
-
-		//if (_p1Hp.GetChildCount() == 0) GameManager.Instance.GameOver("P2");
 	}
 
-	public void AttackPlayer2(int dmg)
+	public void DamagePlayer2(int dmg)
 	{
 		int target = Mathf.Min(_p2Hp.GetChildCount(), dmg);
 		
 		for(int i = 0; i < target; i++)
 			_p2Hp.GetChild(i).Reparent(_p1Hp);
-
-		//if (_p2Hp.GetChildCount() == 0) GameManager.Instance.GameOver("P1");
 	}
 }

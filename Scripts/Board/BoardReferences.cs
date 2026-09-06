@@ -67,17 +67,17 @@ public partial  class BoardReferences : Node
 		{
 			if (activePlayer == 2)
 			{
-				_communicationLabel.hintList.Add("Player2 is playing");
+				_communicationLabel.NextHint("Player2 is playing");
 				_p2.StartTurn();
 				await _p2.PlayTurn();
 				PassTurn();
-				_communicationLabel.hintList.Add("Player2 turn ended");
+				_communicationLabel.NextHint("Player2 turn ended");
 				return;
 			}
 			
 			_p1.StartTurn();
 			hasP1Drawn = false;
-			_communicationLabel.hintList.Add("Select a deck to draw");
+			_communicationLabel.NextHint("Select a deck to draw");
 			_passButton.Reset();
 		}
 
@@ -85,7 +85,7 @@ public partial  class BoardReferences : Node
 		{
 			activePlayer = 0;
 
-			_communicationLabel.hintList.Add($"{winner} wins!");
+			_communicationLabel.NextHint($"{winner} wins!");
 			await Task.Delay(1500);
 			GetTree().Quit();
 		}
@@ -104,7 +104,7 @@ public partial  class BoardReferences : Node
 			
 			if (c.body.GetSacrifices() > _p1.slotsContainer.GetCreaturesCount())
 			{
-				_communicationLabel.hintList.Add("Not enough creatures\nto sacrifice");
+				_communicationLabel.NextHint("Not enough creatures\nto sacrifice");
 				return;
 			}
 
@@ -112,7 +112,7 @@ public partial  class BoardReferences : Node
 				? "Select a slot"
 				: $"Sacrifice {c.body.GetSacrifices() - removedCreaturesQueue.Count} more";
 				
-			_communicationLabel.hintList.Add(hint);
+			_communicationLabel.NextHint(hint);
 			
 			c.Highlighted(true);
 			_creatureToSummon = c;
@@ -144,7 +144,7 @@ public partial  class BoardReferences : Node
 				? "Select a slot"
 				: $"Sacrifice {c.body.GetSacrifices() - removedCreaturesQueue.Count} more";
 				
-			_communicationLabel.hintList.Add(hint);
+			_communicationLabel.NextHint(hint);
 		}
 
 		public void CancelSummoning()
@@ -174,12 +174,12 @@ public partial  class BoardReferences : Node
 
 		if (d.cardArray.Count == 0)
 		{
-			_communicationLabel.hintList.Add("This deck is empty");
+			_communicationLabel.NextHint("This deck is empty");
 			return;
 		}
 		_p1.DrawFrom(d);
 		hasP1Drawn = true;
-		_communicationLabel.hintList.Add("Select a card");
+		_communicationLabel.NextHint("Select a card");
 	}
 
 	public void OnAbilityClick(AbilityIcon ab)
@@ -188,7 +188,7 @@ public partial  class BoardReferences : Node
 		if (ab.owner.GetState() != CardStates.StatesEnum.onBoard) return;
 		if (ab.currentAbility.manaCost > _p1.manabar.currentMana) return;
 
-		_p1.manabar.currentMana -= ab.currentAbility.manaCost;
+		_p1.manabar.SpendMana(ab.currentAbility.manaCost);
 		ab.currentAbility.Activate(ab.owner, _p1, _p2);
 	}
 
@@ -209,12 +209,13 @@ public partial  class BoardReferences : Node
 			for (int i = 0; i < 4; i++)
 			{
 				attacker = _p1.slotsContainer.GetCardAtIndex(i);
-				if (attacker == null) continue;
+				if (attacker == null) 
+					continue;
 					
 				defender = _p2.slotsContainer.GetCardAtIndex(i);
 				if(defender == null)
 				{
-					_healthbar.AttackPlayer2(attacker.body.GetAttack());
+					_healthbar.DamagePlayer2(attacker.body.GetAttack());
 					continue;
 				}
 
@@ -234,12 +235,13 @@ public partial  class BoardReferences : Node
 			for (int i = 0; i < 4; i++)
 			{
 				attacker = _p2.slotsContainer.GetCardAtIndex(i);
-				if (attacker == null) continue;
+				if (attacker == null) 
+					continue;
 				
 				defender = _p1.slotsContainer.GetCardAtIndex(i);
 				if (defender == null)
 				{
-					_healthbar.AttackPlayer1(attacker.body.GetAttack());
+					_healthbar.DamagePlayer1(attacker.body.GetAttack());
 					continue;
 				}
 

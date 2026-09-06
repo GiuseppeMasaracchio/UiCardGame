@@ -7,35 +7,40 @@ public partial class CommunicationLabel : Control
 	[Export] private Label _label; 
 	[Export] private Timer _timer;
 
-	private List<string> hList = new();
-	public List<string> hintList
+	private List<string> hintList = new();
+	private bool _busy;
+
+	private bool busy
 	{
-		get => hList;
+		get => _busy;
 		set
 		{
-			if (hList == value) return;
-			NextHint();
-			hList = value;
+			if (_busy == value) return;
+
+			if (value || hintList.Count <= 0) return;
+			NextHint(hintList[0]);
+			hintList.RemoveAt(0);
+			_busy = value;
 		}
 	}
 
-	private async void NextHint()
+	public async void NextHint(string hint)
 	{
-		
+		if(busy) hintList.Add(hint);
+
+		busy = true;
 		_label.Text = "";
 		SetVisible(true);
 
-		foreach (char c in hintList[0])
+		foreach (char c in hint)
 		{
-			_label.Text += c;
 			await Task.Delay(40);
+			_label.Text += c;
 		}
-
+		
 		await Task.Delay(1000);
 		SetVisible(false);
 		_label.Text = "";
-		
-		hintList.RemoveAt(0);
-		if(hintList.Count > 0) NextHint();
+		busy = false;
 	}
 }

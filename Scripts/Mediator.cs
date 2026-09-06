@@ -65,7 +65,6 @@ public partial class Mediator : Node2D
 		public void OnPassButtonClick()
 		{
 			_boardReferences.PassButtonPressed();
-			//_boardReferences.PassTurn();
 		}
 
 		public void OnAbilityIconClick(AbilityIcon ab)
@@ -108,5 +107,10 @@ public partial class Mediator : Node2D
 	public void SetMatch(BoardReferences boardRef)
 	{
 		_boardReferences = boardRef;
+	}
+
+	public void EndMatch(string winner)
+	{
+		_boardReferences.EndMatch(winner);
 	}
 }

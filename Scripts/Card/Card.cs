@@ -3,7 +3,6 @@ using System;
 
 public partial class Card : Control
 {
-	public int boardIndex;
 	[Export] private NinePatchRect _highlightFrame;
 	[Export] private NinePatchRect _cardBack;
 	
@@ -76,7 +75,6 @@ public partial class Card : Control
 			
 			case EmptySlot e:
 				SetState(CardStates.StatesEnum.onBoard);
-				boardIndex = e.GetIndex();
 				break;
 			
 			case Deck d:
