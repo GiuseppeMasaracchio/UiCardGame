@@ -14,7 +14,7 @@ corner_radius_top_right = 500
 corner_radius_bottom_right = 500
 corner_radius_bottom_left = 500
 
-[node name="Board" type="Control" unique_id=1024507734 node_paths=PackedStringArray("_p1", "_p2", "_healthbar", "_passButton", "_communicationLabel")]
+[node name="Board" type="Control" unique_id=1024507734 node_paths=PackedStringArray("_p1", "_p2", "_healthbar", "_passButton", "_communicationLabel", "match")]
 z_index = -5
 custom_minimum_size = Vector2(1920, 1080)
 layout_mode = 3
@@ -28,6 +28,7 @@ _p2 = NodePath("Player2Side")
 _healthbar = NodePath("UI/Healthbar")
 _passButton = NodePath("UI/PassButton")
 _communicationLabel = NodePath("UI/CommunicationLabel")
+match = NodePath("")
 
 [node name="Player1Side" parent="." unique_id=870676147 instance=ExtResource("1_tnbny")]
 layout_mode = 0

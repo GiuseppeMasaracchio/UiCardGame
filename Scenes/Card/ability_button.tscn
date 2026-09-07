@@ -25,6 +25,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -159.0
+offset_top = -90.0
+offset_right = -159.0
+offset_bottom = -90.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -160,10 +164,10 @@ stretch_mode = 4
 
 [node name="ManaLabel" type="Control" parent="." unique_id=1467952844]
 anchors_preset = 0
-offset_left = 508.99997
-offset_top = 402.99997
-offset_right = 508.99997
-offset_bottom = 402.99997
+offset_left = 350.0
+offset_top = 312.99997
+offset_right = 350.0
+offset_bottom = 312.99997
 scale = Vector2(10, 10)
 
 [node name="BackgroundCircle" type="TextureRect" parent="ManaLabel" unique_id=1922252250]

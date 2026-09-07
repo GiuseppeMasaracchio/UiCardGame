@@ -34,7 +34,6 @@ public partial  class BoardReferences : Node
 		Mediator.Instance.SetMatch(this);
 		StartMatch();
 	}
-	
 	#region Match
 		private void StartMatch()
 		{
@@ -49,18 +48,18 @@ public partial  class BoardReferences : Node
 			PassTurn();
 			_passButton.Reset();
 		}
-		
+			
 		private void PassTurn()
 		{
 			if (_creatureToSummon != null) return;
 			if (activePlayer == 1 && !hasP1Drawn) return;
-				
+					
 			if (canAttack) Fight();
 			else canAttack = true;
 
 			activePlayer = (activePlayer == 1) ? 2 : 1;
 		}
-			
+				
 		private async void OnActivePlayerChange()
 		{
 			if (activePlayer == 2)
@@ -72,7 +71,7 @@ public partial  class BoardReferences : Node
 				_communicationLabel.NewHint("Player2 turn ended");
 				return;
 			}
-				
+					
 			_p1.StartTurn();
 			hasP1Drawn = false;
 			_communicationLabel.NewHint("Select a deck to draw");
@@ -88,7 +87,6 @@ public partial  class BoardReferences : Node
 			GetTree().Quit();
 		}
 	#endregion
-	
 	public void DrawFormDeck(Deck d)
 	{
 		if (activePlayer != 1 
