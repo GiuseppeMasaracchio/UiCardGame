@@ -34,12 +34,12 @@ offset_top = 160.0
 offset_right = -907.5
 offset_bottom = 160.0
 scale = Vector2(3, 3)
+mouse_filter = 2
 
 [node name="SlotsContainer" parent="." unique_id=1921379132 instance=ExtResource("1_vkdmi")]
 layout_mode = 1
 offset_top = 52.0
 offset_bottom = 232.0
-mouse_filter = 0
 
 [node name="CreaturesDeck" type="VBoxContainer" parent="." unique_id=224865584]
 layout_mode = 0
@@ -47,6 +47,7 @@ offset_left = 1732.0
 offset_top = 835.0
 offset_right = 1862.0
 offset_bottom = 1015.0
+mouse_filter = 0
 theme_override_constants/separation = -184
 script = ExtResource("2_dt8a4")
 
@@ -62,6 +63,7 @@ offset_left = 1576.0
 offset_top = 835.0
 offset_right = 1706.0
 offset_bottom = 1015.0
+mouse_filter = 0
 theme_override_constants/separation = -184
 script = ExtResource("2_dt8a4")
 type = 1
@@ -79,6 +81,7 @@ offset_top = 600.0
 offset_right = 2015.0
 offset_bottom = 780.0
 rotation = 1.5707964
+mouse_filter = 0
 theme_override_constants/separation = -135
 script = ExtResource("2_dt8a4")
 type = 2
@@ -95,6 +98,7 @@ offset_left = 47.0
 offset_top = 835.0
 offset_right = 177.0
 offset_bottom = 1015.0
+mouse_filter = 0
 theme_override_constants/separation = -135
 script = ExtResource("2_dt8a4")
 type = 3

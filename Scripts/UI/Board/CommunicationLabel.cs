@@ -17,16 +17,22 @@ public partial class CommunicationLabel : Control
 		{
 			if (_busy == value) return;
 
-			if (value || hintList.Count <= 0) return;
+			_busy = value;
+			
+			if (value || hintList.Count == 0) return;
+			
 			NewHint(hintList[0]);
 			hintList.RemoveAt(0);
-			_busy = value;
 		}
 	}
 
 	public async void NewHint(string hint)
 	{
-		if(busy) hintList.Add(hint);
+		if(busy)
+		{
+			hintList.Add(hint);
+			return;
+		}
 
 		busy = true;
 		_label.Text = "";
@@ -34,11 +40,11 @@ public partial class CommunicationLabel : Control
 
 		foreach (char c in hint)
 		{
-			await Task.Delay(40);
+			await Task.Delay(20);
 			_label.Text += c;
 		}
 		
-		await Task.Delay(1000);
+		await Task.Delay(800);
 		SetVisible(false);
 		_label.Text = "";
 		busy = false;

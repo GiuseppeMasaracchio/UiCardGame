@@ -15,9 +15,6 @@ public partial class Card : Control
 	
 	public bool isToken = false;
 
-	
-	
-	
 	public override void _GuiInput(InputEvent @event)
 	{
 		if(@event is InputEventMouseButton mb 
@@ -40,7 +37,7 @@ public partial class Card : Control
 	
 		if (newState is CardStates.StatesEnum.removed 
 		    or CardStates.StatesEnum.inDeck)
-			MouseFilter = MouseFilterEnum.Ignore;
+			MouseFilter = MouseFilterEnum.Pass;
 			
 			
 		if(newState is CardStates.StatesEnum.inHand 

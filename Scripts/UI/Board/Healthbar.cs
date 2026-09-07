@@ -25,9 +25,9 @@ public partial class Healthbar : Control
 
 	public void DamagePlayer1(int dmg)
 	{
-		int target = Mathf.Max(0, _p1Hp.GetChildCount() - dmg);
+		int target = Mathf.Min(_p1Hp.GetChildCount(), dmg);
 		
-		for (int i = _p1Hp.GetChildCount() - 1; i > target; i--)
+		for (int i = 0; i > target; i--)
 			_p1Hp.GetChild(i).Reparent(_p2Hp);
 	}
 

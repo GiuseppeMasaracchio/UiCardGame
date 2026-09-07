@@ -47,12 +47,11 @@ public partial  class BoardReferences : Node
 	public void DrawFormDeck(Deck d)
 	{
 		if (activePlayer != 1 
-		    || d.GetParent().IsInGroup("P2")) return;
-		
-		if (removedCreaturesQueue.Count != 0
+		    || removedCreaturesQueue.Count != 0
 		    || hasP1Drawn) return;
+		
 
-		if (d.GetChildCount() == 0)
+		if (d.cardArray.Count == 0)
 		{
 			_communicationLabel.NewHint("This deck is empty");
 			return;

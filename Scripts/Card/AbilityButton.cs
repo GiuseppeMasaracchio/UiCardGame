@@ -37,6 +37,7 @@ public partial class AbilityButton : Control
 
 	private void UpdateManaCost(int cost)
 	{
+		_manaLabel.GetParent<Control>().SetVisible(true);
 		_manaLabel.Text = $"{cost}";
 	}
 
