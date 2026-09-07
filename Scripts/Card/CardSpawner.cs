@@ -19,7 +19,7 @@ public partial class CardSpawner : Node
 		
 		if (abilityId != AbilitiesRef.AbilityID.nothing)
 		{
-			var icon = Mediator.Instance.GetAbilityIcon(abilityId);
+			var icon = Mediator.Instance.GetAbilityButton(abilityId);
 			tempCard.body.SetAbility(icon);
 		}
 		
@@ -46,7 +46,7 @@ public partial class CardSpawner : Node
 			tempCard = GenerateCard("Token", 0, 1, AbilitiesRef.AbilityID.nothing, group);
 			tempCard.isToken = true;
 			tempCard.GetAdoptedFrom(d);
-			d.cardArray.Add(tempCard);
+			//d.cardArray.Add(tempCard);
 		}
 	}
 
@@ -61,7 +61,7 @@ public partial class CardSpawner : Node
 				tempCard = GenerateCard($"Lvl {i}", 0, 1, AbilitiesRef.AbilityID.nothing, group);
 			else tempCard = GenerateCard($"Lvl {i}", i, i + 1, (AbilitiesRef.AbilityID)GD.RandRange(1,3), group);
 			tempCard.GetAdoptedFrom(d);
-			d.cardArray.Add(tempCard);
+			//d.cardArray.Add(tempCard);
 		}
 	}
 }

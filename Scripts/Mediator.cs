@@ -67,7 +67,7 @@ public partial class Mediator : Node2D
 			_boardReferences.match.PassButtonPressed();
 		}
 
-		public void OnAbilityIconClick(AbilityIcon ab)
+		public void OnAbilityIconClick(AbilityButton ab)
 		{
 			_boardReferences.OnAbilityClick(ab);
 		}
@@ -89,9 +89,9 @@ public partial class Mediator : Node2D
 		_cardSpawner.GenerateTokensDeck(d, group);
 	}
 
-	public AbilityIcon GetAbilityIcon(AbilitiesRef.AbilityID id)
+	public AbilityButton GetAbilityButton(AbilitiesRef.AbilityID id)
 	{
-		return _abilitiesRef.GetIcon(id);
+		return _abilitiesRef.GetAbilityButton(id);
 	}
 
 	public AbilitiesRef.AbilityInfo GetAbilityInfo(AbilitiesRef.AbilityID id)

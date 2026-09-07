@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+
+<svg
+   width="727.89062"
+   height="727.89062"
+   viewBox="0 0 465.85 465.85"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="plain-circle.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   inkscape:export-filename="C:\Users\Masar\Desktop\Godot\test-card-game\Sprites\plain-circle.svg"
+   inkscape:export-xdpi="65.94397"
+   inkscape:export-ydpi="65.94397"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#505050"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="1.41875"
+     inkscape:cx="400"
+     inkscape:cy="400"
+     inkscape:window-width="2560"
+     inkscape:window-height="1476"
+     inkscape:window-x="-12"
+     inkscape:window-y="-12"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg1">
+    <inkscape:page
+       x="0"
+       y="0"
+       width="465.85001"
+       height="465.85001"
+       id="page2"
+       margin="0"
+       bleed="0" />
+  </sodipodi:namedview>
+  <path
+     fill="#000000"
+     d="M 232.95,7.6293945e-7 C 104.45,7.6293945e-7 7.6293945e-7,104.45 7.6293945e-7,232.95 7.6293945e-7,361.45 104.45,465.85 232.95,465.85 c 128.5,0 232.9,-104.4 232.9,-232.9 C 465.85,104.45 361.45,7.6293945e-7 232.95,7.6293945e-7 Z"
+     id="path1"
+     style="fill:#ffffff;fill-opacity:1" />
+</svg>

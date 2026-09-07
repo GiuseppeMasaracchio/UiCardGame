@@ -49,7 +49,7 @@ public partial  class BoardReferences : Node
 		if (removedCreaturesQueue.Count != 0
 		    || hasP1Drawn) return;
 
-		if (d.cardArray.Count == 0)
+		if (d.GetChildCount() == 0)
 		{
 			_communicationLabel.NewHint("This deck is empty");
 			return;
@@ -60,7 +60,7 @@ public partial  class BoardReferences : Node
 		_communicationLabel.NewHint("Select a card");
 	}
 
-	public void OnAbilityClick(AbilityIcon ab)
+	public void OnAbilityClick(AbilityButton ab)
 	{
 		if (ab.owner.IsInGroup("P2")) return;
 		if (ab.owner.GetState() != CardStates.StatesEnum.onBoard) return;

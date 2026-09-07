@@ -26,8 +26,8 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
 script = ExtResource("1_whwkc")
-_p1 = NodePath("Player1Manager")
-_p2 = NodePath("Player2Manager")
+_p1 = NodePath("Player1Side")
+_p2 = NodePath("Player2Side")
 _healthbar = NodePath("UI/Healthbar")
 _passButton = NodePath("UI/PassButton")
 _communicationLabel = NodePath("UI/CommunicationLabel")
@@ -46,10 +46,10 @@ script = ExtResource("3_h3avm")
 [node name="Fighting" type="Node" parent="AdditionalScripts" unique_id=1030270614]
 script = ExtResource("4_731n2")
 
-[node name="Player1Manager" parent="." unique_id=870676147 instance=ExtResource("1_tnbny")]
+[node name="Player1Side" parent="." unique_id=870676147 instance=ExtResource("1_tnbny")]
 layout_mode = 0
 
-[node name="Player2Manager" parent="." unique_id=1490984840 instance=ExtResource("2_2wvcj")]
+[node name="Player2Side" parent="." unique_id=1490984840 instance=ExtResource("2_2wvcj")]
 layout_mode = 1
 
 [node name="UI" type="Control" parent="." unique_id=1266989230]

@@ -31,9 +31,9 @@ public partial class AbilitiesRef : Node
 	];
 	private PackedScene iconsScene = GD.Load<PackedScene>("res://Scenes/Card/ability_icon.tscn");
 
-	public AbilityIcon GetIcon(AbilityID _id)
+	public AbilityButton GetAbilityButton(AbilityID _id)
 	{
-		AbilityIcon temp = iconsScene.Instantiate<AbilityIcon>();
+		AbilityButton temp = iconsScene.Instantiate<AbilityButton>();
 		temp.currentAbility = allAbliities[(int)_id];
 		
 		return temp;

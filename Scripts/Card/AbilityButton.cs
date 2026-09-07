@@ -1,16 +1,15 @@
 using Godot;
 
-public partial class AbilityIcon : Control
+public partial class AbilityButton : Control
 {
+	[Export] private Label _manaLabel;
 	[Export] public Godot.Collections.Array<Control> _icons = new();
 	private enum IconsEnum
 	{
-		upArrow,
-		downArrow,
-		shield,
-		sword,
-		plus,
-		cardDraw,
+		buffAttack,
+		buffHealth,
+		drawToken,
+		drawCreature,
 	};
 
 	private AbilitiesRef.AbilityInfo _cA;
@@ -20,6 +19,7 @@ public partial class AbilityIcon : Control
 		set
 		{
 			if (_cA.Equals(value)) return;
+			UpdateManaCost(value.manaCost);
 			UpdateIcon(value.id);
 			_cA =  value;		
 		}
@@ -35,26 +35,29 @@ public partial class AbilityIcon : Control
 			Mediator.Instance.OnAbilityIconClick(this);
 	}
 
+	private void UpdateManaCost(int cost)
+	{
+		_manaLabel.Text = $"{cost}";
+	}
+
 	private void UpdateIcon(AbilitiesRef.AbilityID ability)
 	{
 		switch (ability)
 		{
 			case AbilitiesRef.AbilityID.buffAttack:
-				_icons[(int)IconsEnum.upArrow].SetVisible(true);
-				_icons[(int)IconsEnum.sword].SetVisible(true);
+				_icons[(int)IconsEnum.buffAttack].SetVisible(true);
 				break;
 			
 			case AbilitiesRef.AbilityID.buffHealth:
-				_icons[(int)IconsEnum.upArrow].SetVisible(true);
-				_icons[3].SetVisible(true);
+				_icons[(int)IconsEnum.buffHealth].SetVisible(true);
 				break;
 			
 			case AbilitiesRef.AbilityID.drawCreature:
-				_icons[(int)IconsEnum.cardDraw].SetVisible(true);
+				_icons[(int)IconsEnum.drawCreature].SetVisible(true);
 				break;
 			
 			case AbilitiesRef.AbilityID.drawToken:
-				_icons[(int)IconsEnum.cardDraw].SetVisible(true);
+				_icons[(int)IconsEnum.drawToken].SetVisible(true);
 				break;
 		}
 	}

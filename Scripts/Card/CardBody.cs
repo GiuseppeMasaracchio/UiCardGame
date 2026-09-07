@@ -24,10 +24,10 @@ public partial class CardBody : Node
 		};
 	}
 
-	public void SetAbility(AbilityIcon icon)
+	public void SetAbility(AbilityButton button)
 	{
-		icon.owner = GetParent().GetParent<Card>();
-		_abilitiesContainer.AddChild(icon);
+		button.owner = GetParent().GetParent<Card>();
+		_abilitiesContainer.AddChild(button);
 	}
 	
 	public void SetStats(int attack, int health)
