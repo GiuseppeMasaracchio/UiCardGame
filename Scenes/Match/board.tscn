@@ -3,10 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bjnuwqt2n1qwo" path="res://Scenes/Match/player_1_side.tscn" id="1_tnbny"]
 [ext_resource type="Script" uid="uid://f3kqmyw4sc3h" path="res://Scripts/Board/BoardReferences.cs" id="1_whwkc"]
 [ext_resource type="PackedScene" uid="uid://batvq4m2q3461" path="res://Scenes/Match/player_2_side.tscn" id="2_2wvcj"]
-[ext_resource type="Script" uid="uid://c1eiylnie2c1j" path="res://Scripts/Board/Match.cs" id="2_jh6s2"]
-[ext_resource type="Script" uid="uid://bkiened77trs6" path="res://Scripts/Board/Summoning.cs" id="3_h3avm"]
 [ext_resource type="PackedScene" uid="uid://dkllkriu7a04u" path="res://Scenes/UI/Board/healthbar.tscn" id="4_7ohde"]
-[ext_resource type="Script" uid="uid://g1i11b25bupj" path="res://Scripts/Board/Fighting.cs" id="4_731n2"]
 [ext_resource type="PackedScene" uid="uid://nvoqrdqtt5ch" path="res://Scenes/UI/Board/pass_button.tscn" id="5_x1pfr"]
 [ext_resource type="Script" uid="uid://ci6h082sybk0j" path="res://Scripts/UI/Board/CommunicationLabel.cs" id="6_4l5f1"]
 
@@ -17,7 +14,7 @@ corner_radius_top_right = 500
 corner_radius_bottom_right = 500
 corner_radius_bottom_left = 500
 
-[node name="Board" type="Control" unique_id=1024507734 node_paths=PackedStringArray("_p1", "_p2", "_healthbar", "_passButton", "_communicationLabel", "match", "summoning", "fighting")]
+[node name="Board" type="Control" unique_id=1024507734 node_paths=PackedStringArray("_p1", "_p2", "_healthbar", "_passButton", "_communicationLabel")]
 z_index = -5
 custom_minimum_size = Vector2(1920, 1080)
 layout_mode = 3
@@ -31,20 +28,6 @@ _p2 = NodePath("Player2Side")
 _healthbar = NodePath("UI/Healthbar")
 _passButton = NodePath("UI/PassButton")
 _communicationLabel = NodePath("UI/CommunicationLabel")
-match = NodePath("AdditionalScripts/Match")
-summoning = NodePath("AdditionalScripts/Summoning")
-fighting = NodePath("AdditionalScripts/Fighting")
-
-[node name="AdditionalScripts" type="Node" parent="." unique_id=21293493]
-
-[node name="Match" type="Node" parent="AdditionalScripts" unique_id=561729771]
-script = ExtResource("2_jh6s2")
-
-[node name="Summoning" type="Node" parent="AdditionalScripts" unique_id=582198339]
-script = ExtResource("3_h3avm")
-
-[node name="Fighting" type="Node" parent="AdditionalScripts" unique_id=1030270614]
-script = ExtResource("4_731n2")
 
 [node name="Player1Side" parent="." unique_id=870676147 instance=ExtResource("1_tnbny")]
 layout_mode = 0

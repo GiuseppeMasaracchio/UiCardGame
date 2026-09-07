@@ -32,10 +32,11 @@ public partial  class BoardReferences : Node
 	public override void _Ready()
 	{
 		Mediator.Instance.SetMatch(this);
+		StartMatch();
 	}
 	
 	#region Match
-		private void Start()
+		private void StartMatch()
 		{
 			_p1.DrawStartingHand();
 			_p2.DrawStartingHand();
@@ -78,7 +79,7 @@ public partial  class BoardReferences : Node
 			_passButton.Reset();
 		}
 
-		public async void End(string winner)
+		public async void EndMatch(string winner)
 		{
 			activePlayer = 0;
 

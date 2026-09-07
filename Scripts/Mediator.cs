@@ -111,6 +111,6 @@ public partial class Mediator : Node2D
 
 	public void EndMatch(string winner)
 	{
-		_boardReferences.End(winner);
+		_boardReferences.EndMatch(winner);
 	}
 }

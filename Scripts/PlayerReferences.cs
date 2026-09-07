@@ -7,6 +7,7 @@ public partial class PlayerReferences : Node
 	[Export] public Hand hand;
 	[Export] public SlotsContainer slotsContainer;
 	[Export] public Manabar manabar;
+	
 	[ExportGroup("Decks")] 
 	[Export] public Deck creaturesDeck, tokensDeck, removedDeck, fusionsDeck;
 

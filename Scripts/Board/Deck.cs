@@ -13,7 +13,7 @@ public partial class Deck : Control
 	 };
 
 	[Export] public DeckTypes type;
-	//public Array<Card> cardArray = new();
+	public Array<Card> cardArray = new();
 
 	// public Deck(DeckTypes _type)
 	// {
@@ -41,15 +41,10 @@ public partial class Deck : Control
 
 	public Card TakeFirst()
 	{
-		return GetChildOrNull<Card>(0);
+		if (cardArray.Count == 0) return null;
+		
+		Card temp = cardArray[0];
+		cardArray.RemoveAt(0);
+		return temp;
 	}
-
-	// public Card TakeFirst()
-	// {
-	// 	if (cardArray.Count == 0) return null;
-	// 	
-	// 	Card temp = cardArray[0];
-	// 	cardArray.RemoveAt(0);
-	// 	return temp;
-	// }
 }

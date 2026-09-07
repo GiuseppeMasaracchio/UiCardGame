@@ -1,6 +1,4 @@
-using System.Collections.Generic;
 using Godot;
-using Godot.Collections;
 
 public partial class CardSpawner : Node
 {
@@ -46,7 +44,7 @@ public partial class CardSpawner : Node
 			tempCard = GenerateCard("Token", 0, 1, AbilitiesRef.AbilityID.nothing, group);
 			tempCard.isToken = true;
 			tempCard.GetAdoptedFrom(d);
-			//d.cardArray.Add(tempCard);
+			d.cardArray.Add(tempCard);
 		}
 	}
 
@@ -61,7 +59,7 @@ public partial class CardSpawner : Node
 				tempCard = GenerateCard($"Lvl {i}", 0, 1, AbilitiesRef.AbilityID.nothing, group);
 			else tempCard = GenerateCard($"Lvl {i}", i, i + 1, (AbilitiesRef.AbilityID)GD.RandRange(1,3), group);
 			tempCard.GetAdoptedFrom(d);
-			//d.cardArray.Add(tempCard);
+			d.cardArray.Add(tempCard);
 		}
 	}
 }
