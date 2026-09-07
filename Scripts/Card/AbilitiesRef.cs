@@ -29,7 +29,7 @@ public partial class AbilitiesRef : Node
 		new (AbilityID.drawCreature, 5, "Draw a creature from its deck", 1, DrawCreature),
 		new (AbilityID.drawToken, 4, "Draw a token from its deck", 1, DrawToken),
 	];
-	private PackedScene iconsScene = GD.Load<PackedScene>("res://Scenes/Card/ability_icon.tscn");
+	private PackedScene iconsScene = GD.Load<PackedScene>("res://Scenes/Card/ability_button.tscn");
 
 	public AbilityButton GetAbilityButton(AbilityID _id)
 	{
@@ -38,7 +38,7 @@ public partial class AbilitiesRef : Node
 		
 		return temp;
 	}
-	private static void BuffAttack(Card self, PlayerReferences p1, PlayerReferences p2)
+	private static void BuffAttack(Card self, PlayerReferences p1, PlayerReferences p2) 
 	{
 		self.body.SetStats(self.body.GetAttack() + 1, self.body.GetHealth());
 	}
