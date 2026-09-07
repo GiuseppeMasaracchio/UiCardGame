@@ -44,7 +44,7 @@ public partial class CommunicationLabel : Control
 			_label.Text += c;
 		}
 		
-		await Task.Delay(200);
+		await Task.Delay(300);
 		SetVisible(false);
 		_label.Text = "";
 		busy = false;
