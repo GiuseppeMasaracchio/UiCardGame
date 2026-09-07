@@ -10,6 +10,8 @@ public partial class BoardReferences : Node
     [Export] public Healthbar _healthbar;
     [Export] public PassButton _passButton;
     [Export] public CommunicationLabel _communicationLabel;
+
+    [Export] public CardDetails _cardDetails;
     
     public Card _creatureToSummon;
     public Dictionary<Card, int> removedCreaturesQueue = new();
@@ -29,20 +31,23 @@ public partial class BoardReferences : Node
     public bool hasP1Drawn;
     public bool canAttack;
 
-    public Match match;
-    public Fighting fighting;
-    public Summon summon;
+    //AdditionalScripts
+    public MatchSystem match;
+    public FightingSystem FightingSystem;
+    public SummonSystem SummonSystem;
+    public AbilitiesSystem abilities;
     
     public override void _Ready()
     {
         Mediator.Instance.SetMatch(this);
 
         match = new(this);
-        fighting = new(this);
-        summon = new(this);
+        FightingSystem = new(this);
+        SummonSystem = new(this);
+        abilities =  new(this);
         
         match.Start();
-    } 
+    }
 
     public void DrawFormDeck(Deck d)
     {
@@ -59,22 +64,13 @@ public partial class BoardReferences : Node
         _communicationLabel.NewHint("Select a card");
     }
 
-    public void OnAbilityClick(AbilityButton ab)
-    {
-        if (ab.owner.IsInGroup("P2")) return; 
-        if (ab.owner.GetState() != CardStates.StatesEnum.onBoard) return; 
-        if (ab.currentAbility.manaCost > _p1.manabar.currentMana) return; 
-        _p1.manabar.SpendMana(ab.currentAbility.manaCost); 
-        ab.currentAbility.Activate(ab.owner, _p1, _p2);
-    } 
-
     public void Fight()
     {
         if (activePlayer == 1) { 
-            fighting.Player1Fights();
+            FightingSystem.Player1Fights();
             return; 
         }
-        fighting.Player2Fights();
+        FightingSystem.Player2Fights();
     }
     
 }

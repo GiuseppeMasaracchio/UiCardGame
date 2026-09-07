@@ -34,6 +34,8 @@ public partial class Card : Control
 	private void SetState(CardStates.StatesEnum newState)
 	{
 		state.Update(newState);
+		//Provvisorio
+		body.SetAbilitiesButtonsInteractable(false);
 	
 		if (newState is CardStates.StatesEnum.removed 
 		    or CardStates.StatesEnum.inDeck)
@@ -43,6 +45,9 @@ public partial class Card : Control
 		if(newState is CardStates.StatesEnum.inHand 
 		   or CardStates.StatesEnum.onBoard)
 			MouseFilter = MouseFilterEnum.Stop;
+		
+		if(newState is CardStates.StatesEnum.inDetailsModal)
+			body.SetAbilitiesButtonsInteractable(true);
 	}
 	
 	public CardStates.StatesEnum GetState()

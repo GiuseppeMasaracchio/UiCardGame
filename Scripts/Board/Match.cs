@@ -1,7 +1,7 @@
 using Godot;
 using System.Threading.Tasks;
 
-public partial class Match (BoardReferences boardRef) : Node
+public partial class MatchSystem (BoardReferences boardRef) : Node
 {
 	public void Start()
 	{

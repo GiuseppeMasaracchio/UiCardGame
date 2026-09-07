@@ -23,7 +23,7 @@ public partial class Mediator : Node2D
 		if(Input.IsActionJustPressed("Esc")) GetTree().Quit();
 		if(Input.IsActionJustPressed("Right Click"))
 		{
-			_boardReferences.summon.Cancel();
+			_boardReferences.SummonSystem.Cancel();
 		}	
 	}
 	#region Buttons Methods
@@ -34,12 +34,14 @@ public partial class Mediator : Node2D
 			switch (c.GetState())
 			{
 				case CardStates.StatesEnum.inHand:
-					_boardReferences.summon.SetCreature(c);
+					_boardReferences.SummonSystem.SetCreature(c);
 					break;
 				
 				 case CardStates.StatesEnum.onBoard:
-					if(_boardReferences.summon.IsSummoning())
-						_boardReferences.summon.SacrificeCreature(c);
+					if(_boardReferences.SummonSystem.IsSummoning())
+						_boardReferences.SummonSystem.SacrificeCreature(c);
+					else 
+					_boardReferences._cardDetails.SetGiantCard(c); 
 					break;
 			}
 		}
@@ -48,7 +50,7 @@ public partial class Mediator : Node2D
 		{
 			if(s.GetParent().IsInGroup("P2")) return;
 			
-			_boardReferences.summon.SetSlot(s);
+			_boardReferences.SummonSystem.SetSlot(s);
 		}
 
 		public void OnDeckClick(Deck d)
@@ -65,14 +67,22 @@ public partial class Mediator : Node2D
 
 		public void OnAbilityIconClick(AbilityButton ab)
 		{
-			_boardReferences.OnAbilityClick(ab);
+			//_boardReferences.OnAbilityClick(ab);
 		}
 
+		public void OnAbilityHovered(string abilityDescription)
+		{
+			_boardReferences._cardDetails.SetAbilityDescription(abilityDescription);
+		}
+
+		public void OnAbilityHoverStopped()
+		{
+			_boardReferences._cardDetails.ResetText();
+		}
 		
 	#endregion
 	public void GenerateCard(string name, int attack, int health, AbilitiesRef.AbilityID ability, string group)
 	{
-			
 	}
 
 	public void GetTutorialDeck(Deck d, string group)

@@ -25,13 +25,18 @@ public partial class AbilityButton : Control
 		}
 	}
 
-	public Card owner;
+	public override void _Ready()
+	{
+		MouseEntered += () => Mediator.Instance.OnAbilityHovered(currentAbility.descritpion);
+		MouseExited += () => Mediator.Instance.OnAbilityHoverStopped();
+	}
 
 	public override void _GuiInput(InputEvent @event)
 	{
 		if (@event is InputEventMouseButton mb
 		    && mb.ButtonIndex == MouseButton.Left
 		    && mb.Pressed)
+			
 			Mediator.Instance.OnAbilityIconClick(this);
 	}
 

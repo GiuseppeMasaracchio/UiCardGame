@@ -1,14 +1,21 @@
 [gd_scene format=3 uid="uid://q7j2wpc54tky"]
 
 [ext_resource type="PackedScene" uid="uid://2xhmi85i226w" path="res://Scenes/Card/card.tscn" id="1_8px6m"]
+[ext_resource type="Texture2D" uid="uid://3x5nt1ig05ax" path="res://Sprites/WhiteSprite.png" id="1_cs1jj"]
+[ext_resource type="Script" uid="uid://8o34epr4cbgx" path="res://Scripts/Board/CardDetails.cs" id="2_pswvn"]
 
-[node name="CardDetails" type="Control" unique_id=297985448]
-layout_mode = 3
+[node name="CardDetails" type="NinePatchRect" unique_id=1308428751 node_paths=PackedStringArray("_giantCard", "_abilityDetailLabel", "_closeButton")]
+self_modulate = Color(0, 0, 0, 0.5176471)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("1_cs1jj")
+script = ExtResource("2_pswvn")
+_giantCard = NodePath("Card")
+_abilityDetailLabel = NodePath("LabelContainer/Control/Label")
+_closeButton = NodePath("CloseButton")
 
 [node name="Card" parent="." unique_id=1926004840 instance=ExtResource("1_8px6m")]
 layout_mode = 1
@@ -51,5 +58,14 @@ offset_bottom = 2619.0
 scale = Vector2(0.1, 0.1)
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 1000
-text = "Prova
+text = "Select an ability
 "
+
+[node name="CloseButton" type="Button" parent="." unique_id=274109183]
+layout_mode = 0
+offset_left = 854.0
+offset_top = 935.0
+offset_right = 1121.0
+offset_bottom = 1080.0
+theme_override_font_sizes/font_size = 100
+text = "Close"

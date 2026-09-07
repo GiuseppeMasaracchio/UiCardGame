@@ -24,9 +24,16 @@ public partial class CardBody : Node
 		};
 	}
 
+	public void SetAbilitiesButtonsInteractable(bool interactable)
+	{
+		foreach (Node n in _abilitiesContainer.GetChildren())
+		{
+			((Control)n).MouseFilter = interactable ? Control.MouseFilterEnum.Stop : Control.MouseFilterEnum.Ignore;
+		}
+	}
+
 	public void SetAbility(AbilityButton button)
 	{
-		button.owner = GetParent().GetParent<Card>();
 		_abilitiesContainer.AddChild(button);
 	}
 	

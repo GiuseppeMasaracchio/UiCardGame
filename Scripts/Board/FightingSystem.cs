@@ -1,6 +1,6 @@
 using Godot;
 
-public partial class Fighting (BoardReferences boardRef) : Node
+public partial class FightingSystem (BoardReferences boardRef) : Node
 {
 	private Card attacker, defender;
 	public void Player1Fights()

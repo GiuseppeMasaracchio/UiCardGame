@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class Summon (BoardReferences boardRef) : Node
+public partial class SummonSystem (BoardReferences boardRef) : Node
 {
 	public bool IsSummoning()
 	{
