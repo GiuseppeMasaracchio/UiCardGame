@@ -43,6 +43,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 texture = ExtResource("5_w5h2i")
 region_rect = Rect2(0, 4, 64, 56)
 
@@ -52,7 +53,7 @@ anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 0.16666667
 offset_bottom = -5.0
-mouse_filter = 2
+mouse_filter = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="Labels" type="Control" parent="Front/Header" unique_id=1089898920]
@@ -94,7 +95,6 @@ anchor_top = 0.16666667
 anchor_right = 1.0
 anchor_bottom = 0.6111111
 offset_bottom = -10.0
-mouse_filter = 2
 texture = ExtResource("6_8tisi")
 expand_mode = 1
 metadata/_edit_use_anchors_ = true
@@ -103,7 +103,7 @@ metadata/_edit_use_anchors_ = true
 anchors_preset = 0
 anchor_right = 0.30769232
 anchor_bottom = 0.22222222
-mouse_filter = 2
+mouse_filter = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="Attack" type="Control" parent="Front/Body" unique_id=2034337853]
@@ -113,7 +113,7 @@ offset_top = 110.0
 offset_right = 2.0
 offset_bottom = 110.0
 size_flags_horizontal = 3
-mouse_filter = 2
+mouse_filter = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="SwordIcon" type="TextureRect" parent="Front/Body/Attack" unique_id=1191870886]
@@ -121,7 +121,6 @@ layout_mode = 0
 offset_left = -8.0
 offset_right = 32.0
 offset_bottom = 40.0
-mouse_filter = 2
 texture = ExtResource("7_5lf16")
 expand_mode = 1
 stretch_mode = 5
@@ -134,6 +133,7 @@ offset_top = 38.999996
 offset_right = 120.0
 offset_bottom = 312.0
 scale = Vector2(0.1, 0.1)
+mouse_filter = 1
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 200
 text = "1"
@@ -150,7 +150,6 @@ offset_right = 96.0
 offset_bottom = 177.0
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
-mouse_filter = 2
 texture = ExtResource("5_w5h2i")
 metadata/_edit_use_anchors_ = true
 
@@ -161,10 +160,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
 
 [node name="AbilityButton" parent="Front/Body/AbilitiesIcons/Container" unique_id=853367929 node_paths=PackedStringArray("_icons") instance=ExtResource("7_c26c2")]
 layout_mode = 2
+mouse_filter = 1
 _icons = [NodePath("Icons/BuffAttack"), null, NodePath("Icons/DrawToken"), NodePath("Icons/DrawCreature")]
 
 [node name="Health" type="Control" parent="Front/Body" unique_id=669027258]
@@ -174,7 +173,7 @@ offset_top = 110.0
 offset_right = 98.0
 offset_bottom = 110.0
 size_flags_horizontal = 3
-mouse_filter = 2
+mouse_filter = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="ShieldIcon" type="TextureRect" parent="Front/Body/Health" unique_id=1481544355]
@@ -182,7 +181,6 @@ layout_mode = 0
 offset_top = 30.0
 offset_right = 35.0
 offset_bottom = 70.0
-mouse_filter = 2
 texture = ExtResource("8_w5408")
 expand_mode = 1
 metadata/_edit_use_anchors_ = true
@@ -193,6 +191,7 @@ offset_left = 9.0
 offset_right = 123.0
 offset_bottom = 273.0
 scale = Vector2(0.1, 0.1)
+mouse_filter = 1
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 200
 text = "1"
@@ -208,6 +207,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 texture = ExtResource("9_itwsp")
 region_rect = Rect2(0, 0, 95, 85)
 patch_margin_left = 10
@@ -223,6 +223,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 texture = ExtResource("10_uw4vw")
 region_rect = Rect2(84, 74, 902, 1346)
 metadata/_edit_use_anchors_ = true

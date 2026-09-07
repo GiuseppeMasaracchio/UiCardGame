@@ -27,7 +27,7 @@ public partial class Healthbar : Control
 	{
 		int target = Mathf.Min(_p1Hp.GetChildCount(), dmg);
 		
-		for (int i = 0; i > target; i--)
+		for(int i = 0; i < target; i++)
 			_p1Hp.GetChild(i).Reparent(_p2Hp);
 	}
 

@@ -23,7 +23,7 @@ public partial class Mediator : Node2D
 		if(Input.IsActionJustPressed("Esc")) GetTree().Quit();
 		if(Input.IsActionJustPressed("Right Click"))
 		{
-			_boardReferences.summon.Cancel();
+			_boardReferences.CancelSummoning();
 		}	
 	}
 	#region Buttons Methods
@@ -34,12 +34,12 @@ public partial class Mediator : Node2D
 			switch (c.GetState())
 			{
 				case CardStates.StatesEnum.inHand:
-					_boardReferences.summon.SetCreature(c);
+					_boardReferences.SetCreatureToSummon(c);
 					break;
 				
 				 case CardStates.StatesEnum.onBoard:
-					if (_boardReferences.summon.IsSummoning())
-						_boardReferences.summon.SacrificeCreature(c);
+					if (_boardReferences.IsSummoning())
+						_boardReferences.SacrificeCreature(c);
 					break;
 			}
 		}
@@ -48,7 +48,7 @@ public partial class Mediator : Node2D
 		{
 			if(s.GetParent().IsInGroup("P2")) return;
 			
-			_boardReferences.summon.SetSlot(s);
+			_boardReferences.SetSlotToSummon(s);
 		}
 
 		public void OnDeckClick(Deck d)
@@ -60,7 +60,7 @@ public partial class Mediator : Node2D
 
 		public void OnPassButtonClick()
 		{
-			_boardReferences.match.PassButtonPressed();
+			_boardReferences.PassButtonPressed();
 		}
 
 		public void OnAbilityIconClick(AbilityButton ab)
@@ -107,6 +107,6 @@ public partial class Mediator : Node2D
 
 	public void EndMatch(string winner)
 	{
-		_boardReferences.match.End(winner);
+		_boardReferences.EndMatch(winner);
 	}
 }

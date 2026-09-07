@@ -26,7 +26,7 @@ offset_bottom = 1080.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
-mouse_filter = 1
+mouse_filter = 2
 
 [node name="BuffAttack" type="Control" parent="Icons" unique_id=1256380134]
 visible = false
@@ -37,7 +37,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.055, 0.055)
-mouse_filter = 1
+mouse_filter = 2
 
 [node name="UpArrow" type="TextureRect" parent="Icons/BuffAttack" unique_id=949487623]
 layout_mode = 1
@@ -50,6 +50,7 @@ offset_right = 13.0
 offset_bottom = 10.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("2_ouaw8")
 stretch_mode = 4
 flip_v = true
@@ -65,6 +66,7 @@ offset_right = 25.0
 offset_bottom = 12.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("3_xih2a")
 expand_mode = 1
 stretch_mode = 4
@@ -78,7 +80,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.055, 0.055)
-mouse_filter = 1
+mouse_filter = 2
 
 [node name="UpArrow" type="TextureRect" parent="Icons/BuffHealth" unique_id=1460989368]
 layout_mode = 1
@@ -87,6 +89,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("2_ouaw8")
 stretch_mode = 4
 flip_v = true
@@ -103,6 +106,7 @@ offset_bottom = 67.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.85, 0.95)
+mouse_filter = 2
 texture = ExtResource("4_3ubib")
 stretch_mode = 4
 
@@ -116,7 +120,7 @@ offset_right = 0.0009765625
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.055, 0.055)
-mouse_filter = 1
+mouse_filter = 2
 
 [node name="CardDraw" type="TextureRect" parent="Icons/DrawToken" unique_id=680451177]
 layout_mode = 1
@@ -125,6 +129,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("5_yqn53")
 stretch_mode = 4
 
@@ -137,7 +142,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.055, 0.055)
-mouse_filter = 1
+mouse_filter = 2
 
 [node name="CardDraw" type="TextureRect" parent="Icons/DrawCreature" unique_id=2956386]
 layout_mode = 1
@@ -146,6 +151,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("5_yqn53")
 stretch_mode = 4
 
@@ -161,7 +167,7 @@ offset_right = 24.0
 offset_bottom = 16.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 1
+mouse_filter = 2
 
 [node name="BackgroundCircle" type="TextureRect" parent="ManaLabel" unique_id=1922252250]
 self_modulate = Color(0.68307734, 0.6830774, 0.68307734, 1)
@@ -171,6 +177,7 @@ offset_top = 3.2000036
 offset_right = -4.9999995
 offset_bottom = 3.2000036
 scale = Vector2(0.03, 0.03)
+mouse_filter = 2
 texture = ExtResource("6_kfahg")
 expand_mode = 1
 stretch_mode = 2
@@ -180,7 +187,6 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 scale = Vector2(0.1, 0.1)
-mouse_filter = 1
 theme_override_colors/font_color = Color(0, 0.82461375, 0.8246136, 1)
 theme_override_font_sizes/font_size = 200
 text = "1"
