@@ -6,9 +6,9 @@ public partial class Mediator : Node2D
 	
 	private BoardReferences _boardReferences;
 	
-	private ScenesReferences _scenes = new();
-	private AbilitiesRef _abilitiesRef = new();
-	private CardSpawner _cardSpawner = new();
+	private ScenesReferences _scenes = new ScenesReferences();
+	private AbilitiesRef _abilitiesRef = new AbilitiesRef();
+	private CardSpawner _cardSpawner = new CardSpawner();
 
 
 	// Called when the node enters the scene tree for the first time.

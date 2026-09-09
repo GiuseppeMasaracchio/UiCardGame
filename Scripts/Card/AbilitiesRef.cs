@@ -24,10 +24,10 @@ public partial class AbilitiesRef : Node
 
 	public AbilityInfo[] allAbliities =
 	[
-		new (AbilityID.buffAttack, 2, "Buff this card attack", 0, BuffAttack),
-		new (AbilityID.buffHealth, 3, "Buff this card health", 0,  BuffHealth),
-		new (AbilityID.drawCreature, 5, "Draw a creature from its deck", 1, DrawCreature),
-		new (AbilityID.drawToken, 4, "Draw a token from its deck", 1, DrawToken),
+		new AbilityInfo(AbilityID.buffAttack, 2, "Buff this card attack", 0, BuffAttack),
+		new AbilityInfo(AbilityID.buffHealth, 3, "Buff this card health", 0,  BuffHealth),
+		new AbilityInfo(AbilityID.drawCreature, 5, "Draw a creature from its deck", 1, DrawCreature),
+		new AbilityInfo(AbilityID.drawToken, 4, "Draw a token from its deck", 1, DrawToken),
 	];
 	private PackedScene iconsScene = GD.Load<PackedScene>("res://Scenes/Card/ability_button.tscn");
 

@@ -1,9 +1,10 @@
 using Godot;
+using Godot.Collections;
 
 public partial class AbilityButton : Control
 {
 	[Export] private Label _manaLabel;
-	[Export] public Godot.Collections.Array<Control> _icons = new();
+	[Export] public Godot.Collections.Array<Control> _icons = new Array<Control>();
 	private enum IconsEnum
 	{
 		buffAttack,

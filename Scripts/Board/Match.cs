@@ -16,9 +16,9 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 		
 		PassTurn();
 		boardRef._passButton.Reset();
-		
-		if(boardRef._cardDetails.IsVisible())
-			boardRef._cardDetails.OpenDetails(null);
+
+		if (boardRef._cardDetails.IsVisible())
+			boardRef._cardDetails.CloseDetails();
 	}
 			
 	private void PassTurn()

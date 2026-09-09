@@ -7,7 +7,7 @@ public partial class CommunicationLabel : Control
 	[Export] private Label _label; 
 	[Export] private Timer _timer;
 
-	private List<string> hintList = new();
+	private List<string> hintList = new List<string>();
 	private bool _busy;
 
 	private bool busy

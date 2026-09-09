@@ -49,9 +49,10 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 		c.GetAdoptedFrom(c.isToken ? boardRef._p1.tokensDeck : boardRef._p1.removedDeck);
 				
 				
-		string hint = (c.body.GetSacrifices() == boardRef.removedCreaturesQueue.Count)
-			? "Select a slot"
-			: $"Sacrifice {c.body.GetSacrifices() - boardRef.removedCreaturesQueue.Count} more";
+		string hint = (c.body.GetSacrifices() == boardRef.removedCreaturesQueue.Count) ? 
+			"Select a slot"
+			: 
+			$"Sacrifice {c.body.GetSacrifices() - boardRef.removedCreaturesQueue.Count} more";
 					
 		boardRef._communicationLabel.NewHint(hint);
 	}

@@ -58,7 +58,7 @@ public partial class CardSpawner : Node
 			if(i == 0)
 				tempCard = GenerateCard($"Lvl {i}", 0, 1, AbilitiesRef.AbilityID.nothing, group);
 			
-			else tempCard = GenerateCard($"Lvl {i}", i, i + 1, (AbilitiesRef.AbilityID)GD.RandRange(1,3), group);
+			else tempCard = GenerateCard($"Lvl {i}", i, i + 1, (AbilitiesRef.AbilityID)GD.RandRange(0,3), group);
 			tempCard.GetAdoptedFrom(d);
 			d.cardArray.Add(tempCard);
 		}

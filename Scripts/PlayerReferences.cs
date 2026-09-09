@@ -75,7 +75,7 @@ public partial class PlayerReferences : Node
 			return;
 		}
 		
-		if (manabar == null) return;
+		//if (manabar == null) return;
 		
 		manabar.IncreaseMaxMana();
 		manabar.Refillmana();

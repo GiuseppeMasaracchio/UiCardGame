@@ -14,7 +14,7 @@ public partial class BoardReferences : Node
     [Export] public CardDetails _cardDetails;
     
     public Card _creatureToSummon;
-    public Dictionary<Card, int> removedCreaturesQueue = new();
+    public Dictionary<Card, int> removedCreaturesQueue = new Dictionary<Card, int>();
     
     private int _aP;
     public int activePlayer
@@ -33,18 +33,18 @@ public partial class BoardReferences : Node
 
     //AdditionalScripts
     public MatchSystem match;
-    public FightingSystem FightingSystem;
+    private FightingSystem FightingSystem;
     public SummonSystem SummonSystem;
-    public AbilitiesSystem abilities;
+    private AbilitiesSystem abilities;
     
     public override void _Ready()
     {
         Mediator.Instance.SetMatch(this);
 
-        match = new(this);
-        FightingSystem = new(this);
-        SummonSystem = new(this);
-        abilities =  new(this);
+        match = new MatchSystem(this);
+        FightingSystem = new FightingSystem(this);
+        SummonSystem = new SummonSystem(this);
+        abilities =  new AbilitiesSystem(this);
         _cardDetails.SetBoardReference(this);
         
         match.Start();

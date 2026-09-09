@@ -39,7 +39,7 @@ public partial class CardDetails : NinePatchRect
 		return _currentCard;
 	}
 
-	private void CloseDetails()
+	public void CloseDetails()
 	{
 		_currentCard.SetScale(Vector2.One);
 		_currentCard.GetAdoptedFrom(_boardSlot);

@@ -17,24 +17,31 @@ public partial class Manabar : Control
 	public void DecreaseMaxMana()
 	{
 		_bars[maxMana].SetVisible(false);
-		if (maxMana >= 0) maxMana--;
+		
+		if (maxMana >= 0) 
+			maxMana--;
+		
+		if(maxMana > currentMana) 
+			currentMana = maxMana;
+		
 		UpdateLabel();
 	}
 
 	public void Refillmana()
 	{
-		foreach (Panel b in _bars)
-			b.SetModulate(Colors.Aqua);
-		currentMana = maxMana;
+		// foreach (Panel b in _bars)
+		// 	b.SetModulate(Colors.Aqua);
+		for(currentMana = 0; currentMana < maxMana; currentMana++)
+			_bars[currentMana].Modulate = Colors.Aqua;
+		
 		UpdateLabel();
 	}
 
 	public void SpendMana(int cost)
 	{
-		for (int i = currentMana; i > cost; i--)
-			_bars[i].SetModulate(Colors.White);
+		for (;currentMana == currentMana - cost; currentMana--)
+			_bars[currentMana].Modulate = Colors.White;
 		
-		currentMana -= cost;
 		UpdateLabel();
 	}
 

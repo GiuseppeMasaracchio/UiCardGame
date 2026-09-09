@@ -13,7 +13,7 @@ public partial class Deck : Control
 	 };
 
 	[Export] public DeckTypes type;
-	public Array<Card> cardArray = new();
+	public Array<Card> cardArray = new Array<Card>();
 
 	// public Deck(DeckTypes _type)
 	// {
