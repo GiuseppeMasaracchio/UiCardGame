@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://goacguytlydx" path="res://Sprites/card-background.png" id="5_w5h2i"]
 [ext_resource type="Texture2D" uid="uid://3x5nt1ig05ax" path="res://Sprites/WhiteSprite.png" id="6_8tisi"]
 [ext_resource type="Texture2D" uid="uid://ddr0r0xx0gris" path="res://Sprites/sword-icon.svg" id="7_5lf16"]
-[ext_resource type="PackedScene" uid="uid://blli84sep25qt" path="res://Scenes/Card/ability_button.tscn" id="7_c26c2"]
 [ext_resource type="Texture2D" uid="uid://dlw5ckfa63isb" path="res://Sprites/shield-icon.svg" id="8_w5408"]
 [ext_resource type="Texture2D" uid="uid://bjagq7qeqxkou" path="res://Sprites/CardHighlight.svg" id="9_itwsp"]
 [ext_resource type="Texture2D" uid="uid://dsrp8csed07aj" path="res://Sprites/CardBack.svg" id="10_uw4vw"]
@@ -160,11 +159,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="AbilityButton" parent="Front/Body/AbilitiesIcons/Container" unique_id=853367929 node_paths=PackedStringArray("_icons") instance=ExtResource("7_c26c2")]
-layout_mode = 2
-mouse_filter = 1
-_icons = [NodePath("Icons/BuffAttack"), null, NodePath("Icons/DrawToken"), NodePath("Icons/DrawCreature")]
 
 [node name="Health" type="Control" parent="Front/Body" unique_id=669027258]
 anchors_preset = 0

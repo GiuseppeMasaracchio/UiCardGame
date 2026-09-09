@@ -9,7 +9,6 @@ public partial class CardStates : Node
 		inHand,
 		onBoard,
 		removed,
-		inDetailsModal,
 	}
 	
 	public StatesEnum CurrentState;

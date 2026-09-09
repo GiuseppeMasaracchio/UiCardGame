@@ -37,7 +37,12 @@ public partial class AbilityButton : Control
 		    && mb.ButtonIndex == MouseButton.Left
 		    && mb.Pressed)
 			
-			Mediator.Instance.OnAbilityIconClick(this);
+			Mediator.Instance.OnAbilityIconClick(currentAbility);
+	}
+
+	public void SetSelectable(bool selectable)
+	{
+		MouseFilter = selectable ? MouseFilterEnum.Stop : MouseFilterEnum.Pass;
 	}
 
 	private void UpdateManaCost(int cost)

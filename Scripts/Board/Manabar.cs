@@ -31,8 +31,9 @@ public partial class Manabar : Control
 
 	public void SpendMana(int cost)
 	{
-		for (int i = 1; i < cost; i++)
-			_bars[^i].SetModulate(Colors.White);
+		for (int i = currentMana; i > cost; i--)
+			_bars[i].SetModulate(Colors.White);
+		
 		currentMana -= cost;
 		UpdateLabel();
 	}

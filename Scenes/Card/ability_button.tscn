@@ -9,24 +9,21 @@
 
 [node name="AbilityButton" type="Control" unique_id=46422434 node_paths=PackedStringArray("_manaLabel", "_icons")]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+anchors_preset = 0
+offset_right = 300.0
+offset_bottom = 300.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
 mouse_filter = 2
 script = ExtResource("1_kpbn1")
 _manaLabel = NodePath("ManaLabel/Label")
 _icons = [NodePath("Icons/BuffAttack"), NodePath("Icons/BuffHealth"), NodePath("Icons/DrawToken"), NodePath("Icons/DrawCreature")]
 
 [node name="Icons" type="Control" parent="." unique_id=1487360271]
+layout_mode = 1
 anchors_preset = 0
-offset_right = 1916.0
-offset_bottom = 1080.0
-grow_horizontal = 2
-grow_vertical = 2
 size_flags_horizontal = 3
-mouse_filter = 2
+mouse_filter = 1
 
 [node name="BuffAttack" type="Control" parent="Icons" unique_id=1256380134]
 visible = false
@@ -36,21 +33,21 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.055, 0.055)
-mouse_filter = 2
+scale = Vector2(0.45, 0.45)
+mouse_filter = 1
 
 [node name="UpArrow" type="TextureRect" parent="Icons/BuffAttack" unique_id=949487623]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 13.0
-offset_top = 10.0
-offset_right = 13.0
-offset_bottom = 10.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 517.0
+offset_bottom = 517.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
+scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_ouaw8")
 stretch_mode = 4
 flip_v = true
@@ -60,15 +57,14 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 25.0
+offset_left = 10.5
 offset_top = 12.0
-offset_right = 25.0
-offset_bottom = 12.0
+offset_right = 607.5
+offset_bottom = 609.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
+scale = Vector2(0.2, 0.2)
 texture = ExtResource("3_xih2a")
-expand_mode = 1
 stretch_mode = 4
 
 [node name="BuffHealth" type="Control" parent="Icons" unique_id=1906744695]
@@ -79,17 +75,18 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.055, 0.055)
-mouse_filter = 2
+scale = Vector2(0.125, 0.125)
+mouse_filter = 1
 
 [node name="UpArrow" type="TextureRect" parent="Icons/BuffHealth" unique_id=1460989368]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = 512.0
+offset_bottom = 512.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
 texture = ExtResource("2_ouaw8")
 stretch_mode = 4
 flip_v = true
@@ -99,14 +96,13 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 131.0
-offset_top = 67.0
-offset_right = 130.99854
-offset_bottom = 67.0
+offset_left = 85.0
+offset_top = 72.0
+offset_right = 682.0
+offset_bottom = 669.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.85, 0.95)
-mouse_filter = 2
+scale = Vector2(0.65, 0.7)
 texture = ExtResource("4_3ubib")
 stretch_mode = 4
 
@@ -116,20 +112,20 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 0.0009765625
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.055, 0.055)
-mouse_filter = 2
+scale = Vector2(0.125, 0.125)
+mouse_filter = 1
 
 [node name="CardDraw" type="TextureRect" parent="Icons/DrawToken" unique_id=680451177]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = 512.0
+offset_bottom = 512.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
 texture = ExtResource("5_yqn53")
 stretch_mode = 4
 
@@ -141,52 +137,47 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.055, 0.055)
-mouse_filter = 2
+scale = Vector2(0.125, 0.125)
+mouse_filter = 1
 
 [node name="CardDraw" type="TextureRect" parent="Icons/DrawCreature" unique_id=2956386]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = 512.0
+offset_bottom = 512.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
 texture = ExtResource("5_yqn53")
 stretch_mode = 4
 
 [node name="ManaLabel" type="Control" parent="." unique_id=1467952844]
-visible = false
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 24.0
-offset_top = 16.0
-offset_right = 24.0
-offset_bottom = 16.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
+anchors_preset = 0
+mouse_filter = 1
 
 [node name="BackgroundCircle" type="TextureRect" parent="ManaLabel" unique_id=1922252250]
 self_modulate = Color(0.68307734, 0.6830774, 0.68307734, 1)
 layout_mode = 0
-offset_left = -4.9999995
-offset_top = 3.2000036
-offset_right = -4.9999995
-offset_bottom = 3.2000036
+offset_left = 21.0
+offset_top = 23.2
+offset_right = 321.0
+offset_bottom = 323.2
 scale = Vector2(0.03, 0.03)
-mouse_filter = 2
 texture = ExtResource("6_kfahg")
 expand_mode = 1
 stretch_mode = 2
 
 [node name="Label" type="Label" parent="ManaLabel" unique_id=1094172589]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 26.0
+offset_top = 19.999998
+offset_right = 326.0
+offset_bottom = 320.0
 scale = Vector2(0.1, 0.1)
+mouse_filter = 1
 theme_override_colors/font_color = Color(0, 0.82461375, 0.8246136, 1)
 theme_override_font_sizes/font_size = 200
 text = "1"
+autowrap_mode = 2

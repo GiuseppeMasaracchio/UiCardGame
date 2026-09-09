@@ -41,7 +41,7 @@ public partial class Mediator : Node2D
 					if(_boardReferences.SummonSystem.IsSummoning())
 						_boardReferences.SummonSystem.SacrificeCreature(c);
 					else 
-					_boardReferences._cardDetails.SetGiantCard(c); 
+					_boardReferences._cardDetails.OpenDetails(c); 
 					break;
 			}
 		}
@@ -65,8 +65,10 @@ public partial class Mediator : Node2D
 			_boardReferences.match.PassButtonPressed();
 		}
 
-		public void OnAbilityIconClick(AbilityButton ab)
+		public void OnAbilityIconClick(AbilitiesRef.AbilityInfo ab)
 		{
+			if(_boardReferences._cardDetails.ActivateAbility(ab))
+				_boardReferences._p1.manabar.SpendMana(ab.manaCost);
 			//_boardReferences.OnAbilityClick(ab);
 		}
 

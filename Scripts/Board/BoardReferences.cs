@@ -45,6 +45,7 @@ public partial class BoardReferences : Node
         FightingSystem = new(this);
         SummonSystem = new(this);
         abilities =  new(this);
+        _cardDetails.SetBoardReference(this);
         
         match.Start();
     }

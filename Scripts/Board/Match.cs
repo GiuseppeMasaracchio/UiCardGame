@@ -13,15 +13,19 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 
 	public void PassButtonPressed()
 	{
+		
 		PassTurn();
 		boardRef._passButton.Reset();
+		
+		if(boardRef._cardDetails.IsVisible())
+			boardRef._cardDetails.OpenDetails(null);
 	}
 			
 	private void PassTurn()
 	{
 		if (boardRef._creatureToSummon != null) return;
 		if (boardRef.activePlayer == 1 && !boardRef.hasP1Drawn) return;
-					
+		
 		if (boardRef.canAttack) boardRef.Fight();
 		else boardRef.canAttack = true;
 
