@@ -34,7 +34,7 @@ public partial class AbilitiesRef : Node
 	public AbilityButton GetAbilityButton(AbilityID _id)
 	{
 		AbilityButton temp = iconsScene.Instantiate<AbilityButton>();
-		temp.currentAbility = allAbliities[(int)_id];
+		temp.currentAbilityInfo = allAbliities[(int)_id];
 		
 		return temp;
 	}

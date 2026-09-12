@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://dkllkriu7a04u" path="res://Scenes/UI/Board/healthbar.tscn" id="4_7ohde"]
 [ext_resource type="PackedScene" uid="uid://nvoqrdqtt5ch" path="res://Scenes/UI/Board/pass_button.tscn" id="5_x1pfr"]
 [ext_resource type="Script" uid="uid://ci6h082sybk0j" path="res://Scripts/UI/Board/CommunicationLabel.cs" id="6_4l5f1"]
-[ext_resource type="PackedScene" uid="uid://q7j2wpc54tky" path="res://Scenes/Card/CardDetails.tscn" id="7_uqm1k"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qlllu"]
 bg_color = Color(0.20990813, 0.20990813, 0.20990801, 1)
@@ -15,7 +14,14 @@ corner_radius_top_right = 500
 corner_radius_bottom_right = 500
 corner_radius_bottom_left = 500
 
-[node name="Board" type="Control" unique_id=1024507734 node_paths=PackedStringArray("_p1", "_p2", "_healthbar", "_passButton", "_communicationLabel", "_cardDetails")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u6c2y"]
+bg_color = Color(0.20990813, 0.20990813, 0.20990801, 1)
+corner_radius_top_left = 200
+corner_radius_top_right = 200
+corner_radius_bottom_right = 200
+corner_radius_bottom_left = 200
+
+[node name="Board" type="Control" unique_id=1024507734 node_paths=PackedStringArray("_p1", "_p2", "_healthbar", "_passButton", "_communicationLabel", "_abilityDetailsLabel")]
 z_index = -5
 custom_minimum_size = Vector2(1920, 1080)
 layout_mode = 3
@@ -29,7 +35,7 @@ _p2 = NodePath("Player2Side")
 _healthbar = NodePath("UI/Healthbar")
 _passButton = NodePath("UI/PassButton")
 _communicationLabel = NodePath("UI/CommunicationLabel")
-_cardDetails = NodePath("CardDetails")
+_abilityDetailsLabel = NodePath("UI/AbilitiesDetailsLabel")
 
 [node name="Player1Side" parent="." unique_id=870676147 instance=ExtResource("1_tnbny")]
 layout_mode = 0
@@ -84,6 +90,30 @@ horizontal_alignment = 1
 
 [node name="Timer" type="Timer" parent="UI/CommunicationLabel" unique_id=403724153]
 
-[node name="CardDetails" parent="." unique_id=297985448 instance=ExtResource("7_uqm1k")]
-visible = false
+[node name="AbilitiesDetailsLabel" type="Control" parent="UI" unique_id=1192579595 node_paths=PackedStringArray("_label", "_timer")]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 20.0
+mouse_filter = 2
+script = ExtResource("6_4l5f1")
+_label = NodePath("Label")
+_timer = NodePath("Timer")
+
+[node name="Label" type="Label" parent="UI/AbilitiesDetailsLabel" unique_id=589419780]
 layout_mode = 1
+anchors_preset = -1
+anchor_top = -15.100003
+anchor_right = 11.275
+anchor_bottom = -6.8800025
+offset_right = 4058.9995
+offset_bottom = 1479.6001
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.1, 0.1)
+theme_override_font_sizes/font_size = 400
+theme_override_styles/normal = SubResource("StyleBoxFlat_u6c2y")
+text = "Prova"
+autowrap_mode = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="Timer" type="Timer" parent="UI/AbilitiesDetailsLabel" unique_id=352649769]

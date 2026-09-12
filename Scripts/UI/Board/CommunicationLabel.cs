@@ -49,4 +49,16 @@ public partial class CommunicationLabel : Control
 		_label.Text = "";
 		busy = false;
 	}
+
+	public async void NewDescription(Card owner, string description)
+	{
+		_label.SetGlobalPosition(owner.GlobalPosition);
+		_label.Text = description;
+		SetVisible(true);
+		
+		await Task.Delay(800);
+		
+		SetVisible(false);
+		_label.Text = "";
+	}
 }

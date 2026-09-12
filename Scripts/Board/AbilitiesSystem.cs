@@ -1,16 +1,21 @@
 using Godot;
-using System;
 
-public partial class AbilitiesSystem (BoardReferences boardRef) : Node
+public partial class AbilitiesSystem(BoardReferences _boardRef) : Node
 {
-	private Card owner;
-	
-	public void ActivateAbility(AbilitiesRef.AbilityInfo ability)
+	public override void _Ready()
 	{
-		if (boardRef._p1.manabar.currentMana < ability.manaCost) return;
+	}
 
-		owner = boardRef._cardDetails.GetGiantCard();
-		if (owner == null) return;
-		ability.Activate(owner, boardRef._p1, boardRef._p2);
+	public bool ActivateAbility(AbilitiesRef.AbilityInfo ability, Card owner)
+	{
+		if (_boardRef._p1.manabar.currentMana < ability.manaCost)
+		{
+			_boardRef._communicationLabel.NewHint("Not enough mana");
+			return false;
+		}
+
+		if (owner == null) return false;
+		ability.Activate(owner, _boardRef._p1, _boardRef._p2);
+		return true;
 	}
 }

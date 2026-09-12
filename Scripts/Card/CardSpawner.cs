@@ -17,8 +17,9 @@ public partial class CardSpawner : Node
 		
 		if (abilityId != AbilitiesRef.AbilityID.nothing)
 		{
-			var icon = Mediator.Instance.GetAbilityButton(abilityId);
-			tempCard.body.SetAbility(icon);
+			var button = Mediator.Instance.GetAbilityButton(abilityId);
+			tempCard.body.SetAbility(button);
+			button.SetOwner(tempCard);
 		}
 		
 		

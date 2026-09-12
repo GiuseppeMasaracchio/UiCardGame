@@ -9,6 +9,7 @@ public partial class Mediator : Node2D
 	private ScenesReferences _scenes = new ScenesReferences();
 	private AbilitiesRef _abilitiesRef = new AbilitiesRef();
 	private CardSpawner _cardSpawner = new CardSpawner();
+    private AbilitiesSystem AbilitiesSystem;
 
 
 	// Called when the node enters the scene tree for the first time.
@@ -40,8 +41,6 @@ public partial class Mediator : Node2D
 				 case CardStates.StatesEnum.onBoard:
 					if(_boardReferences.SummonSystem.IsSummoning())
 						_boardReferences.SummonSystem.SacrificeCreature(c);
-					else 
-					_boardReferences._cardDetails.OpenDetails(c); 
 					break;
 			}
 		}
@@ -65,21 +64,16 @@ public partial class Mediator : Node2D
 			_boardReferences.match.PassButtonPressed();
 		}
 
-		public void OnAbilityIconClick(AbilitiesRef.AbilityInfo ab)
+		public void OnAbilityIconClick(AbilitiesRef.AbilityInfo ab, Card owner)
 		{
-			if(_boardReferences._cardDetails.ActivateAbility(ab))
+			if(AbilitiesSystem.ActivateAbility(ab,  owner))
 				_boardReferences._p1.manabar.SpendMana(ab.manaCost);
-			//_boardReferences.OnAbilityClick(ab);
 		}
 
-		public void OnAbilityHovered(string abilityDescription)
+		public void OnAbilityHovered(Card owner, string abilityDescription)
 		{
-			_boardReferences._cardDetails.SetAbilityDescription(abilityDescription);
-		}
-
-		public void OnAbilityHoverStopped()
-		{
-			_boardReferences._cardDetails.ResetText();
+			 _boardReferences._abilityDetailsLabel.NewDescription(owner,  abilityDescription);
+			// AbilitiesSystem.SetAbilityDescription(abilityDescription);
 		}
 		
 	#endregion
@@ -96,7 +90,7 @@ public partial class Mediator : Node2D
 	{
 		_cardSpawner.GenerateTokensDeck(d, group);
 	}
-
+	
 	public AbilityButton GetAbilityButton(AbilitiesRef.AbilityID id)
 	{
 		return _abilitiesRef.GetAbilityButton(id);
@@ -115,6 +109,7 @@ public partial class Mediator : Node2D
 	public void SetMatch(BoardReferences boardRef)
 	{
 		_boardReferences = boardRef;
+		AbilitiesSystem = new AbilitiesSystem(boardRef);
 	}
 
 	public void EndMatch(string winner)

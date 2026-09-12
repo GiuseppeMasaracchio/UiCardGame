@@ -5,6 +5,9 @@ public partial class AbilityButton : Control
 {
 	[Export] private Label _manaLabel;
 	[Export] public Godot.Collections.Array<Control> _icons = new Array<Control>();
+	
+	private Card _owner;
+	
 	private enum IconsEnum
 	{
 		buffAttack,
@@ -14,7 +17,7 @@ public partial class AbilityButton : Control
 	};
 
 	private AbilitiesRef.AbilityInfo _cA;
-	public AbilitiesRef.AbilityInfo currentAbility
+	public AbilitiesRef.AbilityInfo currentAbilityInfo
 	{
 		get => _cA;
 		set
@@ -28,8 +31,7 @@ public partial class AbilityButton : Control
 
 	public override void _Ready()
 	{
-		MouseEntered += () => Mediator.Instance.OnAbilityHovered(currentAbility.descritpion);
-		MouseExited += () => Mediator.Instance.OnAbilityHoverStopped();
+		MouseEntered += () => Mediator.Instance.OnAbilityHovered(_owner, currentAbilityInfo.descritpion);
 	}
 
 	public override void _GuiInput(InputEvent @event)
@@ -38,9 +40,13 @@ public partial class AbilityButton : Control
 		    && mb.ButtonIndex == MouseButton.Left
 		    && mb.Pressed)
 			
-			Mediator.Instance.OnAbilityIconClick(currentAbility);
+			Mediator.Instance.OnAbilityIconClick(currentAbilityInfo, _owner);
 	}
 
+	public void SetOwner(Card owner)
+	{
+		_owner = owner;
+	}
 	public void SetSelectable(bool selectable)
 	{
 		MouseFilter = selectable ? MouseFilterEnum.Stop : MouseFilterEnum.Pass;

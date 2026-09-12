@@ -9,12 +9,11 @@ public partial class BoardReferences : Node
     [ExportGroup("UI")] 
     [Export] public Healthbar _healthbar;
     [Export] public PassButton _passButton;
-    [Export] public CommunicationLabel _communicationLabel;
+    [Export] public CommunicationLabel _communicationLabel, _abilityDetailsLabel;
 
-    [Export] public CardDetails _cardDetails;
     
     public Card _creatureToSummon;
-    public Dictionary<Card, int> removedCreaturesQueue = new Dictionary<Card, int>();
+    public Dictionary<Card, int> removedCreaturesQueue = new();
     
     private int _aP;
     public int activePlayer
@@ -45,7 +44,6 @@ public partial class BoardReferences : Node
         FightingSystem = new FightingSystem(this);
         SummonSystem = new SummonSystem(this);
         abilities =  new AbilitiesSystem(this);
-        _cardDetails.SetBoardReference(this);
         
         match.Start();
     }

@@ -10,6 +10,7 @@ public partial class CardBody : Node
 	private Vector2I startingStats;
 	public Vector2I currentStats;
 	public int sacrificesNeeded;
+	public AbilityButton currentAbility;
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -26,6 +27,7 @@ public partial class CardBody : Node
 	
 	public void SetAbility(AbilityButton button)
 	{
+		currentAbility = button;
 		_abilitiesContainer.AddChild(button);
 	}
 	

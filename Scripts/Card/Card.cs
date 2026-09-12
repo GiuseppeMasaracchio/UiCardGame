@@ -33,15 +33,24 @@ public partial class Card : Control
 	private void SetState(CardStates.StatesEnum newState)
 	{
 		state.Update(newState);
-		
-		if (newState is CardStates.StatesEnum.removed 
-		    or CardStates.StatesEnum.inDeck)
-			MouseFilter = MouseFilterEnum.Pass;
+
+		switch (newState)
+		{
+			case CardStates.StatesEnum.removed
+				or CardStates.StatesEnum.inDeck:
+				MouseFilter = MouseFilterEnum.Pass;
+				body.currentAbility?.SetSelectable(false);
+				break;
 			
+			case CardStates.StatesEnum.inHand:
+				MouseFilter = MouseFilterEnum.Stop;
+				break;
 			
-		if(newState is CardStates.StatesEnum.inHand 
-		   or CardStates.StatesEnum.onBoard)
-			MouseFilter = MouseFilterEnum.Stop;
+			case CardStates.StatesEnum.onBoard:
+				MouseFilter = MouseFilterEnum.Stop;
+				body.currentAbility?.SetSelectable(true);
+				break;
+		}
 	}
 	
 	public CardStates.StatesEnum GetState()
