@@ -15,7 +15,8 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 	{
 		
 		PassTurn();
-		boardRef._passButton.Reset();
+		if(!boardRef.hasP1Drawn)
+			boardRef._passButton.Reset();
 	}
 			
 	private void PassTurn()

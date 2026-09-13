@@ -72,8 +72,12 @@ public partial class Mediator : Node2D
 
 		public void OnAbilityHovered(Card owner, string abilityDescription)
 		{
-			 _boardReferences._abilityDetailsLabel.NewDescription(owner,  abilityDescription);
-			// AbilitiesSystem.SetAbilityDescription(abilityDescription);
+			 _boardReferences._abilityDetailsLabel.ShowDescription(owner,  abilityDescription);
+		}
+
+		public void OnAbilityUnhovered()
+		{
+			_boardReferences._abilityDetailsLabel.HideDescription();
 		}
 		
 	#endregion

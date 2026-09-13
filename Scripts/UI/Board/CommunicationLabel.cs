@@ -50,14 +50,23 @@ public partial class CommunicationLabel : Control
 		busy = false;
 	}
 
-	public async void NewDescription(Card owner, string description)
+	private Vector2 offset = Vector2.Down * 50; 
+	public void ShowDescription(Card owner, string description)
 	{
-		_label.SetGlobalPosition(owner.GlobalPosition);
+		var position = owner.body._abilitiesContainer.GetGlobalPosition() - offset;
 		_label.Text = description;
+		position += Vector2.Left * Mathf.CeilToInt(_label.Size.Length() / 20);
+		_label.CallDeferred(MethodName._SetGlobalPosition, position);
 		SetVisible(true);
+	}
+
+	private void ChangePosition(Vector2 position)
+	{
 		
-		await Task.Delay(800);
-		
+	}
+
+	public void HideDescription()
+	{
 		SetVisible(false);
 		_label.Text = "";
 	}

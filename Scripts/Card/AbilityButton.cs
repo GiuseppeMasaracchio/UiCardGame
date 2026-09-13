@@ -32,6 +32,7 @@ public partial class AbilityButton : Control
 	public override void _Ready()
 	{
 		MouseEntered += () => Mediator.Instance.OnAbilityHovered(_owner, currentAbilityInfo.descritpion);
+		MouseExited += () => Mediator.Instance.OnAbilityUnhovered();
 	}
 
 	public override void _GuiInput(InputEvent @event)
