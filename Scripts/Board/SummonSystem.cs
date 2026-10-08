@@ -34,6 +34,7 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 				
 		boardRef._creatureToSummon.Highlighted(false);
 		boardRef._creatureToSummon.GetAdoptedFrom(s);
+		boardRef._creatureToSummon.lastBoardIndex = s.GetIndex();
 				
 		boardRef._creatureToSummon = null;
 		boardRef.removedCreaturesQueue.Clear();
@@ -42,9 +43,8 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 	public void SacrificeCreature(Card c)
 	{
 		if (!boardRef.hasP1Drawn) return;
-		//Serve un modo per non far sacrificare più carte denecessario
-				
-		boardRef.removedCreaturesQueue.Add(c, c.GetParent().GetIndex());
+		
+		boardRef.removedCreaturesQueue.Add(c);
 		//se è un token rimettilo nel mazzo
 		c.GetAdoptedFrom(c.isToken ? boardRef._p1.tokensDeck : boardRef._p1.removedDeck);
 				
@@ -63,10 +63,10 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 				
 		boardRef._creatureToSummon.Highlighted(false);
 
-		foreach (var kvp in boardRef.removedCreaturesQueue)
+		foreach (Card c in boardRef.removedCreaturesQueue)
 		{
-			if(kvp.Key.isToken) kvp.Key.ShowBack(false);
-			kvp.Key.GetAdoptedFrom(boardRef._p1.slotsContainer.GetChild(kvp.Value));
+			if(c.isToken) c.ShowBack(false);
+			c.GetAdoptedFrom(boardRef._p1.slotsContainer.GetChild(c.lastBoardIndex));
 		}
 				
 		boardRef._creatureToSummon = null;

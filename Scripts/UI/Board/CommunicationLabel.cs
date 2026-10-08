@@ -53,18 +53,20 @@ public partial class CommunicationLabel : Control
 	private Vector2 offset = Vector2.Down * 50; 
 	public void ShowDescription(Card owner, string description)
 	{
-		var position = owner.body._abilitiesContainer.GetGlobalPosition() - offset;
+		var position = owner.body._abilitiesContainer.GetGlobalPosition() - offset; 
+		
+		
 		_label.Text = description;
-		position += Vector2.Left * Mathf.CeilToInt(_label.Size.Length() / 20);
+		CallDeferred(MethodName.UpdatePosition, position);
 		_label.CallDeferred(MethodName._SetGlobalPosition, position);
 		SetVisible(true);
 	}
 
-	private void ChangePosition(Vector2 position)
+	private void UpdatePosition(Vector2 position)
 	{
-		
+		position += Vector2.Right * Mathf.CeilToInt(_label.Size.Length());
 	}
-
+	
 	public void HideDescription()
 	{
 		SetVisible(false);

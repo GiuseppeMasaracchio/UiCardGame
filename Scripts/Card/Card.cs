@@ -13,6 +13,7 @@ public partial class Card : Control
 	
 	
 	public bool isToken = false;
+	public int lastBoardIndex = -1;
 
 	public override void _GuiInput(InputEvent @event)
 	{

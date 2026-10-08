@@ -13,7 +13,7 @@ public partial class BoardReferences : Node
 
     
     public Card _creatureToSummon;
-    public Dictionary<Card, int> removedCreaturesQueue = new();
+    public System.Collections.Generic.List<Card> removedCreaturesQueue = new();
     
     private int _aP;
     public int activePlayer
