@@ -5,9 +5,7 @@ public partial class EmptySlot : Panel
 {
 	public override void _Ready()
 	{
-		ChildEnteredTree += (Node n) => ((SlotsContainer)GetParent()).UpdateSlots(GetIndex(), n as Card);
-		
-		ChildExitingTree += (Node n) => ((SlotsContainer)GetParent()).UpdateSlots(GetIndex(), this);
+		ChildEnteredTree += (Node n) => ((SlotsContainer)GetParent()).OnCreatureSummon();
 	}
 	
 	public override void _GuiInput(InputEvent @event)

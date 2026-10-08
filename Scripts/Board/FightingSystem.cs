@@ -3,23 +3,23 @@ using Godot.Collections;
 
 public partial class FightingSystem (BoardReferences boardRef) : Node
 {
-	private Array<Node> attackers, defenders;
+	private Node attacker, defender;
 
 	public void P1Attacks()
 	{
-		attackers = boardRef._p1.slotsContainer.GetSlots();
-		defenders =  boardRef._p2.slotsContainer.GetSlots();
-
-		for (int i = 0; i < attackers.Count - 1; i++)
+		for (int i = 0; i < 4; i++)
 		{
-			if (attackers[i] is not Card a) continue;
+			attacker = boardRef._p1.slotsContainer.GetCreatureAt(i);
+			defender = boardRef._p2.slotsContainer.GetCreatureAt(i);
 
-			if (defenders[i] is not Card d)
+			if (attacker is not Card a) continue;
+
+			if (defender is not Card d)
 			{
 				boardRef._healthbar.DamageP2(a.body.GetAttack());
 				continue;
 			}
-			
+
 			int newHp = d.body.GetHealth() - a.body.GetAttack();
 			if (newHp <= 0)
 			{
@@ -32,14 +32,14 @@ public partial class FightingSystem (BoardReferences boardRef) : Node
 
 	public void P2Attacks()
 	{
-		attackers = boardRef._p2.slotsContainer.GetSlots();
-		defenders = boardRef._p1.slotsContainer.GetSlots();
-
-		for (int i = 0; i < attackers.Count - 1; i++)
+		for (int i = 0; i < 4; i++)
 		{
-			if (attackers[i] is not Card a) continue;
+			attacker = boardRef._p2.slotsContainer.GetCreatureAt(i);
+			defender = boardRef._p1.slotsContainer.GetCreatureAt(i);
+			
+			if (attacker is not Card a) continue;
 
-			if (defenders[i] is not Card d)
+			if (defender is not Card d)
 			{
 				boardRef._healthbar.DamageP1(a.body.GetAttack());
 				continue;
