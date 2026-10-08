@@ -1,57 +1,57 @@
 using Godot;
+using Godot.Collections;
 
 public partial class FightingSystem (BoardReferences boardRef) : Node
 {
-	private Card attacker, defender;
-	public void Player1Fights()
-	{
-		for (int i = 0; i < 4; i++)
-		{
-			attacker = boardRef._p1.slotsContainer.GetCardAtIndex(i);
-			if (attacker == null) 
-				continue;
-						
-			defender = boardRef._p2.slotsContainer.GetCardAtIndex(i);
-			if(defender == null)
-			{
-				boardRef._healthbar.DamagePlayer2(attacker.body.GetAttack());
-				continue;
-			}
+	private Array<Node> attackers, defenders;
 
-			var newHealth = defender.body.GetHealth() - attacker.body.GetAttack();
-			if (newHealth <= 0)
+	public void P1Attacks()
+	{
+		attackers = boardRef._p1.slotsContainer.GetSlots();
+		defenders =  boardRef._p2.slotsContainer.GetSlots();
+
+		for (int i = 0; i < attackers.Count - 1; i++)
+		{
+			if (attackers[i] is not Card a) continue;
+
+			if (defenders[i] is not Card d)
 			{
-				defender.GetAdoptedFrom(boardRef._p2.removedDeck);
+				boardRef._healthbar.DamageP2(a.body.GetAttack());
 				continue;
 			}
-						
-			defender.body.SetStats(defender.body.GetAttack(), newHealth);
+			
+			int newHp = d.body.GetHealth() - a.body.GetAttack();
+			if (newHp <= 0)
+			{
+				d.GetAdoptedFrom(boardRef._p2.removedDeck);
+			}
+			else
+				d.body.SetStats(d.body.GetAttack(), newHp);
 		}
 	}
 
-	public void Player2Fights()
+	public void P2Attacks()
 	{
-		for (int i = 0; i < 4; i++)
+		attackers = boardRef._p2.slotsContainer.GetSlots();
+		defenders = boardRef._p1.slotsContainer.GetSlots();
+
+		for (int i = 0; i < attackers.Count - 1; i++)
 		{
-			attacker = boardRef._p2.slotsContainer.GetCardAtIndex(i);
-			if (attacker == null) 
-				continue;
-					
-			defender = boardRef._p1.slotsContainer.GetCardAtIndex(i);
-			if (defender == null)
+			if (attackers[i] is not Card a) continue;
+
+			if (defenders[i] is not Card d)
 			{
-				boardRef._healthbar.DamagePlayer1(attacker.body.GetAttack());
+				boardRef._healthbar.DamageP1(a.body.GetAttack());
 				continue;
 			}
 
-			int newHealth = defender.body.GetHealth() - attacker.body.GetAttack();
-			if (newHealth <= 0)
+			int newHp = d.body.GetHealth() - a.body.GetAttack();
+			if (newHp <= 0)
 			{
-				defender.GetAdoptedFrom(boardRef._p1.removedDeck);
-				continue;
+				d.GetAdoptedFrom(boardRef._p1.removedDeck);
 			}
-					
-			defender.body.SetStats(defender.body.GetAttack(), newHealth);
+			else
+				d.body.SetStats(d.body.GetAttack(), newHp);
 		}
 	}
 }

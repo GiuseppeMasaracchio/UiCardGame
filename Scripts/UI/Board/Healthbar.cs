@@ -23,7 +23,7 @@ public partial class Healthbar : Control
 		};
 	}
 
-	public void DamagePlayer1(int dmg)
+	public void DamageP1(int dmg)
 	{
 		int target = Mathf.Min(_p1Hp.GetChildCount(), dmg);
 		
@@ -31,7 +31,7 @@ public partial class Healthbar : Control
 			_p1Hp.GetChild(i).Reparent(_p2Hp);
 	}
 
-	public void DamagePlayer2(int dmg)
+	public void DamageP2(int dmg)
 	{
 		int target = Mathf.Min(_p2Hp.GetChildCount(), dmg);
 		

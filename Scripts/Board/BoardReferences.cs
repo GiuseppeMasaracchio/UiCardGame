@@ -66,10 +66,10 @@ public partial class BoardReferences : Node
     public void Fight()
     {
         if (activePlayer == 1) { 
-            FightingSystem.Player1Fights();
+            FightingSystem.P1Attacks();
             return; 
         }
-        FightingSystem.Player2Fights();
+        FightingSystem.P2Attacks();
     }
     
 }
