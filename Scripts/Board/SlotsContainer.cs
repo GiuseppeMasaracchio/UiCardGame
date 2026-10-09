@@ -1,5 +1,4 @@
 using Godot;
-using System.Collections.Generic;
 using Godot.Collections;
 
 public partial class SlotsContainer : BoxContainer
@@ -68,5 +67,12 @@ public partial class SlotsContainer : BoxContainer
 	public Card GetCreatureAt(int index)
 	{
 		return slots[index].GetChildOrNull<Card>(0);
+	}
+
+	public void MoveCreatureTo(Card creature, int idx)
+	{
+		if (slots[idx].GetChildCount() > 0) return;
+		
+		creature.GetAdoptedFrom(slots[idx]);
 	}
 }

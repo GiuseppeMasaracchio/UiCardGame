@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bnukoakegahi8"]
+
+[ext_resource type="Texture2D" uid="uid://bjagq7qeqxkou" path="res://Sprites/CardHighlight.svg" id="1_kiabb"]
+
+[node name="HighlightFrame" type="NinePatchRect" unique_id=585423082]
+visible = false
+self_modulate = Color(1, 1, 0, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+texture = ExtResource("1_kiabb")
+region_rect = Rect2(0, 0, 95, 85)
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+metadata/_edit_use_anchors_ = true

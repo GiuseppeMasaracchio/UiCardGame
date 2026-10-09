@@ -6,16 +6,18 @@ public partial class Mediator : Node2D
 	
 	private BoardReferences _boardReferences;
 	
-	private ScenesReferences _scenes = new ScenesReferences();
-	private AbilitiesRef _abilitiesRef = new AbilitiesRef();
-	private CardSpawner _cardSpawner = new CardSpawner();
-    private AbilitiesSystem AbilitiesSystem;
+	private ScenesReferences _scenes = new();
+	private AbilitiesRef _abilitiesRef = new();
+	private CardSpawner _cardSpawner = new();
 
+	private NinePatchRect _highlightFrame;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		Instance = this;
+		_highlightFrame = GD.Load<PackedScene>("res://Scenes/highlight_frame.tscn").Instantiate<NinePatchRect>();
+		AddChild(_highlightFrame);
 	}
 	
 	public override void _Input(InputEvent @event)
@@ -66,9 +68,11 @@ public partial class Mediator : Node2D
 
 		public void OnAbilityIconClick(AbilitiesRef.AbilityInfo ab, Card owner)
 		{
-			if(AbilitiesSystem.ActivateAbility(ab,  owner))
+			if(ActivateAbility(ab,  owner))
 				_boardReferences._p1.manabar.SpendMana(ab.manaCost);
 		}
+		
+		
 
 		public void OnAbilityHovered(Card owner, string abilityDescription)
 		{
@@ -105,6 +109,37 @@ public partial class Mediator : Node2D
 		return _abilitiesRef.allAbliities[(int)id];
 	}
 	
+	private bool ActivateAbility(AbilitiesRef.AbilityInfo ability, Card owner)
+	{
+		if (owner == null) return false;
+		if (owner.GetState() == CardStates.StatesEnum.inHand) return false;
+		
+		if (_boardReferences._p1.manabar.currentMana < ability.manaCost)
+		{
+			_boardReferences._communicationLabel.NewHint("Not enough mana");
+			return false;
+		}
+
+		ability.Activate(owner, _boardReferences._p1, _boardReferences._p2);
+		return true;
+	}
+
+	public void StartHighlighting(Control node)
+	{
+		_highlightFrame.SetPosition(Vector2.Zero);
+		_highlightFrame.Reparent(node, false);
+		_highlightFrame.SetSize(node.Size);
+		_highlightFrame.SetVisible(true);
+	}
+
+	public void StopHightlighting(Control node)
+	{
+		if (_highlightFrame.GetParent() != node) return;
+		
+		_highlightFrame.SetVisible(false);
+		_highlightFrame.Reparent(this);
+	}
+	
 	public void NewScene(ScenesReferences.ScenesID newId)
 	{
 		_scenes.ChangeScene(newId);
@@ -113,7 +148,6 @@ public partial class Mediator : Node2D
 	public void SetMatch(BoardReferences boardRef)
 	{
 		_boardReferences = boardRef;
-		AbilitiesSystem = new AbilitiesSystem(boardRef);
 	}
 
 	public void EndMatch(string winner)

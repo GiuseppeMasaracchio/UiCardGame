@@ -24,7 +24,8 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 					
 		boardRef._communicationLabel.NewHint(hint);
 				
-		c.Highlighted(true);
+		Mediator.Instance.StartHighlighting(c);
+		//c.Highlighted(true);
 		boardRef._creatureToSummon = c;
 	}
 	public void SetSlot(EmptySlot s)
@@ -32,7 +33,8 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 		if (boardRef._creatureToSummon == null) return;
 		if (boardRef._creatureToSummon.body.GetSacrifices() != boardRef.removedCreaturesQueue.Count) return;
 				
-		boardRef._creatureToSummon.Highlighted(false);
+		Mediator.Instance.StopHightlighting(boardRef._creatureToSummon);
+		//boardRef._creatureToSummon.Highlighted(false);
 		boardRef._creatureToSummon.GetAdoptedFrom(s);
 		boardRef._creatureToSummon.lastBoardIndex = s.GetIndex();
 				
@@ -61,7 +63,8 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 	{
 		if (boardRef._creatureToSummon == null) return;
 				
-		boardRef._creatureToSummon.Highlighted(false);
+		Mediator.Instance.StopHightlighting(boardRef._creatureToSummon);
+		//boardRef._creatureToSummon.Highlighted(false);
 
 		foreach (Card c in boardRef.removedCreaturesQueue)
 		{

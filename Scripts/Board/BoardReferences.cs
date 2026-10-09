@@ -34,7 +34,6 @@ public partial class BoardReferences : Node
     public MatchSystem match;
     private FightingSystem FightingSystem;
     public SummonSystem SummonSystem;
-    private AbilitiesSystem abilities;
     
     public override void _Ready()
     {
@@ -43,7 +42,6 @@ public partial class BoardReferences : Node
         match = new MatchSystem(this);
         FightingSystem = new FightingSystem(this);
         SummonSystem = new SummonSystem(this);
-        abilities =  new AbilitiesSystem(this);
         
         match.Start();
     }

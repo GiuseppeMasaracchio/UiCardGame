@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://q7j2wpc54tky"]
 
 [ext_resource type="Texture2D" uid="uid://3x5nt1ig05ax" path="res://Sprites/WhiteSprite.png" id="1_cs1jj"]
-[ext_resource type="Script" uid="uid://8o34epr4cbgx" path="res://Scripts/Board/CardDetails.cs" id="2_pswvn"]
+[ext_resource type="PackedScene" uid="uid://2xhmi85i226w" path="res://Scenes/Card/card.tscn" id="2_cs1jj"]
 
-[node name="CardDetails" type="NinePatchRect" unique_id=1308428751 node_paths=PackedStringArray("_cardPos", "_abilityDetailLabel", "_closeButton")]
+[node name="CardLayoutTutorial" type="NinePatchRect" unique_id=1308428751]
 self_modulate = Color(0, 0, 0, 0.5176471)
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,17 +11,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_cs1jj")
-script = ExtResource("2_pswvn")
-_cardPos = NodePath("CardPosition")
-_abilityDetailLabel = NodePath("LabelContainer/Control/Label")
-_closeButton = NodePath("CloseButton")
 
-[node name="CardPosition" type="Control" parent="." unique_id=1998997853]
-anchors_preset = 0
-offset_left = 96.0
-offset_top = 84.0
-offset_right = 136.0
-offset_bottom = 124.0
+[node name="Card" parent="." unique_id=1926004840 instance=ExtResource("2_cs1jj")]
+layout_mode = 1
+anchor_left = 0.0109375
+anchor_top = 0.023148147
+anchor_right = 0.07864583
+anchor_bottom = 0.18981482
+scale = Vector2(6.2616434, 5.7275257)
 
 [node name="LabelContainer" type="VBoxContainer" parent="." unique_id=907886536]
 custom_minimum_size = Vector2(900, 1080)
@@ -30,8 +27,7 @@ anchors_preset = 11
 anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -1120.0
-offset_right = -220.0
+offset_left = -900.0
 grow_horizontal = 0
 grow_vertical = 2
 theme_override_constants/separation = 270
@@ -52,11 +48,11 @@ theme_override_font_sizes/font_size = 1000
 text = "Select an ability
 "
 
-[node name="CloseButton" type="Button" parent="." unique_id=274109183]
+[node name="SkipButton" type="Button" parent="." unique_id=274109183]
 layout_mode = 0
-offset_left = 854.0
+offset_left = 858.0
 offset_top = 935.0
-offset_right = 1121.0
+offset_right = 1108.0
 offset_bottom = 1080.0
 theme_override_font_sizes/font_size = 100
-text = "Close"
+text = "Skip"
