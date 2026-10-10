@@ -35,6 +35,16 @@ public partial class BoardReferences : Node
     private FightingSystem FightingSystem;
     public SummonSystem SummonSystem;
     
+    //Provvisorio
+    public override void _Input(InputEvent @event)
+    {
+        if(Input.IsActionJustPressed("Esc")) GetTree().Quit();
+        if(Input.IsActionJustPressed("Right Click"))
+        {
+            SummonSystem.Cancel();
+        }	
+    }
+    
     public override void _Ready()
     {
         Mediator.Instance.SetMatch(this);

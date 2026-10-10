@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bfcc2wfypthw2"]
 
-[ext_resource type="PackedScene" uid="uid://q7j2wpc54tky" path="res://Scenes/Card/CardDetails.tscn" id="1_0a2ij"]
+[ext_resource type="PackedScene" uid="uid://q7j2wpc54tky" path="res://Scenes/Tutorial.tscn" id="1_0a2ij"]
 [ext_resource type="Script" uid="uid://dpw38rtbrm2k4" path="res://Scripts/DeckBuilder.cs" id="1_a0mbk"]
 
 [node name="DeckBuilder" type="Control" unique_id=920641343 node_paths=PackedStringArray("nameEdit", "confirmButton", "attackBuff", "attackNerf", "healthBuff", "healthNerf")]

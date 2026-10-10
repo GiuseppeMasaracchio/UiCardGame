@@ -45,6 +45,7 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 		boardRef._p1.StartTurn();
 		boardRef.hasP1Drawn = false;
 		boardRef._communicationLabel.NewHint("Select a deck to draw");
+		Mediator.Instance.StartHighlighting(boardRef._p1.creaturesDeck);
 		boardRef._passButton.Reset();
 	}
 

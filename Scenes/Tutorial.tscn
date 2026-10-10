@@ -1,0 +1,287 @@
+[gd_scene format=3 uid="uid://q7j2wpc54tky"]
+
+[ext_resource type="Texture2D" uid="uid://3x5nt1ig05ax" path="res://Sprites/WhiteSprite.png" id="1_cs1jj"]
+[ext_resource type="PackedScene" uid="uid://2xhmi85i226w" path="res://Scenes/Card/card.tscn" id="2_cs1jj"]
+[ext_resource type="PackedScene" uid="uid://bnukoakegahi8" path="res://Scenes/highlight_frame.tscn" id="3_uo1fs"]
+
+[sub_resource type="Animation" id="Animation_x7a1n"]
+resource_name = "CardAbility"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HighlightFrame:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HighlightFrame:size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(850, 1075), Vector2(400.00195, 385), Vector2(400.00195, 385)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HighlightFrame:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(223, 660.015), Vector2(223, 660.015)]
+}
+
+[sub_resource type="Animation" id="Animation_uo1fs"]
+resource_name = "CardAttack"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HighlightFrame:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HighlightFrame:size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(850, 1075), Vector2(200, 400), Vector2(200, 400)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HighlightFrame:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(16, 660), Vector2(16, 660)]
+}
+
+[sub_resource type="Animation" id="Animation_3j26a"]
+resource_name = "CardHealth"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HighlightFrame:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HighlightFrame:size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(850, 1075), Vector2(200, 400)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HighlightFrame:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(637, 653)]
+}
+
+[sub_resource type="Animation" id="Animation_7bloo"]
+resource_name = "CardSacrifices"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HighlightFrame:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HighlightFrame:size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(850, 1075), Vector2(200, 100), Vector2(200, 100)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HighlightFrame:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(635, 140), Vector2(635, 140)]
+}
+
+[sub_resource type="Animation" id="Animation_rlm2d"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HighlightFrame:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HighlightFrame:size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(850, 1075)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HighlightFrame:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3j26a"]
+_data = {
+&"CardAbility": SubResource("Animation_x7a1n"),
+&"CardAttack": SubResource("Animation_uo1fs"),
+&"CardHealth": SubResource("Animation_3j26a"),
+&"CardSacrifices": SubResource("Animation_7bloo"),
+&"RESET": SubResource("Animation_rlm2d")
+}
+
+[node name="Tutorial" type="NinePatchRect" unique_id=1308428751]
+self_modulate = Color(0, 0, 0, 0.5176471)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_cs1jj")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1470988905]
+libraries/ = SubResource("AnimationLibrary_3j26a")
+
+[node name="Card" parent="." unique_id=1926004840 instance=ExtResource("2_cs1jj")]
+layout_mode = 1
+anchor_left = 0.0109375
+anchor_top = 0.023148147
+anchor_right = 0.07864583
+anchor_bottom = 0.18981482
+scale = Vector2(6.2616434, 5.7275257)
+
+[node name="LabelContainer" type="VBoxContainer" parent="." unique_id=907886536]
+custom_minimum_size = Vector2(900, 1080)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -900.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/separation = 270
+alignment = 1
+
+[node name="Control" type="Control" parent="LabelContainer" unique_id=534085604]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="LabelContainer/Control" unique_id=950617902]
+layout_mode = 0
+offset_left = 32.999996
+offset_top = -108.000015
+offset_right = 2804.0
+offset_bottom = 2619.0
+scale = Vector2(0.1, 0.1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 1000
+text = "Select an ability
+"
+
+[node name="SkipButton" type="Button" parent="." unique_id=274109183]
+layout_mode = 0
+offset_left = 858.0
+offset_top = 935.0
+offset_right = 1108.0
+offset_bottom = 1080.0
+theme_override_font_sizes/font_size = 100
+text = "Skip"
+
+[node name="HighlightFrame" parent="." unique_id=585423082 instance=ExtResource("3_uo1fs")]
+visible = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.77760416
+anchor_top = 0.8611111
+anchor_right = 1.7776042
+anchor_bottom = 1.8611112
+offset_left = -1493.0
+offset_top = -930.0
+offset_right = -2563.0
+offset_bottom = -935.0

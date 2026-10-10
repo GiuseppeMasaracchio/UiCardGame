@@ -20,15 +20,7 @@ public partial class Mediator : Node2D
 		AddChild(_highlightFrame);
 	}
 	
-	public override void _Input(InputEvent @event)
-	{
-		//Provvisorio
-		if(Input.IsActionJustPressed("Esc")) GetTree().Quit();
-		if(Input.IsActionJustPressed("Right Click"))
-		{
-			_boardReferences.SummonSystem.Cancel();
-		}	
-	}
+	
 	#region Buttons Methods
 		public void OnCardClick(Card c)
 		{
@@ -128,7 +120,7 @@ public partial class Mediator : Node2D
 	{
 		_highlightFrame.SetPosition(Vector2.Zero);
 		_highlightFrame.Reparent(node, false);
-		_highlightFrame.SetSize(node.Size);
+		_highlightFrame.SetSize(node.GetRect().Size);
 		_highlightFrame.SetVisible(true);
 	}
 
