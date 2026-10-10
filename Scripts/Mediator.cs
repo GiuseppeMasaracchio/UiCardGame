@@ -120,7 +120,14 @@ public partial class Mediator : Node2D
 	{
 		_highlightFrame.SetPosition(Vector2.Zero);
 		_highlightFrame.Reparent(node, false);
-		_highlightFrame.SetSize(node.GetRect().Size);
+		Vector2 newSize = node.Size;
+		if (node.GetChildCount() > 0)
+		{
+			foreach (Node n in node.GetChildren())
+				newSize += ((Control)n).GetSize();
+		}
+		
+		_highlightFrame.SetSize(newSize);
 		_highlightFrame.SetVisible(true);
 	}
 

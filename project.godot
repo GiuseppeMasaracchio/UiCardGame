@@ -34,7 +34,8 @@ project/assembly_name="TestCardGame"
 
 folder_colors={
 "res://Scenes/": "red",
-"res://Scripts/": "green"
+"res://Scripts/": "green",
+"res://Texts/": "purple"
 }
 
 [global_group]

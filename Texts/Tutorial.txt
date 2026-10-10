@@ -1,0 +1,4 @@
+This is the number of sacrifices needed to summon this creature.
+This is the attack of the creature.
+This is the health of the creature.
+This is the creature's ability. The number is the mana needed to activate it.
