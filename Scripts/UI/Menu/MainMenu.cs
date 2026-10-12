@@ -10,7 +10,7 @@ public partial class MainMenu : Control
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		_mainMenuButtons._newGameButton.Pressed += () => Mediator.Instance.NewScene(ScenesReferences.ScenesID.tutorialMatch);
+		_mainMenuButtons._newGameButton.Pressed += () => Mediator.Instance.NewScene(ScenesReferences.ScenesID.FirstMatch);
 		_mainMenuButtons._settingsButton.Pressed += OpenSettings;
 		_mainMenuButtons._quitButton.Pressed += () => GetTree().Quit();
 		//if(!data)

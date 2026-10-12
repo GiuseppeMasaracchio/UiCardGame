@@ -5,9 +5,8 @@ using System.Threading.Tasks;
 public partial class CommunicationLabel : Control
 {
 	[Export] private Label _label; 
-	[Export] private Timer _timer;
 
-	private List<string> hintList = new List<string>();
+	private List<string> hintList = new();
 	private bool _busy;
 
 	private bool busy
@@ -37,11 +36,12 @@ public partial class CommunicationLabel : Control
 		busy = true;
 		_label.Text = "";
 		SetVisible(true);
+		_label.VisibleCharacters = 0;
 
 		foreach (char c in hint)
 		{
+			_label.VisibleCharacters++;
 			await Task.Delay(20);
-			_label.Text += c;
 		}
 		
 		await Task.Delay(300);

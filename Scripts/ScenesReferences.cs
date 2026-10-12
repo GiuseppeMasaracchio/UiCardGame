@@ -4,6 +4,7 @@ using System.Net.Http.Headers;
 
 public partial class ScenesReferences : Node
 {
+	private PackedScene tutorial = GD.Load<PackedScene>("res://Scenes/Tutorial.tscn");
 	private PackedScene mainMenuScene = GD.Load<PackedScene>("res://Scenes/UI/Menu/main_menu.tscn");
 	private PackedScene matchScene = GD.Load<PackedScene>("res://Scenes/Match/board.tscn");
 
@@ -11,7 +12,8 @@ public partial class ScenesReferences : Node
 	public enum ScenesID
 	{
 		MainMenu,
-		tutorialMatch,
+		Tutorial,
+		FirstMatch,
 		SinglePlayerMatch,
 		MultiplayerMatch,
 	};
@@ -29,7 +31,11 @@ public partial class ScenesReferences : Node
 				Mediator.Instance.GetTree().ChangeSceneToNode(mainMenuScene.Instantiate());
 				break;
 			
-			case ScenesID.tutorialMatch:
+			case ScenesID.Tutorial:
+				Mediator.Instance.GetTree().ChangeSceneToNode(tutorial.Instantiate());
+				break;
+			
+			case ScenesID.FirstMatch:
 				var scene = matchScene.Instantiate<BoardReferences>();
 				if (scene == null) return;
 				
@@ -42,7 +48,15 @@ public partial class ScenesReferences : Node
 				break;
 			
 			case ScenesID.SinglePlayerMatch:
-				Mediator.Instance.GetTree().ChangeSceneToNode(matchScene.Instantiate());
+				var match = matchScene.Instantiate<BoardReferences>();
+				if (match == null) return;
+				
+				//ToDo: recuperare mazzo salvato in memoria
+				Mediator.Instance.GetTokensDeck(match._p1.tokensDeck, "P1");
+				Mediator.Instance.GetTutorialDeck(match._p2.creaturesDeck, "P2");
+				Mediator.Instance.GetTokensDeck(match._p2.tokensDeck, "P2");
+				
+				Mediator.Instance.GetTree().ChangeSceneToNode(match);
 				break;
 		}
 

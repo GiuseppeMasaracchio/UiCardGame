@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://q7j2wpc54tky"]
 
 [ext_resource type="Texture2D" uid="uid://3x5nt1ig05ax" path="res://Sprites/WhiteSprite.png" id="1_cs1jj"]
-[ext_resource type="Script" uid="uid://0ieuos1ha0lg" path="res://Scripts/Tutorial.cs" id="2_7bloo"]
+[ext_resource type="Script" uid="uid://d3mmwlvn4fdkh" path="res://Scripts/Tutorial/Tutorial.cs" id="2_3j26a"]
 [ext_resource type="PackedScene" uid="uid://2xhmi85i226w" path="res://Scenes/Card/card.tscn" id="2_cs1jj"]
+[ext_resource type="Script" uid="uid://0ieuos1ha0lg" path="res://Scripts/Tutorial/CardLayout.cs" id="3_rlm2d"]
 [ext_resource type="PackedScene" uid="uid://bnukoakegahi8" path="res://Scenes/highlight_frame.tscn" id="3_uo1fs"]
 
 [sub_resource type="Animation" id="Animation_x7a1n"]
@@ -31,7 +32,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 2, 5),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(850, 1075), Vector2(400.00195, 385), Vector2(400.00195, 385)]
+"values": [Vector2(750, 945), Vector2(400.00195, 385), Vector2(400.00195, 385)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -43,7 +44,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 2, 5),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(223, 660.015), Vector2(223, 660.015)]
+"values": [Vector2(47, 0), Vector2(223, 660.015), Vector2(223, 660.015)]
 }
 
 [sub_resource type="Animation" id="Animation_uo1fs"]
@@ -217,7 +218,7 @@ _data = {
 &"RESET": SubResource("Animation_rlm2d")
 }
 
-[node name="Tutorial" type="NinePatchRect" unique_id=1308428751 node_paths=PackedStringArray("_animator", "_label", "_nextButton", "_skipButton")]
+[node name="Tutorial" type="NinePatchRect" unique_id=1308428751 node_paths=PackedStringArray("_cardLayout", "_boardLayout", "_skipButton")]
 self_modulate = Color(0, 0, 0, 0.5176471)
 anchors_preset = 15
 anchor_right = 1.0
@@ -225,31 +226,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_cs1jj")
-script = ExtResource("2_7bloo")
-_animator = NodePath("AnimationPlayer")
-_label = NodePath("Control/Label")
-_nextButton = NodePath("Control/NextButton")
+script = ExtResource("2_3j26a")
+_cardLayout = NodePath("CardLayout")
+_boardLayout = NodePath("BoardLayout")
 _skipButton = NodePath("SkipButton")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1470988905]
-libraries/ = SubResource("AnimationLibrary_3j26a")
-
-[node name="Card" parent="." unique_id=1926004840 instance=ExtResource("2_cs1jj")]
-layout_mode = 1
-anchor_left = 0.0109375
-anchor_top = 0.023148147
-anchor_right = 0.07864583
-anchor_bottom = 0.18981482
-scale = Vector2(6.2616434, 5.7275257)
-
-[node name="SkipButton" type="Button" parent="." unique_id=274109183]
-layout_mode = 0
-offset_left = 858.0
-offset_top = 935.0
-offset_right = 1108.0
-offset_bottom = 1080.0
-theme_override_font_sizes/font_size = 100
-text = "Skip"
 
 [node name="HighlightFrame" parent="." unique_id=585423082 instance=ExtResource("3_uo1fs")]
 visible = true
@@ -257,14 +237,83 @@ layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.77760416
 anchor_top = 0.8611111
-anchor_right = 1.7776042
-anchor_bottom = 1.8611112
+anchor_right = 2.33125
+anchor_bottom = 1.4194444
 offset_left = -1493.0
 offset_top = -930.0
-offset_right = -2563.0
-offset_bottom = -935.0
+offset_right = -3626.0
+offset_bottom = -458.0
 
-[node name="Control" type="Control" parent="." unique_id=908012925]
+[node name="CardLayout" type="Control" parent="." unique_id=908012925 node_paths=PackedStringArray("_giantCard", "_animator", "_label", "_nextButton")]
+visible = false
+anchors_preset = 0
+offset_left = 972.0
+offset_top = -59.0
+offset_right = 972.0
+offset_bottom = -59.0
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.75
+script = ExtResource("3_rlm2d")
+_giantCard = NodePath("Card")
+_animator = NodePath("AnimationPlayer")
+_label = NodePath("Label")
+_nextButton = NodePath("NextButton")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CardLayout" unique_id=1470988905]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_3j26a")
+
+[node name="Title" type="Label" parent="CardLayout" unique_id=120361744]
+layout_mode = 0
+offset_left = -20.0
+offset_top = 70.00003
+offset_right = 5849.999
+offset_bottom = 1437.0
+scale = Vector2(0.1, 0.1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 900
+text = "Card Layout"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Card" parent="CardLayout" unique_id=1926004840 instance=ExtResource("2_cs1jj")]
+layout_mode = 1
+anchor_left = 0.0109375
+anchor_top = 0.023148147
+anchor_right = 0.07864583
+anchor_bottom = 0.18981482
+offset_left = -900.04
+offset_top = 84.0
+offset_right = -770.04
+offset_bottom = 264.0
+scale = Vector2(5.3808346, 4.948149)
+
+[node name="Label" type="Label" parent="CardLayout" unique_id=498501150]
+layout_mode = 0
+offset_left = -19.999992
+offset_top = 330.0
+offset_right = 8980.0
+offset_bottom = 4330.0
+scale = Vector2(0.1, 0.1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 500
+text = "Select an ability
+"
+autowrap_mode = 2
+
+[node name="NextButton" type="Button" parent="CardLayout" unique_id=1365860390]
+layout_mode = 0
+offset_left = 325.0
+offset_top = 758.0
+offset_right = 564.0
+offset_bottom = 903.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 100
+text = "Next"
+
+[node name="BoardLayout" type="Control" parent="." unique_id=1424335261]
 anchors_preset = 0
 offset_left = 972.0
 offset_top = -59.0
@@ -273,12 +322,12 @@ offset_bottom = -59.0
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.75
 
-[node name="Label" type="Label" parent="Control" unique_id=498501150]
+[node name="Label" type="Label" parent="BoardLayout" unique_id=307228080]
 layout_mode = 0
-offset_left = -19.999992
-offset_top = 180.0
-offset_right = 8980.0
-offset_bottom = 4180.0
+offset_left = -975.99994
+offset_top = 663.0
+offset_right = 18193.998
+offset_bottom = 3452.9995
 scale = Vector2(0.1, 0.1)
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 500
@@ -286,13 +335,30 @@ text = "Select an ability
 "
 autowrap_mode = 2
 
-[node name="NextButton" type="Button" parent="Control" unique_id=1365860390]
+[node name="NextButton" type="Button" parent="BoardLayout" unique_id=331311976]
 layout_mode = 0
-offset_left = 325.0
-offset_top = 631.0
-offset_right = 564.0
-offset_bottom = 776.0
+offset_left = 394.0
+offset_top = 989.0
+offset_right = 633.0
+offset_bottom = 1134.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 100
 text = "Next"
+
+[node name="TextureRect" type="TextureRect" parent="BoardLayout" unique_id=1197790343]
+layout_mode = 0
+offset_left = -966.0
+offset_top = 63.0
+offset_right = 941.0
+offset_bottom = 632.0
+expand_mode = 1
+
+[node name="SkipButton" type="Button" parent="." unique_id=274109183]
+layout_mode = 0
+offset_left = 310.005
+offset_top = 929.0
+offset_right = 560.0065
+offset_bottom = 1074.0
+theme_override_font_sizes/font_size = 100
+text = "Skip"
