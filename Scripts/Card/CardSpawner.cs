@@ -5,7 +5,6 @@ public partial class CardSpawner : Node
 	private PackedScene _cardScene = GD.Load<PackedScene>("res://Scenes/Card/card.tscn");
 	private Card tempCard;
 	
-	
 	public Card GenerateCard(string name, int attack, int health, AbilitiesRef.AbilityID abilityId, string group)
 	{
 		tempCard = _cardScene.Instantiate<Card>();
@@ -28,7 +27,7 @@ public partial class CardSpawner : Node
 		return tempCard;
 	}
 
-	public Card GenerateFusionCard(string name, int attack, int health, AbilitiesRef.AbilityID[] abilityId,
+	public Card GenerateFusion(string name, int attack, int health, AbilitiesRef.AbilityID[] abilityId,
 		string group)
 	{
 		tempCard = _cardScene.Instantiate<Card>();

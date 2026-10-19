@@ -26,6 +26,7 @@ public partial class SlotsContainer : BoxContainer
 		// }
 		
 	}
+	
 	public EmptySlot GetRandomEmptySlot()
 	{
 		var idx = GD.RandRange(0, slots.Count - 1);

@@ -9,6 +9,7 @@ public partial class Mediator : Node2D
 	private ScenesReferences _scenes = new();
 	private AbilitiesRef _abilitiesRef = new();
 	private CardSpawner _cardSpawner = new();
+	private DataHandler _dataHandler;
 
 	private NinePatchRect _highlightFrame;
 
