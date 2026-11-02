@@ -51,8 +51,9 @@ public partial class ScenesReferences : Node
 				var match = matchScene.Instantiate<BoardReferences>();
 				if (match == null) return;
 				
-				//ToDo: recuperare mazzo salvato in memoria
+				match._p1.creaturesDeck =  Mediator.Instance.LoadPlayerDeck();
 				Mediator.Instance.GetTokensDeck(match._p1.tokensDeck, "P1");
+				
 				Mediator.Instance.GetTutorialDeck(match._p2.creaturesDeck, "P2");
 				Mediator.Instance.GetTokensDeck(match._p2.tokensDeck, "P2");
 				

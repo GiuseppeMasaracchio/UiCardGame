@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://6dy8s2mb522f" path="res://Scripts/UI/Menu/MainMenu.cs" id="1_4qolt"]
 [ext_resource type="PackedScene" uid="uid://db1lne058cdhj" path="res://Scenes/UI/Menu/main_menu_buttons.tscn" id="1_5wsvm"]
-[ext_resource type="PackedScene" uid="uid://ym416n1n676i" path="res://Scenes/UI/Menu/settings_buttons.tscn" id="2_nub77"]
+[ext_resource type="PackedScene" uid="uid://f1b6ed3tjuxc" path="res://Scenes/UI/Menu/settings_page.tscn" id="3_4qolt"]
+[ext_resource type="PackedScene" uid="uid://driqbk86sj0yh" path="res://Scenes/UI/Menu/continue_page.tscn" id="4_ex5co"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ex5co"]
 bg_color = Color(0.3791798, 0.37917984, 0.3791797, 1)
@@ -25,7 +26,7 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
-[node name="MainMenu" type="Control" unique_id=1683774398 node_paths=PackedStringArray("_mainMenuButtons", "_settingsButtons", "_backButton")]
+[node name="MainMenu" type="Control" unique_id=1683774398 node_paths=PackedStringArray("_mainMenuButtons", "_settingsPage", "_continuePage", "_backButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -34,7 +35,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_4qolt")
 _mainMenuButtons = NodePath("MainMenuButtons")
-_settingsButtons = NodePath("SettingsButtons")
+_settingsPage = NodePath("SettingsPage")
+_continuePage = NodePath("ContinuePage")
 _backButton = NodePath("BackButton")
 
 [node name="MainMenuButtons" parent="." unique_id=1079845367 instance=ExtResource("1_5wsvm")]
@@ -51,9 +53,24 @@ offset_bottom = 540.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="SettingsButtons" parent="." unique_id=1002819374 instance=ExtResource("2_nub77")]
+[node name="SettingsPage" parent="." unique_id=574887764 instance=ExtResource("3_4qolt")]
 visible = false
 layout_mode = 1
+
+[node name="ContinuePage" parent="." unique_id=1088729483 instance=ExtResource("4_ex5co")]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -475.0
+offset_top = 0.0
+offset_right = 475.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="BackButton" type="Button" parent="." unique_id=1090073648]
 visible = false

@@ -1,7 +1,6 @@
 using Godot;
-using System;
 
-public partial class VideoSettings : VBoxContainer
+public partial class VideoSettings : Control
 {
 	[Export] private CheckButton _fullscreenToggle;
 	[Export] private OptionButton _resolutionDropdown;
@@ -10,6 +9,11 @@ public partial class VideoSettings : VBoxContainer
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
+		var settingsData = Mediator.Instance.LoadSettingsData();
+		
+		_fullscreenToggle = settingsData["Fullscreen"].As<CheckButton>();
+		_resolutionDropdown = settingsData["Resolution"].As<OptionButton>();
+		
 		_fullscreenToggle.Toggled += FullscreenToggleValueChange;
 		_resolutionDropdown.ItemSelected += ResolutionDropdownValueChange;
 	}
@@ -19,6 +23,8 @@ public partial class VideoSettings : VBoxContainer
 		DisplayServer.WindowSetMode(value ? 
 			DisplayServer.WindowMode.Fullscreen 
 			: DisplayServer.WindowMode.Windowed);
+		
+		Mediator.Instance.UpdateSetting("Fullscreen", _fullscreenToggle);
 	}
 
 	private void ResolutionDropdownValueChange(long index)
@@ -31,6 +37,8 @@ public partial class VideoSettings : VBoxContainer
 			GetWindow().SetContentScaleSize(newRes);
 		else
 			GetWindow().SetSize(newRes);
+		
+		Mediator.Instance.UpdateSetting("Resolution", _resolutionDropdown);
 	}
 
 }

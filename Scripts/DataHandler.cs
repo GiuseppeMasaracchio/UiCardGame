@@ -1,168 +1,168 @@
-using System.Security.Cryptography;
+using System;
+using System.Collections.Generic;
 using Godot;
-using Godot.Collections;
 
-public partial class DataHandler : Node
+public partial class DataHandler : RefCounted
 {
 	[Export] private string decksDataPath = "user://Decks.data";
-	[Export] private string settingsDataPath = "user://Settings.data";
-	
-	
-	private Dictionary<string, Variant> settingsData = new Dictionary<string, Variant>();
-	private Dictionary<string, Variant> decksData = new Dictionary<string, Variant>
+	[Export] private string settingsDataPath = "user://Settings.cfg";
+
+	private Godot.Collections.Dictionary<string, Variant> settingsData = new Godot.Collections.Dictionary<string, Variant>
 	{
-		{ "Player1", new Deck() },
-		{ "Player2", new Deck() }
+		{"Fullscreen", new CheckButton()},
+		{"Resolution", new OptionButton()},
+		{"MasterVolume", new HSlider()},
+		{"MusicVolume", new HSlider()},
+		{"EffectsVolume", new HSlider()},
 	};
 
-// Called when the node enters the scene tree for the first time.
+	private Godot.Collections.Dictionary<string, Variant> decksData = new();
 
-	#region SavingData
+	private Deck playersDeckData = new();
 
-	public void SaveSettingsDataAsJson()
+	public void SavePlayersDeck(Deck deck)
 	{
-		SaveDataAsJSON(settingsDataPath, settingsData);
-	}
-
-	public void SaveSettingsDataAsBinary()
-	{
-		SaveDataAsBinary(settingsDataPath, settingsData);
-	}
-
-	public void SaveP1DeckAsBinary(Deck deck)
-	{
-		decksData["Player1"] = deck;
-		SaveDataAsBinary(decksDataPath, decksData);
-	}
-
-	public void SaveP2DeckAsBinary(Deck deck)
-	{
-		decksData["Player2"] = deck;
-		SaveDataAsBinary(decksDataPath, decksData);
-	}
-
-	private void SaveDataAsBinary(string path, Dictionary<string, Variant> data)
-	{
-		var fileToWrite = OpenFileForWrite(path);
-		if (fileToWrite == null) 
-			return;
+		decksData.Add("Player", deck);
 		
- 		fileToWrite.StoreVar(data, false);
-		fileToWrite.Close();
-	}
-	
-	private void SaveDataAsJSON(string path, Dictionary<string, Variant> data)
-	{
-		var fileToWrite = OpenFileForWrite(path);
-		if (fileToWrite == null) 
-			return;
-		
-		fileToWrite.StoreString(Json.Stringify(data));
-		fileToWrite.Close();
-	}
-	#endregion
-
-	#region LoadingData
-
-	public void LoadSettingsFromJson()
-	{
-		LoadFromJson(settingsDataPath, settingsData);
+		SaveAsBinary(decksDataPath, decksData);
 	}
 
-	public void LoadSettingsFromBinary()
+	public void SaveSettings()
 	{
-		LoadFromBinary(settingsDataPath, settingsData);
+		SavePlayerPrefs(settingsDataPath, settingsData);
 	}
 
-	public void LoadDecksFromJson()
+	public void UpdateSetting(string settingName, Variant value)
 	{
-		LoadFromJson(decksDataPath,  decksData);
-	}
-
-	public void LoadDecksFromBinary()
-	{
-		LoadFromBinary(decksDataPath, decksData);
-	}
-
-	private void LoadFromJson(string path, Dictionary<string, Variant> data)
-	{
-		var fileToRead = OpenFileForRead(path);
-		if (fileToRead == null) 
+		if (!settingsData.ContainsKey("Fullscreen")
+		    || !settingsData.ContainsKey("Resolution")
+		    || !settingsData.ContainsKey("MasterVolume")
+		    || !settingsData.ContainsKey("MusicVolume")
+		    || !settingsData.ContainsKey("EffectsVolume"))
 			return;
 
-		var json_string = fileToRead.GetAsText();
-		fileToRead.Close();
-
-		Json tempJson = new Json();
-		var err = tempJson.Parse(json_string);
-		if (err != Error.Ok)
-		{
-			GD.PushError("Error  loading Json: ", System.Enum.GetName(typeof(Error), err));
-			return;
-		}
-		
-		var jsonData = Json.ParseString(json_string);
-		if (jsonData.VariantType != Variant.Type.Dictionary)
-		{
-			GD.PushError("Json data error: ", Error.InvalidData);
-			return;
-		}
-		
-		data.Merge(jsonData.AsGodotDictionary<string, Variant>());
+		settingsData[settingName] = value;
 	}
 
-	private void LoadFromBinary(string path, Dictionary<string, Variant> data)
+	public Deck LoadPlayersDeck()
 	{
-		var fileToRead = OpenFileForRead(path);
-		if (fileToRead == null)
-			return;
-
-		var binaryData = fileToRead.GetVar(false);
-		if (binaryData.VariantType != Variant.Type.Dictionary)
-		{
-			GD.PushError("Json data error: ", Error.InvalidData);
-			return;
-		}
-		
-		data.Merge(binaryData.AsGodotDictionary<string, Variant>());
-	}
-	#endregion
-	
-	private Error CheckOrCreateDirectory(string directoryPath)
-	{
-		var path = directoryPath.GetBaseDir();
-		if (DirAccess.DirExistsAbsolute(path))
-			return Error.Ok;
-		return DirAccess.MakeDirRecursiveAbsolute(path);
-	}
-	
-	private FileAccess OpenFileForWrite(string path)
-	{
-		var err = CheckOrCreateDirectory(path);
-		if (err != Error.Ok)
-		{
-			GD.PushError("Error: " + System.Enum.GetName(typeof(Error), err) );
+		decksData = LoadFromBinary(decksDataPath);
+		if (decksData == null
+		    || !decksData.ContainsKey("Player1")
+		    || !decksData.ContainsKey("Player2"))
 			return null;
-		}
+		
+		return  decksData["Player1"].As<Deck>();
+	}
+
+	public Godot.Collections.Dictionary<string, Variant> LoadSettingsData()
+	{
+		LoadPlayerPrefs(settingsDataPath);
+
+		if (settingsData == null
+		    || !settingsData.ContainsKey("Fullscreen")
+		    || !settingsData.ContainsKey("Resolution")
+		    || !settingsData.ContainsKey("MasterVolume")
+		    || !settingsData.ContainsKey("MusicVolume")
+		    || !settingsData.ContainsKey("EffectsVolume"))
+			return null;
+
+		return settingsData;
+	}
+	
+	#region JSON
+	private void SaveAsJson(string path, Godot.Collections.Dictionary<string, Variant> dataToSave)
+	{
+		if(!DirAccess.DirExistsAbsolute(path))
+			DirAccess.MakeDirRecursiveAbsolute(path);
+		
 		var file = FileAccess.Open(path, FileAccess.ModeFlags.Write);
-		if(file == null)
-			GD.Print(FileAccess.GetOpenError());
-		
-		return file;
-	}
-	
-	private FileAccess OpenFileForRead(string path)
-	{
-		if (!FileAccess.FileExists(path))
-			return null;
-
-		var fileToRead = FileAccess.Open(path, FileAccess.ModeFlags.Read);
-		if (fileToRead == null)
+		if (file == null)
 		{
-			GD.PushError("Error reading file: ", FileAccess.GetOpenError() );
-			return null;
+			GD.PrintErr("Error opening file: ", FileAccess.GetOpenError());
+			return;
 		}
 		
-		return fileToRead;
+		file.StoreString(Json.Stringify(dataToSave));
+		file.Close();
 	}
+
+	private Godot.Collections.Dictionary<string, Variant> LoadFromJson(string path)
+	{
+		if(!DirAccess.DirExistsAbsolute(path))
+			DirAccess.MakeDirRecursiveAbsolute(path);
+		
+		var file = FileAccess.Open(path, FileAccess.ModeFlags.Read);
+		if (file == null)
+		{
+			GD.PrintErr("Error opening file: ", FileAccess.GetOpenError());
+			return null;
+		}
+
+		Json jsonPacket = new();
+		var err = jsonPacket.Parse(file.GetAsText());
+		file.Close();
+		
+		if (err != Error.Ok)
+		{
+			GD.PrintErr(System.Enum.GetName(typeof(Error), err) );
+			return null;
+		}
+
+		return jsonPacket.GetData().AsGodotDictionary<string, Variant>();
+	}
+	#endregion
+
+	#region Binary
+	private void SaveAsBinary(string path, Godot.Collections.Dictionary<string, Variant> dataToSave)
+	{
+		if(!DirAccess.DirExistsAbsolute(path))
+			DirAccess.MakeDirRecursiveAbsolute(path);
+		
+		var file = FileAccess.Open(path, FileAccess.ModeFlags.Write);
+		if (file == null)
+		{
+			GD.PrintErr("Error opening file: ", FileAccess.GetOpenError());
+			return;
+		}
+		
+		file.StoreVar(dataToSave);
+		file.Close();
+	}
+
+	private Godot.Collections.Dictionary<string, Variant> LoadFromBinary(string path)
+	{
+		if(!DirAccess.DirExistsAbsolute(path))
+			DirAccess.MakeDirRecursiveAbsolute(path);
+
+		var file = FileAccess.Open(path, FileAccess.ModeFlags.Read);
+		if (file == null)
+		{
+			GD.PrintErr("Error opening file", FileAccess.GetOpenError());
+			return null;
+		}
+
+		return file.GetVar().AsGodotDictionary<string, Variant>();
+	}
+	#endregion
+
+	#region PlayerPrefs
+	ConfigFile playerPrefs = new();
+	private void SavePlayerPrefs(string path, Godot.Collections.Dictionary<string, Variant> dataToSave)
+	{
+		foreach (var kvp in dataToSave)
+			playerPrefs.SetValue("PlayerPrefs",  kvp.Key,  kvp.Value);
+
+		playerPrefs.Save(path);
+	}
+
+	private void LoadPlayerPrefs(string path)
+	{
+		if (playerPrefs.Load(path) != Error.Ok)
+			return;
+		
+		foreach(var kvp in settingsData)
+			settingsData[kvp.Key] = playerPrefs.GetValue("PlayerPrefs", kvp.Key);
+	}
+	#endregion
 }

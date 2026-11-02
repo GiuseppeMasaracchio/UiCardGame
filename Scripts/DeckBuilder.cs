@@ -13,6 +13,8 @@ public partial class DeckBuilder : Control
     [Export] private AbilityButton _abilityButton;
     [Export] private Label _description;
 
+    private Deck currentDeck;
+
     private int health  {
         get => health;
         set
@@ -60,6 +62,7 @@ public partial class DeckBuilder : Control
     private int sacrifices => (attack + health + _abilityButton.currentAbilityInfo.minSacrifices) - 1;
     public override void _Ready()
     {
+        currentDeck = Mediator.Instance.LoadPlayerDeck() ?? new Deck();
         InitButtons();
         ResetPreviewCard();
     }
@@ -112,7 +115,9 @@ public partial class DeckBuilder : Control
         
         confirmButton.Pressed += () =>
         {
-            Mediator.Instance.GenerateCard(name, attack, health, ability, "P1");
+            var tempCard = Mediator.Instance.GenerateCard(name, attack, health, ability, "P1");
+            tempCard.GetAdoptedFrom(currentDeck);
+            currentDeck.cardArray.Add(tempCard);
             ResetPreviewCard();
         };
     }

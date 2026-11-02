@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://driqbk86sj0yh"]
+
+[ext_resource type="Script" uid="uid://cqyt2ajmkj5yn" path="res://Scripts/UI/Menu/ContinuePage.cs" id="1_bltu0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lttdy"]
+bg_color = Color(0.3791798, 0.37917984, 0.3791797, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bltu0"]
+bg_color = Color(0.8203659, 0.82036585, 0.8203658, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3qgao"]
+bg_color = Color(0.5662982, 0.5662982, 0.56629807, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="ContinuePage" type="Control" unique_id=1088729483 node_paths=PackedStringArray("_singlePlayerButton", "_multiplayerButton", "_secondPageContainer", "_hostButton", "_joinButton")]
+layout_mode = 3
+anchors_preset = 0
+offset_top = 890.0
+offset_right = 1920.0
+offset_bottom = 890.0
+script = ExtResource("1_bltu0")
+_singlePlayerButton = NodePath("FirstPage/SinglePlayerButton")
+_multiplayerButton = NodePath("FirstPage/MultiplayerButton")
+_secondPageContainer = NodePath("SecondPage")
+_hostButton = NodePath("SecondPage/HostButton")
+_joinButton = NodePath("SecondPage/JoinButton")
+
+[node name="FirstPage" type="VBoxContainer" parent="." unique_id=1069810621]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -225.0
+offset_bottom = 225.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 250
+alignment = 1
+
+[node name="SinglePlayerButton" type="Button" parent="FirstPage" unique_id=357800777]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_lttdy")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bltu0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3qgao")
+text = "Single Player"
+
+[node name="MultiplayerButton" type="Button" parent="FirstPage" unique_id=1071823842]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_lttdy")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bltu0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3qgao")
+text = "Multiplayer"
+
+[node name="SecondPage" type="VBoxContainer" parent="." unique_id=210597707]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 250
+alignment = 1
+
+[node name="HostButton" type="Button" parent="SecondPage" unique_id=1616229233]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_lttdy")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bltu0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3qgao")
+text = "Host"
+
+[node name="JoinButton" type="Button" parent="SecondPage" unique_id=1262504017]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_lttdy")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bltu0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3qgao")
+text = "Join
+"

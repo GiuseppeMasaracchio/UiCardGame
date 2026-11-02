@@ -9,7 +9,7 @@ public partial class Mediator : Node2D
 	private ScenesReferences _scenes = new();
 	private AbilitiesRef _abilitiesRef = new();
 	private CardSpawner _cardSpawner = new();
-	private DataHandler _dataHandler;
+	private DataHandler _dataHandler = new();
 
 	private NinePatchRect _highlightFrame;
 
@@ -78,8 +78,9 @@ public partial class Mediator : Node2D
 		}
 		
 	#endregion
-	public void GenerateCard(string name, int attack, int health, AbilitiesRef.AbilityID ability, string group)
+	public Card GenerateCard(string name, int attack, int health, AbilitiesRef.AbilityID ability, string group)
 	{
+		return _cardSpawner.GenerateCard(name, attack, health, ability, group);
 	}
 
 	public void GetTutorialDeck(Deck d, string group)
@@ -153,5 +154,25 @@ public partial class Mediator : Node2D
 	public void EndMatch(string winner)
 	{
 		_boardReferences.match.End(winner);
+	}
+
+	public Godot.Collections.Dictionary<string, Variant> LoadSettingsData()
+	{
+		return _dataHandler.LoadSettingsData();
+	}
+
+	public void UpdateSetting(string settingName, Variant dataToSave)
+	{
+		_dataHandler.UpdateSetting(settingName, dataToSave);
+	}
+
+	public void SaveSettingsData()
+	{
+		_dataHandler.SaveSettings();
+	}
+
+	public Deck LoadPlayerDeck()
+	{
+		return _dataHandler.LoadPlayersDeck();
 	}
 }
