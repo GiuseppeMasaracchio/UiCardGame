@@ -1,9 +1,11 @@
 using Godot;
 using System;
+using Godot.NativeInterop;
 
 public partial class ContinuePage : Control
 {
 	[ExportGroup("FirstPage")] 
+	[Export] private Button _deckBuilderButton;
 	[Export] private Button _singlePlayerButton;
 	[Export] private Button _multiplayerButton;
 	[ExportGroup("SecondPage")] 
@@ -22,6 +24,7 @@ public partial class ContinuePage : Control
 		if (_secondPageContainer.IsVisible())
 			_secondPageContainer.Hide();
 
+		_deckBuilderButton.Pressed += () => Mediator.Instance.NewScene(ScenesReferences.ScenesID.deckBuilder);
 		_singlePlayerButton.Pressed += () => Mediator.Instance.NewScene(ScenesReferences.ScenesID.SinglePlayerMatch);
 		_multiplayerButton.Pressed += () => _secondPageContainer.SetVisible(true);
 
@@ -31,22 +34,46 @@ public partial class ContinuePage : Control
 
 	private void OnHostButtonPressed()
 	{
-		//Init server
 		server = new ENetMultiplayerPeer();
-		server.CreateServer(PORT, 2);
+		Error err = server.CreateServer(PORT, 2);
+		if (err != Error.Ok)
+		{
+			GD.PrintErr($"Connection error: {err}");
+			return;
+		}
 		Multiplayer.MultiplayerPeer = server;
-		
-		//Init p1
-		p1 = new ENetMultiplayerPeer();
-		p1.CreateClient(IP_ADDRESS, PORT);
-		Multiplayer.MultiplayerPeer = p1;
 	}
 
 	private void OnJoinButtonPressed()
 	{
 		p2 = new ENetMultiplayerPeer();
-		p2.CreateClient(IP_ADDRESS, PORT);
+		Error err = p2.CreateClient(IP_ADDRESS, PORT);
+		if (err != Error.Ok)
+		{
+			GD.PrintErr($"Connection error: {err}");
+			return;
+		}
 		Multiplayer.MultiplayerPeer = p2;
 	}
-	
+
+	[Rpc(MultiplayerApi.RpcMode.AnyPeer)]
+	private void SendPlayersDeck(Deck deck)
+	{
+		//Non possono essere inviati tipi customù
+		var packet = new Godot.Collections.Dictionary<string, Variant>(); 
+		foreach (Card c in deck.cardArray)
+		{
+		}
+		
+		//Il server ha sempre ID = 1
+		RpcId(1, nameof(RecieveDeck), packet);
+	}
+
+	private void RecieveDeck(Godot.Collections.Dictionary packet)
+	{
+		if (!Multiplayer.IsServer())
+			return;
+		
+		
+	}
 }

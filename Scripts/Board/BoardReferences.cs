@@ -47,6 +47,7 @@ public partial class BoardReferences : Node
     
     public override void _Ready()
     {
+        
         Mediator.Instance.SetMatch(this);
 
         match = new MatchSystem(this);
@@ -55,6 +56,7 @@ public partial class BoardReferences : Node
         
         match.Start();
     }
+    
 
     public void DrawFormDeck(Deck d)
     {

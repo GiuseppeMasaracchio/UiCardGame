@@ -4,6 +4,13 @@ public partial class CardSpawner : Node
 {
 	private PackedScene _cardScene = GD.Load<PackedScene>("res://Scenes/Card/card.tscn");
 	private Card tempCard;
+
+	public struct cardinfo
+	{
+		private int attack;
+		private int health;
+		AbilitiesRef.AbilityID abilityId;
+	};
 	
 	public Card GenerateCard(string name, int attack, int health, AbilitiesRef.AbilityID abilityId, string group)
 	{

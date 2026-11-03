@@ -9,57 +9,22 @@ public partial class DeckBuilder : Control
     [Export] private Button attackBuff, attackNerf, healthBuff, healthNerf;
 
     [ExportGroup("AbilityButtons")] 
-    [Export] private Button _previousButton, nextButton;
+    [Export] private Button _previousAbilityButton, _nextAbilityButton;
     [Export] private AbilityButton _abilityButton;
     [Export] private Label _description;
 
-    private Deck currentDeck;
+    public Deck currentDeck;
 
-    private int health  {
-        get => health;
-        set
-        {
-            if (health == value) return;
-            _previewCard.body.SetStats(_previewCard.body.GetAttack(),  health);
-        }
-    }
+    private int health;
 
-    private int attack
-    {
-        get => attack;
-        set
-        {
-            if (attack == value) return;
-
-            _previewCard.body.SetStats(attack,  _previewCard.body.GetHealth());
-        }
-    }
-
-    
-    
-    private string name 
-    {
-        get => name;
-        set
-        {
-            if (value == name) return;
-            _previewCard.body.SetName(name);
-        }
-    }
-
-
-    private AbilitiesRef.AbilityID ability
-    {
-        get => ability;
-        set
-        {
-            if (ability == value) return;
-            _abilityButton = Mediator.Instance.GetAbilityButton(ability);
-            _description.Text = Mediator.Instance.GetAbilityInfo(ability).descritpion;
-        }
-    }
+    private int attack;
+    private string name;
+    private AbilitiesRef.AbilityID ability;
 
     private int sacrifices => (attack + health + _abilityButton.currentAbilityInfo.minSacrifices) - 1;
+    
+    
+    
     public override void _Ready()
     {
         currentDeck = Mediator.Instance.LoadPlayerDeck() ?? new Deck();
@@ -70,63 +35,95 @@ public partial class DeckBuilder : Control
     private void InitButtons()
     {
         //Attack buttons
-        attackBuff.Pressed += () =>
-        {
-            if (attack + health - 1 > 3) return;
-            attack++;
-        };
-        attackNerf.Pressed += () =>
-        {
-            if (attack == 0) return;
-            attack--;
-        };
+        attackBuff.Pressed += OnAttackBuffButtonPressed;
+        attackNerf.Pressed += OnAttackNerfButtonPressed;
 
         //Health buttons
-        healthBuff.Pressed += () =>
-        {
-            if (attack + health - 1 > 3) return;
-            health++;
-        };
-        healthNerf.Pressed += () =>
-        {
-            if (health == 1) return;
-            health--;
-        };
+        healthBuff.Pressed += OnHealthBuffButtonPressed;
+        healthNerf.Pressed += OnHealthNerfButtonPressed;
 
         //Name edit
         nameEdit.TextChanged += (newText) =>
         {
             name =  newText;
+            _previewCard.body.SetName(name);
         };
 
         //Ability buttons
-        _previousButton.Pressed += () =>
-        {
-            if (ability == AbilitiesRef.AbilityID.nothing)
-                ability = AbilitiesRef.AbilityID.drawCreature;
-            else ability--;
-        };
-        nextButton.Pressed += () =>
-        {
-            if(ability == AbilitiesRef.AbilityID.drawCreature)
-                ability = AbilitiesRef.AbilityID.nothing;
-            else ability++;
-        };
+        _previousAbilityButton.Pressed += OnPreviusAbilityButtonPressed;
+        _nextAbilityButton.Pressed += OnNextAbilityAbilityButtonPressed;
+
+        confirmButton.Pressed += OnConfirmPressed;
+    }
+
+    private void OnAttackBuffButtonPressed()
+    {
+        if (attack + health - 1 > 3) return;
+        attack++;
         
-        confirmButton.Pressed += () =>
-        {
-            var tempCard = Mediator.Instance.GenerateCard(name, attack, health, ability, "P1");
-            tempCard.GetAdoptedFrom(currentDeck);
-            currentDeck.cardArray.Add(tempCard);
-            ResetPreviewCard();
-        };
+        _previewCard.body.SetStats(attack,  _previewCard.body.GetHealth());
+    }
+    private void OnAttackNerfButtonPressed()
+    {
+        if (attack == 0) return;
+        attack--;
+        
+        _previewCard.body.SetStats(attack,  _previewCard.body.GetHealth());
+    }
+
+    private void OnHealthBuffButtonPressed()
+    {
+        if (attack + health - 1 > 3) return;
+        health++;
+        
+        _previewCard.body.SetStats(_previewCard.body.GetAttack(),  health);
+    }
+
+    private void OnHealthNerfButtonPressed()
+    {
+        if (health == 1) return;
+        health--;
+
+        _previewCard.body.SetStats(_previewCard.body.GetAttack(),  health);
+    }
+
+    private void OnPreviusAbilityButtonPressed()
+    {
+        if (ability == AbilitiesRef.AbilityID.nothing)
+            ability = AbilitiesRef.AbilityID.drawCreature;
+        else ability--;
+        
+        UpdateAbilityPreview();
+    }
+
+    private void OnNextAbilityAbilityButtonPressed()
+    {
+        if(ability == AbilitiesRef.AbilityID.drawCreature)
+            ability = AbilitiesRef.AbilityID.nothing;
+        else ability++;
+        
+        UpdateAbilityPreview();
+    }
+    
+    private void UpdateAbilityPreview()
+    { 
+        _abilityButton = Mediator.Instance.GetAbilityButton(ability);
+        _description.Text = Mediator.Instance.GetAbilityInfo(ability).descritpion;
+    }
+
+    private void OnConfirmPressed()
+    {
+        var tempCard = Mediator.Instance.GenerateCard(name, attack, health, ability, "P1");
+        tempCard.GetAdoptedFrom(currentDeck);
+        currentDeck.cardArray.Add(tempCard);
+        ResetPreviewCard();
     }
 
     private void ResetPreviewCard()
     {
         attack = 0;
         health = 1;
-        name = "Insert\nName";
+        name = "Insert Name";
         ability = AbilitiesRef.AbilityID.nothing;
     }
 

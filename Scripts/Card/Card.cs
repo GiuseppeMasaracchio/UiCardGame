@@ -2,9 +2,7 @@ using Godot;
 
 public partial class Card : Control
 {
-	//[Export] private NinePatchRect _highlightFrame;
 	[Export] private NinePatchRect _cardBack;
-	
 	[Export] private Label _nameLabel;
 
 	[ExportGroup("AdditionalScripts")]
@@ -63,12 +61,7 @@ public partial class Card : Control
 	{
 		_cardBack?.SetVisible(b);
 	}
-
-	// public void Highlighted(bool b)
-	// {
-	// 	_highlightFrame.SetVisible(b);
-	// }
-
+	
 	public void GetAdoptedFrom<T>(T toBeParent)
 	{
 		if (toBeParent is not Node temp) return;

@@ -1,5 +1,4 @@
 using Godot;
-using System;
 using Godot.Collections;
 
 public partial class Deck : Control
@@ -13,12 +12,7 @@ public partial class Deck : Control
 	 };
 
 	[Export] public DeckTypes type;
-	public Array<Card> cardArray = new Array<Card>();
-
-	// public Deck(DeckTypes _type)
-	// {
-	// 	type = _type;
-	// }
+	public Array<Card> cardArray = new ();
 	
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Ready()

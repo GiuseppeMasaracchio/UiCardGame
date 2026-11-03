@@ -49,6 +49,17 @@ grow_vertical = 2
 theme_override_constants/separation = 250
 alignment = 1
 
+[node name="DeckBuilderButton" type="Button" parent="FirstPage" unique_id=174302347]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_lttdy")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bltu0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3qgao")
+text = "Deck Builder"
+
 [node name="SinglePlayerButton" type="Button" parent="FirstPage" unique_id=357800777]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
