@@ -29,11 +29,11 @@ public partial class Mediator : Node2D
 			
 			switch (c.GetState())
 			{
-				case CardStates.StatesEnum.inHand:
+				case MiscInfo.CardStates.inHand:
 					_boardReferences.SummonSystem.SetCreature(c);
 					break;
 				
-				 case CardStates.StatesEnum.onBoard:
+				 case MiscInfo.CardStates.onBoard:
 					if(_boardReferences.SummonSystem.IsSummoning())
 						_boardReferences.SummonSystem.SacrificeCreature(c);
 					break;
@@ -59,7 +59,7 @@ public partial class Mediator : Node2D
 			_boardReferences.match.PassButtonPressed();
 		}
 
-		public void OnAbilityIconClick(AbilitiesRef.AbilityInfo ab, Card owner)
+		public void OnAbilityIconClick(MiscInfo.AbilityInfo ab, Card owner)
 		{
 			if(ActivateAbility(ab,  owner))
 				_boardReferences._p1.manabar.SpendMana(ab.manaCost);
@@ -78,35 +78,30 @@ public partial class Mediator : Node2D
 		}
 		
 	#endregion
-	public Card GenerateCard(string name, int attack, int health, AbilitiesRef.AbilityID ability, string group)
+	public Card GenerateCard(MiscInfo.CardInfo cardToGenerate)
 	{
-		return _cardSpawner.GenerateCard(name, attack, health, ability, group);
+		return _cardSpawner.GenerateCard(cardToGenerate);
 	}
 
-	public void GetTutorialDeck(Deck d, string group)
+	public void GetTutorialDeck(Deck d)
 	{
-		_cardSpawner.GenerateTutorialsDeck(d, group);
-	}
-
-	public void GetTokensDeck(Deck d, string group)
-	{
-		_cardSpawner.GenerateTokensDeck(d, group);
+		_cardSpawner.GenerateTutorialsDeck(d);
 	}
 	
-	public AbilityButton GetAbilityButton(AbilitiesRef.AbilityID id)
+	public AbilityButton GetAbilityButton(MiscInfo.AbilityID id)
 	{
 		return _abilitiesRef.GetAbilityButton(id);
 	}
 
-	public AbilitiesRef.AbilityInfo GetAbilityInfo(AbilitiesRef.AbilityID id)
+	public MiscInfo.AbilityInfo GetAbilityInfo(MiscInfo.AbilityID id)
 	{
 		return _abilitiesRef.allAbliities[(int)id];
 	}
 	
-	private bool ActivateAbility(AbilitiesRef.AbilityInfo ability, Card owner)
+	private bool ActivateAbility(MiscInfo.AbilityInfo ability, Card owner)
 	{
 		if (owner == null) return false;
-		if (owner.GetState() == CardStates.StatesEnum.inHand) return false;
+		if (owner.GetState() == MiscInfo.CardStates.inHand) return false;
 		
 		if (_boardReferences._p1.manabar.currentMana < ability.manaCost)
 		{
@@ -133,7 +128,7 @@ public partial class Mediator : Node2D
 		_highlightFrame.SetVisible(true);
 	}
 
-	public void StopHightlighting(Control node)
+	public void StopHighlighting(Control node)
 	{
 		if (_highlightFrame.GetParent() != node) return;
 		
@@ -141,7 +136,7 @@ public partial class Mediator : Node2D
 		_highlightFrame.Reparent(this);
 	}
 	
-	public void NewScene(ScenesReferences.ScenesID newId)
+	public void NewScene(MiscInfo.ScenesID newId)
 	{
 		_scenes.ChangeScene(newId);
 	}

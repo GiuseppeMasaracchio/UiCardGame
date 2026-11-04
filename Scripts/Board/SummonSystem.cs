@@ -32,7 +32,7 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 		if (boardRef._creatureToSummon == null) return;
 		if (boardRef._creatureToSummon.body.GetSacrifices() != boardRef.removedCreaturesQueue.Count) return;
 				
-		Mediator.Instance.StopHightlighting(boardRef._creatureToSummon);
+		Mediator.Instance.StopHighlighting(boardRef._creatureToSummon);
 		boardRef._creatureToSummon.GetAdoptedFrom(s);
 		boardRef._creatureToSummon.lastBoardIndex = s.GetIndex();
 				
@@ -62,7 +62,7 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 	{
 		if (boardRef._creatureToSummon == null) return;
 				
-		Mediator.Instance.StopHightlighting(boardRef._creatureToSummon);
+		Mediator.Instance.StopHighlighting(boardRef._creatureToSummon);
 
 		foreach (Card c in boardRef.removedCreaturesQueue)
 		{

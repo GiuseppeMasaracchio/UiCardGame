@@ -5,36 +5,27 @@ public partial class CardSpawner : Node
 	private PackedScene _cardScene = GD.Load<PackedScene>("res://Scenes/Card/card.tscn");
 	private Card tempCard;
 
-	public struct cardinfo
-	{
-		private int attack;
-		private int health;
-		AbilitiesRef.AbilityID abilityId;
-	};
 	
-	public Card GenerateCard(string name, int attack, int health, AbilitiesRef.AbilityID abilityId, string group)
+	public Card GenerateCard(MiscInfo.CardInfo cardToGenerate)
 	{
 		tempCard = _cardScene.Instantiate<Card>();
-		tempCard.SetCreaturesName(name);
-		tempCard.body.SetStats(attack, health);
+		tempCard.SetCreaturesName(cardToGenerate.name);
+		tempCard.body.SetStats(cardToGenerate.attack, cardToGenerate.health);
 		
-		int sacrifices = attack + health - 1 - Mediator.Instance.GetAbilityInfo(abilityId).minSacrifices;
+		int sacrifices = cardToGenerate.attack + cardToGenerate.health - 1 - Mediator.Instance.GetAbilityInfo((MiscInfo.AbilityID)cardToGenerate.abilityId).minSacrifices;
 		tempCard.body.SetSacrifices(sacrifices);
 		
-		if (abilityId != AbilitiesRef.AbilityID.nothing)
+		if ((MiscInfo.AbilityID)cardToGenerate.abilityId != MiscInfo.AbilityID.nothing)
 		{
-			var button = Mediator.Instance.GetAbilityButton(abilityId);
+			var button = Mediator.Instance.GetAbilityButton((MiscInfo.AbilityID)cardToGenerate.abilityId);
 			tempCard.body.SetAbility(button);
 			button.SetOwner(tempCard);
 		}
 		
-		
-		tempCard.AddToGroup(group);
-		
 		return tempCard;
 	}
 
-	public Card GenerateFusion(string name, int attack, int health, AbilitiesRef.AbilityID[] abilityId,
+	public Card GenerateFusion(string name, int attack, int health, MiscInfo.AbilityID[] abilityId,
 		string group)
 	{
 		tempCard = _cardScene.Instantiate<Card>();
@@ -44,28 +35,20 @@ public partial class CardSpawner : Node
 		return tempCard;
 	}
 	
-	public void GenerateTokensDeck(Deck d, string group)
-	{
-		for (int i = 0; i < 10; i++)
-		{
-			tempCard = GenerateCard("Token", 0, 1, AbilitiesRef.AbilityID.nothing, group);
-			tempCard.isToken = true;
-			tempCard.GetAdoptedFrom(d);
-			d.cardArray.Add(tempCard);
-		}
-	}
 
-	public void GenerateTutorialsDeck(Deck d, string group)
+	public void GenerateTutorialsDeck(Deck d)
 	{
 		int i;
-
 		for(int k = 0; k < 4; k++)
 		for (i = 0; i < 3; i++)
 		{
-			if(i == 0)
-				tempCard = GenerateCard($"Lvl {i}", 0, 1, AbilitiesRef.AbilityID.nothing, group);
+			MiscInfo.CardInfo tempInfo = (i == 0)
+				? new ($"Lvl {i}", 0, 1, (int)MiscInfo.AbilityID.nothing)
+				: new ($"Lvl {i}", i, i + 1, GD.RandRange(0, 3));
 			
-			else tempCard = GenerateCard($"Lvl {i}", i, i + 1, (AbilitiesRef.AbilityID)GD.RandRange(0,3), group);
+			
+			GenerateCard(tempInfo);
+			tempCard.AddToGroup(d.GetParent().GetGroups()[0]);
 			tempCard.GetAdoptedFrom(d);
 			d.cardArray.Add(tempCard);
 		}

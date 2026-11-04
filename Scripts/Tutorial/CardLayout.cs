@@ -27,8 +27,8 @@ public partial class CardLayout : Control
 	private void SetCard()
 	{
 		_giantCard.body.SetAbility(
-		Mediator.Instance.GetAbilityButton(
-			AbilitiesRef.AbilityID.buffAttack
+			Mediator.Instance.GetAbilityButton(
+			MiscInfo.AbilityID.buffAttack
 			)
 		);
 		
@@ -52,7 +52,7 @@ public partial class CardLayout : Control
 	private async void LoadNextLine()
 	{
 		if(counter == allLines.Count - 1)
-			Mediator.Instance.NewScene(ScenesReferences.ScenesID.FirstMatch);
+			Mediator.Instance.NewScene(MiscInfo.ScenesID.FirstMatch);
 			
 		_label.VisibleCharacters = 0;
 		_label.Text = allLines[counter];

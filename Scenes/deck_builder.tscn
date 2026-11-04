@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dqe6q4e077241" path="res://Sprites/plain-arrow.svg" id="3_dg6tx"]
 [ext_resource type="PackedScene" uid="uid://blli84sep25qt" path="res://Scenes/Card/ability_button.tscn" id="4_lvbgl"]
 
-[node name="DeckBuilder" type="Panel" unique_id=1205470141 node_paths=PackedStringArray("nameEdit", "confirmButton", "attackBuff", "attackNerf", "healthBuff", "healthNerf", "_previousButton", "nextButton")]
+[node name="DeckBuilder" type="Panel" unique_id=1205470141 node_paths=PackedStringArray("nameEdit", "confirmButton", "attackBuff", "attackNerf", "healthBuff", "healthNerf")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -18,8 +18,6 @@ attackBuff = NodePath("Buttons/Attack/Increase")
 attackNerf = NodePath("Buttons/Attack/Decrease")
 healthBuff = NodePath("Buttons/Health/Increase")
 healthNerf = NodePath("Buttons/Health/Decrease")
-_previousButton = NodePath("Buttons/Ability/Previous")
-nextButton = NodePath("Buttons/Ability/Next")
 
 [node name="Title" type="Label" parent="." unique_id=1031544107]
 layout_mode = 0

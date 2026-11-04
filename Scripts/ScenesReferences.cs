@@ -1,6 +1,5 @@
 using Godot;
-using System;
-using System.Net.Http.Headers;
+
 
 public partial class ScenesReferences : Node
 {
@@ -10,77 +9,63 @@ public partial class ScenesReferences : Node
 	private PackedScene deckBuilderPackedScene = GD.Load<PackedScene>("res://Scenes/deck_builder.tscn");
 
 	
-	public enum ScenesID
-	{
-		MainMenu,
-		Tutorial,
-		FirstMatch,
-		SinglePlayerMatch,
-		MultiplayerMatch,
-		deckBuilder,
-	};
-
-	public ScenesID currentScene;
+	public MiscInfo.ScenesID currentScene;
 	
 
-	public void ChangeScene(ScenesID id)
+	public void ChangeScene(MiscInfo.ScenesID id)
 	{
 		if (currentScene == id) return;
 		
 		switch (id)
 		{
-			case ScenesID.MainMenu:
+			case MiscInfo.ScenesID.MainMenu:
 				var mainMenu = mainMenuPackedScene.Instantiate();
 				if(mainMenu == null) return;
 				
 				Mediator.Instance.GetTree().ChangeSceneToNode(mainMenu);
 				break;
 			
-			case ScenesID.Tutorial:
+			case MiscInfo.ScenesID.Tutorial:
 				var tutorial = tutorialPackedScene.Instantiate();
 				if (tutorial == null) return;
 				
 				Mediator.Instance.GetTree().ChangeSceneToNode(tutorial);
 				break;
 			
-			case ScenesID.FirstMatch:
+			case MiscInfo.ScenesID.FirstMatch:
 				var scene = matchPackedScene.Instantiate<BoardReferences>();
 				if (scene == null) return;
 				
-				Mediator.Instance.GetTutorialDeck(scene._p1.creaturesDeck, "P1"); 
-				Mediator.Instance.GetTokensDeck(scene._p1.tokensDeck, "P1");
-				Mediator.Instance.GetTutorialDeck(scene._p2.creaturesDeck, "P2");
-				Mediator.Instance.GetTokensDeck(scene._p2.tokensDeck, "P2");
+				Mediator.Instance.GetTutorialDeck(scene._p1.creaturesDeck); 
+				Mediator.Instance.GetTutorialDeck(scene._p2.creaturesDeck);
 				
 				Mediator.Instance.GetTree().ChangeSceneToNode(scene);
 				break;
 			
-			case ScenesID.SinglePlayerMatch:
+			case MiscInfo.ScenesID.SinglePlayerMatch:
 				var match = matchPackedScene.Instantiate<BoardReferences>();
 				if (match == null) return;
 				
 				match._p1.creaturesDeck =  Mediator.Instance.LoadPlayerDeck();
-				Mediator.Instance.GetTokensDeck(match._p1.tokensDeck, "P1");
 				
-				Mediator.Instance.GetTutorialDeck(match._p2.creaturesDeck, "P2");
-				Mediator.Instance.GetTokensDeck(match._p2.tokensDeck, "P2");
+				Mediator.Instance.GetTutorialDeck(match._p2.creaturesDeck);
 				
 				Mediator.Instance.GetTree().ChangeSceneToNode(match);
 				break;
-			case ScenesID.deckBuilder:
+			case MiscInfo.ScenesID.deckBuilder:
 				var deckBuilder = deckBuilderPackedScene.Instantiate<DeckBuilder>();
 				if(deckBuilder == null) return;
 				
 				var deck = Mediator.Instance.LoadPlayerDeck();
 				
 				if(deck == null)
-					Mediator.Instance.GetTutorialDeck(deckBuilder.currentDeck, "P1");
+					Mediator.Instance.GetTutorialDeck(deckBuilder.currentDeck);
 				else deckBuilder.currentDeck = deck;
 				
 				Mediator.Instance.GetTree().ChangeSceneToNode(deckBuilder);
 				break;
 			
-			case ScenesID.MultiplayerMatch:
+			case MiscInfo.ScenesID.MultiplayerMatch:
 				var multiplayer =  matchPackedScene.Instantiate<BoardReferences>();
 				if(multiplayer == null) return;
 				

@@ -7,8 +7,9 @@ public partial class Card : Control
 
 	[ExportGroup("AdditionalScripts")]
 	[Export] public CardBody body;
-	[Export] private CardStates state;
 	
+	
+	private MiscInfo.CardStates state;
 	
 	public bool isToken = false;
 	public int lastBoardIndex = -1;
@@ -29,32 +30,31 @@ public partial class Card : Control
 		_nameLabel.Text = newName;
 	}
 	
-	private void SetState(CardStates.StatesEnum newState)
+	private void SetState(MiscInfo.CardStates newState)
 	{
-		state.Update(newState);
-
+		state =  newState;
 		switch (newState)
 		{
-			case CardStates.StatesEnum.removed
-				or CardStates.StatesEnum.inDeck:
+			case MiscInfo.CardStates.removed
+				or MiscInfo.CardStates.inDeck:
 				MouseFilter = MouseFilterEnum.Pass;
 				body.currentAbility?.SetSelectable(false);
 				break;
 			
-			case CardStates.StatesEnum.inHand:
+			case MiscInfo.CardStates.inHand:
 				MouseFilter = MouseFilterEnum.Stop;
 				break;
 			
-			case CardStates.StatesEnum.onBoard:
+			case MiscInfo.CardStates.onBoard:
 				MouseFilter = MouseFilterEnum.Stop;
 				body.currentAbility?.SetSelectable(true);
 				break;
 		}
 	}
 	
-	public CardStates.StatesEnum GetState()
+	public MiscInfo.CardStates GetState()
 	{
-		return state.CurrentState;
+		return state;
 	}
 
 	public void ShowBack(bool b)
@@ -69,22 +69,22 @@ public partial class Card : Control
 		switch (toBeParent)
 		{
 			case Hand:
-				SetState(CardStates.StatesEnum.inHand);
+				SetState(MiscInfo.CardStates.inHand);
 				break;
 			
 			case EmptySlot e:
-				SetState(CardStates.StatesEnum.onBoard);
+				SetState(MiscInfo.CardStates.onBoard);
 				break;
 			
 			case Deck d:
-				if(d.type == Deck.DeckTypes.removed)
+				if(d.type == MiscInfo.DeckTypes.removed)
 				{
 					body.Reset();
 					body.SetStats(body.currentStats.X,  body.currentStats.Y);
-					SetState(CardStates.StatesEnum.removed);
+					SetState(MiscInfo.CardStates.removed);
 					break;
 				}
-				SetState(CardStates.StatesEnum.inDeck);
+				SetState(MiscInfo.CardStates.inDeck);
 				ShowBack(true);
 				break;
 		}

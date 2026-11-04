@@ -34,7 +34,7 @@ public partial class PlayerReferences : Node
 		//Evoca le carte forti
 		for (int i = 0; i < currentHand.Count; i++)
 		{
-			if (currentHand[i].GetState() != CardStates.StatesEnum.inHand) continue; 
+			if (currentHand[i].GetState() != MiscInfo.CardStates.inHand) continue; 
 			if (currentHand[i].body.GetSacrifices() > slotsContainer.GetCreaturesCount()) continue;
 
 			for (int k = 0; k < currentHand[i].body.GetSacrifices(); k++)
@@ -61,7 +61,7 @@ public partial class PlayerReferences : Node
 
 	public void DrawFrom(Deck d)
 	{
-		if (d.type == Deck.DeckTypes.removed) return;
+		if (d.type == MiscInfo.DeckTypes.removed) return;
 		
 		d.TakeFirst().GetAdoptedFrom(hand);
 	}

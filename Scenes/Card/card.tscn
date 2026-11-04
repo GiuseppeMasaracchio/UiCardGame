@@ -2,15 +2,13 @@
 
 [ext_resource type="Script" uid="uid://r7v7obaqlmel" path="res://Scripts/Card/Card.cs" id="1_c26c2"]
 [ext_resource type="Script" uid="uid://cp2t0ujl6hait" path="res://Scripts/Card/CardBody.cs" id="2_hebtv"]
-[ext_resource type="Script" uid="uid://bg7fkc0buljwu" path="res://Scripts/Card/CardStates.cs" id="3_l01fu"]
 [ext_resource type="Texture2D" uid="uid://goacguytlydx" path="res://Sprites/card-background.png" id="5_w5h2i"]
 [ext_resource type="Texture2D" uid="uid://3x5nt1ig05ax" path="res://Sprites/WhiteSprite.png" id="6_8tisi"]
 [ext_resource type="Texture2D" uid="uid://ddr0r0xx0gris" path="res://Sprites/sword-icon.svg" id="7_5lf16"]
-[ext_resource type="PackedScene" uid="uid://bnukoakegahi8" path="res://Scenes/highlight_frame.tscn" id="8_hebtv"]
 [ext_resource type="Texture2D" uid="uid://dlw5ckfa63isb" path="res://Sprites/shield-icon.svg" id="8_w5408"]
 [ext_resource type="Texture2D" uid="uid://dsrp8csed07aj" path="res://Sprites/CardBack.svg" id="10_uw4vw"]
 
-[node name="Card" type="Control" unique_id=1926004840 node_paths=PackedStringArray("_cardBack", "_nameLabel", "body", "state")]
+[node name="Card" type="Control" unique_id=1926004840 node_paths=PackedStringArray("_cardBack", "_nameLabel", "body")]
 custom_minimum_size = Vector2(130, 180)
 layout_mode = 3
 anchor_right = 0.067708336
@@ -19,7 +17,6 @@ script = ExtResource("1_c26c2")
 _cardBack = NodePath("Back")
 _nameLabel = NodePath("Front/Header/Labels/NameLabel")
 body = NodePath("AdditionalScripts/CardBody")
-state = NodePath("AdditionalScripts/CardStates")
 metadata/_edit_use_anchors_ = true
 
 [node name="AdditionalScripts" type="Node" parent="." unique_id=135785872]
@@ -30,9 +27,6 @@ _abilitiesContainer = NodePath("../../Front/Body/AbilitiesIcons/Container")
 _sacrificesLabel = NodePath("../../Front/Header/Labels/SacrificesLabel")
 _attackLabel = NodePath("../../Front/Body/Attack/AttackLabel")
 _healthLabel = NodePath("../../Front/Body/Health/HealthLabel")
-
-[node name="CardStates" type="Node" parent="AdditionalScripts" unique_id=743925536]
-script = ExtResource("3_l01fu")
 
 [node name="Front" type="NinePatchRect" parent="." unique_id=872287667]
 layout_mode = 1
@@ -195,14 +189,6 @@ text = "1"
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
-
-[node name="HighlightFrame" parent="." unique_id=585423082 instance=ExtResource("8_hebtv")]
-layout_mode = 0
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-grow_horizontal = 1
-grow_vertical = 1
 
 [node name="Back" type="NinePatchRect" parent="." unique_id=482615437]
 visible = false

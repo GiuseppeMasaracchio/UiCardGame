@@ -3,25 +3,35 @@ using Godot.Collections;
 
 public partial class Deck : Control
 {
-	 public enum DeckTypes
-	 {
-	 	creatures,
-	 	tokens,
-	 	removed,
-	 	fusions
-	 };
+	
 
-	[Export] public DeckTypes type;
+	[Export] public MiscInfo.DeckTypes type;
 	public Array<Card> cardArray = new ();
 	
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Ready()
 	{
-		if (type != DeckTypes.tokens) return;
+		if (type != MiscInfo.DeckTypes.tokens) return;
+		
+		GenerateTokensDeck();
 		ChildEnteredTree += (Node n) =>
 		{
-			if(n.GetIndex() > 10) ((Control)n).SetVisible(false);
+			if(n.GetIndex() > 10) 
+				((Control)n).SetVisible(false);
 		};
+	}
+	
+	private void GenerateTokensDeck()
+	{
+		for (int i = 0; i < 10; i++)
+		{
+			var tempInfo = new MiscInfo.CardInfo("Token", 0, 1, (int)MiscInfo.AbilityID.nothing);
+			var tempCard = Mediator.Instance.GenerateCard(tempInfo);
+			tempCard.isToken = true;
+			tempCard.AddToGroup(GetParent().GetGroups()[0]);
+			tempCard.GetAdoptedFrom(this);
+			cardArray.Add(tempCard);
+		}
 	}
 
 	public override void _GuiInput(InputEvent @event)

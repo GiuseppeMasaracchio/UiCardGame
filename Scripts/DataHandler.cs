@@ -15,12 +15,19 @@ public partial class DataHandler : RefCounted
 	};
 
 	private Godot.Collections.Dictionary<string, Variant> decksData = new();
-
-	private Deck playersDeckData = new();
+	private Godot.Collections.Dictionary<string, int> cardData = new();
+	
 
 	public void SavePlayersDeck(Deck deck)
 	{
-		decksData.Add("Player", deck);
+		foreach (var c in deck.cardArray)
+		{
+			cardData.Clear();
+			cardData.Add("Attack", c.body.GetAttack());
+			cardData.Add("Health",  c.body.GetHealth());
+			cardData.Add("AbilityId", (int)c.body.currentAbility.currentAbilityInfo.id);
+			decksData.Add(c.GetName(), cardData);
+		}
 		
 		SaveAsBinary(decksDataPath, decksData);
 	}
@@ -44,13 +51,31 @@ public partial class DataHandler : RefCounted
 
 	public Deck LoadPlayersDeck()
 	{
-		decksData = LoadFromBinary(decksDataPath);
-		if (decksData == null
-		    || !decksData.ContainsKey("Player1")
-		    || !decksData.ContainsKey("Player2"))
-			return null;
+		MiscInfo.CardInfo tempCardInfo;
+		Godot.Collections.Dictionary<string, int> data;
+		Card tempCard;
+		Deck result = new();
 		
-		return  decksData["Player1"].As<Deck>();
+		decksData = LoadFromBinary(decksDataPath);
+		if (decksData == null)
+			return null;
+
+		foreach (var kvp in decksData)
+		{
+			data = (Godot.Collections.Dictionary<string, int>)kvp.Value;
+			
+			tempCardInfo.name =  kvp.Key;
+			tempCardInfo.attack = data["Attack"];
+			tempCardInfo.health = data["Health"];
+			tempCardInfo.abilityId = data["AbilityId"];
+
+			tempCard = Mediator.Instance.GenerateCard(tempCardInfo);
+			tempCard.GetAdoptedFrom(result);
+			
+			result.cardArray.Add(tempCard);
+		}
+
+		return result;
 	}
 
 	public Godot.Collections.Dictionary<string, Variant> LoadSettingsData()
@@ -136,7 +161,7 @@ public partial class DataHandler : RefCounted
 		var file = FileAccess.Open(path, FileAccess.ModeFlags.Read);
 		if (file == null)
 		{
-			GD.PrintErr("Error opening file", FileAccess.GetOpenError());
+			GD.PrintErr("Error opening file: ", FileAccess.GetOpenError());
 			return null;
 		}
 

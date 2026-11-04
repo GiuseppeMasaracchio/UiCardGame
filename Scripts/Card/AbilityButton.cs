@@ -8,16 +8,10 @@ public partial class AbilityButton : Control
 	
 	private Card _owner;
 	
-	private enum IconsEnum
-	{
-		buffAttack,
-		buffHealth,
-		drawToken,
-		drawCreature,
-	};
+	
 
-	private AbilitiesRef.AbilityInfo _cA;
-	public AbilitiesRef.AbilityInfo currentAbilityInfo
+	private MiscInfo.AbilityInfo _cA;
+	public MiscInfo.AbilityInfo currentAbilityInfo
 	{
 		get => _cA;
 		set
@@ -59,24 +53,24 @@ public partial class AbilityButton : Control
 		_manaLabel.Text = $"{cost}";
 	}
 
-	private void UpdateIcon(AbilitiesRef.AbilityID ability)
+	private void UpdateIcon(MiscInfo.AbilityID ability)
 	{
 		switch (ability)
 		{
-			case AbilitiesRef.AbilityID.buffAttack:
-				_icons[(int)IconsEnum.buffAttack].SetVisible(true);
+			case MiscInfo.AbilityID.buffAttack:
+				_icons[(int)MiscInfo.AbilityIcon.buffAttack].SetVisible(true);
 				break;
 			
-			case AbilitiesRef.AbilityID.buffHealth:
-				_icons[(int)IconsEnum.buffHealth].SetVisible(true);
+			case MiscInfo.AbilityID.buffHealth:
+				_icons[(int)MiscInfo.AbilityIcon.buffHealth].SetVisible(true);
 				break;
 			
-			case AbilitiesRef.AbilityID.drawCreature:
-				_icons[(int)IconsEnum.drawCreature].SetVisible(true);
+			case MiscInfo.AbilityID.drawCreature:
+				_icons[(int)MiscInfo.AbilityIcon.drawCreature].SetVisible(true);
 				break;
 			
-			case AbilitiesRef.AbilityID.drawToken:
-				_icons[(int)IconsEnum.drawToken].SetVisible(true);
+			case MiscInfo.AbilityID.drawToken:
+				_icons[(int)MiscInfo.AbilityIcon.drawToken].SetVisible(true);
 				break;
 		}
 	}

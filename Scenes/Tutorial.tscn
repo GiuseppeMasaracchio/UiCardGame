@@ -44,7 +44,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 2, 5),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(47, 0), Vector2(223, 660.015), Vector2(223, 660.015)]
+"values": [Vector2(47, 0), Vector2(219, 563), Vector2(219, 563)]
 }
 
 [sub_resource type="Animation" id="Animation_uo1fs"]
@@ -82,10 +82,10 @@ tracks/2/path = NodePath("HighlightFrame:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 2, 5),
+"times": PackedFloat32Array(0, 1.9666667, 5),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(16, 660), Vector2(16, 660)]
+"values": [Vector2(0, 0), Vector2(50, 556), Vector2(50, 556)]
 }
 
 [sub_resource type="Animation" id="Animation_3j26a"]
@@ -123,10 +123,10 @@ tracks/2/path = NodePath("HighlightFrame:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 2, 4.99, 5),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 2, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(637, 653), Vector2(637, 653), Vector2(637, 653)]
+"values": [Vector2(0, 0), Vector2(573, 556), Vector2(573, 556)]
 }
 
 [sub_resource type="Animation" id="Animation_7bloo"]
@@ -164,10 +164,10 @@ tracks/2/path = NodePath("HighlightFrame:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 2, 5),
+"times": PackedFloat32Array(0, 1.9666667, 5),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(635, 140), Vector2(635, 140)]
+"values": [Vector2(0, 0), Vector2(582, 124), Vector2(582, 124)]
 }
 
 [sub_resource type="Animation" id="Animation_rlm2d"]
@@ -231,21 +231,7 @@ _cardLayout = NodePath("CardLayout")
 _boardLayout = NodePath("BoardLayout")
 _skipButton = NodePath("SkipButton")
 
-[node name="HighlightFrame" parent="." unique_id=585423082 instance=ExtResource("3_uo1fs")]
-visible = true
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.77760416
-anchor_top = 0.8611111
-anchor_right = 2.33125
-anchor_bottom = 1.4194444
-offset_left = -1493.0
-offset_top = -930.0
-offset_right = -3626.0
-offset_bottom = -458.0
-
 [node name="CardLayout" type="Control" parent="." unique_id=908012925 node_paths=PackedStringArray("_giantCard", "_animator", "_label", "_nextButton")]
-visible = false
 anchors_preset = 0
 offset_left = 972.0
 offset_top = -59.0
@@ -284,9 +270,9 @@ anchor_top = 0.023148147
 anchor_right = 0.07864583
 anchor_bottom = 0.18981482
 offset_left = -900.04
-offset_top = 84.0
+offset_top = 95.0
 offset_right = -770.04
-offset_bottom = 264.0
+offset_bottom = 275.00037
 scale = Vector2(5.3808346, 4.948149)
 
 [node name="Label" type="Label" parent="CardLayout" unique_id=498501150]
@@ -314,6 +300,7 @@ theme_override_font_sizes/font_size = 100
 text = "Next"
 
 [node name="BoardLayout" type="Control" parent="." unique_id=1424335261]
+visible = false
 anchors_preset = 0
 offset_left = 972.0
 offset_top = -59.0
@@ -353,6 +340,19 @@ offset_top = 63.0
 offset_right = 941.0
 offset_bottom = 632.0
 expand_mode = 1
+
+[node name="HighlightFrame" parent="." unique_id=585423082 instance=ExtResource("3_uo1fs")]
+visible = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.4578125
+anchor_top = 2.2981482
+anchor_right = 3.0114584
+anchor_bottom = 2.8564816
+offset_left = -2799.0
+offset_top = -2482.0
+offset_right = -4932.0
+offset_bottom = -2010.0
 
 [node name="SkipButton" type="Button" parent="." unique_id=274109183]
 layout_mode = 0

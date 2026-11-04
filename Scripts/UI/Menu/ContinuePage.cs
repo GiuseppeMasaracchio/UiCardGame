@@ -24,8 +24,8 @@ public partial class ContinuePage : Control
 		if (_secondPageContainer.IsVisible())
 			_secondPageContainer.Hide();
 
-		_deckBuilderButton.Pressed += () => Mediator.Instance.NewScene(ScenesReferences.ScenesID.deckBuilder);
-		_singlePlayerButton.Pressed += () => Mediator.Instance.NewScene(ScenesReferences.ScenesID.SinglePlayerMatch);
+		_deckBuilderButton.Pressed += () => Mediator.Instance.NewScene(MiscInfo.ScenesID.deckBuilder);
+		_singlePlayerButton.Pressed += () => Mediator.Instance.NewScene(MiscInfo.ScenesID.SinglePlayerMatch);
 		_multiplayerButton.Pressed += () => _secondPageContainer.SetVisible(true);
 
 		_hostButton.Pressed += OnHostButtonPressed;
