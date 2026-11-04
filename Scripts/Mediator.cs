@@ -141,6 +141,11 @@ public partial class Mediator : Node2D
 		_scenes.ChangeScene(newId);
 	}
 
+	public void SetMultiplayerScene(Deck playersDeck, Deck opponentsDeck)
+	{
+		_scenes.SetMultiplayerMatch(playersDeck, opponentsDeck);
+	}
+
 	public void SetMatch(BoardReferences boardRef)
 	{
 		_boardReferences = boardRef;

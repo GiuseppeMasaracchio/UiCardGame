@@ -59,21 +59,56 @@ public partial class ContinuePage : Control
 	[Rpc(MultiplayerApi.RpcMode.AnyPeer)]
 	private void SendPlayersDeck(Deck deck)
 	{
-		//Non possono essere inviati tipi customù
+		Godot.Collections.Dictionary<string, int> cardsData = new();
+		//Non possono essere inviati tipi custom
 		var packet = new Godot.Collections.Dictionary<string, Variant>(); 
 		foreach (Card c in deck.cardArray)
 		{
+			cardsData.Clear();
+			cardsData.Add("Attack", c.body.GetAttack());
+			cardsData.Add("Health",  c.body.GetHealth());
+			cardsData.Add("AbilityId", (int)c.body.currentAbility.currentAbilityInfo.id);
+			
+			packet.Add(c.GetName(), cardsData);
 		}
 		
 		//Il server ha sempre ID = 1
-		RpcId(1, nameof(RecieveDeck), packet);
+		RpcId(1, nameof(ReceiveDeck), packet);
 	}
-
-	private void RecieveDeck(Godot.Collections.Dictionary packet)
+	
+	
+	[Rpc(MultiplayerApi.RpcMode.AnyPeer)]
+	private void ReceiveDeck(Godot.Collections.Dictionary<string, Variant> packet)
 	{
-		if (!Multiplayer.IsServer())
-			return;
+		Godot.Collections.Dictionary<string, int> cards = new();
+		MiscInfo.CardInfo cardData;
+		Card tempCard;
+		Deck opponentsDeck = new();
 		
 		
+		foreach (var kvp in packet)
+		{
+			cards = kvp.Value.As<Godot.Collections.Dictionary<string, int>>();
+			
+			if (!cards.ContainsKey("Attack")
+			    || !cards.ContainsKey("Health")
+			    || !cards.ContainsKey("AbilityId"))
+				return;
+			
+			cardData.name = kvp.Key;
+			cardData.attack = cards["Attack"];
+			cardData.health = cards["Health"];
+			cardData.abilityId = cards["AbilityId"];
+
+			tempCard = Mediator.Instance.GenerateCard(cardData);
+			
+			tempCard.GetAdoptedFrom(opponentsDeck);
+			opponentsDeck.cardArray.Add(tempCard);
+		}
+		
+		
+		Mediator.Instance.SetMultiplayerScene(
+			Mediator.Instance.LoadPlayerDeck(),
+			opponentsDeck);
 	}
 }

@@ -64,16 +64,31 @@ public partial class ScenesReferences : Node
 				
 				Mediator.Instance.GetTree().ChangeSceneToNode(deckBuilder);
 				break;
-			
-			case MiscInfo.ScenesID.MultiplayerMatch:
-				var multiplayer =  matchPackedScene.Instantiate<BoardReferences>();
-				if(multiplayer == null) return;
-				
-				//Usare i segnali per inviare il mazzo del giocatore quando viene 
-				//effettuata la connessione
-				break;
 		}
 
 		currentScene = id;
+	}
+
+	public void SetMultiplayerMatch(Deck playersDeck, Deck opponentsDeck)
+	{
+		var match = matchPackedScene.Instantiate<BoardReferences>();
+		MultiplayerSynchronizer synchronizer = new();
+		NodePath path;
+		
+		foreach (var c in playersDeck.cardArray)
+		{
+			path = new($"{c.GetPath()}:position");
+			synchronizer.GetReplicationConfig().AddProperty(path);
+		}
+		
+		foreach (var c in opponentsDeck.cardArray)
+		{
+			path = new($"{c.GetPath()}:position");
+			synchronizer.GetReplicationConfig().AddProperty(path);
+		}
+		
+		match.AddChild(synchronizer);
+		match._p1.creaturesDeck =  playersDeck;
+		match._p2.creaturesDeck =  opponentsDeck;
 	}
 }

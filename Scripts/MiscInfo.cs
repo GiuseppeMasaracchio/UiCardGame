@@ -58,7 +58,6 @@ public partial class MiscInfo : Node
 		Tutorial,
 		FirstMatch,
 		SinglePlayerMatch,
-		MultiplayerMatch,
 		deckBuilder,
 	};
 
