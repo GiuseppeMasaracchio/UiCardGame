@@ -33,7 +33,7 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 		if (boardRef._creatureToSummon.body.GetSacrifices() != boardRef.removedCreaturesQueue.Count) return;
 				
 		Mediator.Instance.StopHighlighting(boardRef._creatureToSummon);
-		boardRef._creatureToSummon.GetAdoptedFrom(s);
+		boardRef._creatureToSummon.TransferTo(s);
 		boardRef._creatureToSummon.lastBoardIndex = s.GetIndex();
 				
 		boardRef._creatureToSummon = null;
@@ -47,7 +47,7 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 		
 		boardRef.removedCreaturesQueue.Add(c);
 		//se è un token rimettilo nel mazzo
-		c.GetAdoptedFrom(c.isToken ? boardRef._p1.tokensDeck : boardRef._p1.removedDeck);
+		c.TransferTo(c.isToken ? boardRef._p1.tokensDeck : boardRef._p1.removedDeck);
 				
 				
 		string hint = (c.body.GetSacrifices() == boardRef.removedCreaturesQueue.Count) ? 
@@ -67,7 +67,7 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 		foreach (Card c in boardRef.removedCreaturesQueue)
 		{
 			if(c.isToken) c.ShowBack(false);
-			c.GetAdoptedFrom(boardRef._p1.slotsContainer.GetChild(c.lastBoardIndex));
+			c.TransferTo(boardRef._p1.slotsContainer.GetChild(c.lastBoardIndex));
 		}
 				
 		boardRef._creatureToSummon = null;

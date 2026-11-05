@@ -24,8 +24,8 @@ public partial class ContinuePage : Control
 		if (_secondPageContainer.IsVisible())
 			_secondPageContainer.Hide();
 
-		_deckBuilderButton.Pressed += () => Mediator.Instance.NewScene(MiscInfo.ScenesID.deckBuilder);
-		_singlePlayerButton.Pressed += () => Mediator.Instance.NewScene(MiscInfo.ScenesID.SinglePlayerMatch);
+		_deckBuilderButton.Pressed += () => Mediator.Instance.NewScene(GameTypes.ScenesID.DeckBuilder);
+		_singlePlayerButton.Pressed += () => Mediator.Instance.NewScene(GameTypes.ScenesID.SinglePlayerMatch);
 		_multiplayerButton.Pressed += () => _secondPageContainer.SetVisible(true);
 
 		_hostButton.Pressed += OnHostButtonPressed;
@@ -81,7 +81,7 @@ public partial class ContinuePage : Control
 	private void ReceiveDeck(Godot.Collections.Dictionary<string, Variant> packet)
 	{
 		Godot.Collections.Dictionary<string, int> cards = new();
-		MiscInfo.CardInfo cardData;
+		GameTypes.CardInfo cardData;
 		Card tempCard;
 		Deck opponentsDeck = new();
 		
@@ -102,7 +102,7 @@ public partial class ContinuePage : Control
 
 			tempCard = Mediator.Instance.GenerateCard(cardData);
 			
-			tempCard.GetAdoptedFrom(opponentsDeck);
+			tempCard.TransferTo(opponentsDeck);
 			opponentsDeck.cardArray.Add(tempCard);
 		}
 		

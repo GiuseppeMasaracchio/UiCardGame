@@ -10,6 +10,6 @@ public partial class Tutorial : NinePatchRect
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		_skipButton.Pressed += () => Mediator.Instance.NewScene(MiscInfo.ScenesID.FirstMatch);
+		_skipButton.Pressed += () => Mediator.Instance.NewScene(GameTypes.ScenesID.FirstMatch);
 	}
 }

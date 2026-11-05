@@ -17,7 +17,7 @@ public partial class MainMenu : Control
 
 	private void InitializeButtons(bool activateContinueButton)
 	{
-		_mainMenuButtons._newGameButton.Pressed += () => Mediator.Instance.NewScene(MiscInfo.ScenesID.FirstMatch);
+		_mainMenuButtons._newGameButton.Pressed += () => Mediator.Instance.NewScene(GameTypes.ScenesID.FirstMatch);
 		_mainMenuButtons._settingsButton.Pressed += OnSettingsButtonPress;
 		_mainMenuButtons._quitButton.Pressed += () => GetTree().Quit();
 	

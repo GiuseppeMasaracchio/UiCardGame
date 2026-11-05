@@ -15,7 +15,7 @@ public partial class DeckBuilder : Control
 
     public Deck currentDeck;
     
-    private MiscInfo.CardInfo cardToGenerate;
+    private GameTypes.CardInfo cardToGenerate;
 
     private int sacrifices => (cardToGenerate.attack + cardToGenerate.health + _abilityButton.currentAbilityInfo.minSacrifices) - 1;
     
@@ -86,8 +86,8 @@ public partial class DeckBuilder : Control
 
     private void OnPreviusAbilityButtonPressed()
     {
-        if ((MiscInfo.AbilityID)cardToGenerate.abilityId == MiscInfo.AbilityID.nothing)
-            cardToGenerate.abilityId = (int)MiscInfo.AbilityID.drawCreature;
+        if ((GameTypes.AbilityID)cardToGenerate.abilityId == GameTypes.AbilityID.nothing)
+            cardToGenerate.abilityId = (int)GameTypes.AbilityID.drawCreature;
         else cardToGenerate.abilityId--;
         
         UpdateAbilityPreview();
@@ -95,8 +95,8 @@ public partial class DeckBuilder : Control
 
     private void OnNextAbilityAbilityButtonPressed()
     {
-        if((MiscInfo.AbilityID)cardToGenerate.abilityId == MiscInfo.AbilityID.drawCreature)
-            cardToGenerate.abilityId = (int)MiscInfo.AbilityID.nothing;
+        if((GameTypes.AbilityID)cardToGenerate.abilityId == GameTypes.AbilityID.drawCreature)
+            cardToGenerate.abilityId = (int)GameTypes.AbilityID.nothing;
         else cardToGenerate.abilityId++;
         
         UpdateAbilityPreview();
@@ -104,14 +104,14 @@ public partial class DeckBuilder : Control
     
     private void UpdateAbilityPreview()
     { 
-        _abilityButton = Mediator.Instance.GetAbilityButton((MiscInfo.AbilityID)cardToGenerate.abilityId);
-        _description.Text = Mediator.Instance.GetAbilityInfo((MiscInfo.AbilityID)cardToGenerate.abilityId).descritpion;
+        _abilityButton = Mediator.Instance.GetAbilityButton((GameTypes.AbilityID)cardToGenerate.abilityId);
+        _description.Text = Mediator.Instance.GetAbilityInfo((GameTypes.AbilityID)cardToGenerate.abilityId).descritpion;
     }
 
     private void OnConfirmPressed()
     {
         var tempCard = Mediator.Instance.GenerateCard(cardToGenerate);
-        tempCard.GetAdoptedFrom(currentDeck);
+        tempCard.TransferTo(currentDeck);
         currentDeck.cardArray.Add(tempCard);
         ResetPreviewCard();
     }
@@ -121,7 +121,7 @@ public partial class DeckBuilder : Control
         cardToGenerate.attack = 0;
         cardToGenerate.health = 1;
         cardToGenerate.name = "Insert Name";
-        cardToGenerate.abilityId = (int)MiscInfo.AbilityID.nothing;
+        cardToGenerate.abilityId = (int)GameTypes.AbilityID.nothing;
     }
 
    

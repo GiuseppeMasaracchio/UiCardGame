@@ -9,30 +9,30 @@ public partial class ScenesReferences : Node
 	private PackedScene deckBuilderPackedScene = GD.Load<PackedScene>("res://Scenes/deck_builder.tscn");
 
 	
-	public MiscInfo.ScenesID currentScene;
+	public GameTypes.ScenesID currentScene;
 	
 
-	public void ChangeScene(MiscInfo.ScenesID id)
+	public void ChangeScene(GameTypes.ScenesID id)
 	{
 		if (currentScene == id) return;
 		
 		switch (id)
 		{
-			case MiscInfo.ScenesID.MainMenu:
+			case GameTypes.ScenesID.MainMenu:
 				var mainMenu = mainMenuPackedScene.Instantiate();
 				if(mainMenu == null) return;
 				
 				Mediator.Instance.GetTree().ChangeSceneToNode(mainMenu);
 				break;
 			
-			case MiscInfo.ScenesID.Tutorial:
+			case GameTypes.ScenesID.Tutorial:
 				var tutorial = tutorialPackedScene.Instantiate();
 				if (tutorial == null) return;
 				
 				Mediator.Instance.GetTree().ChangeSceneToNode(tutorial);
 				break;
 			
-			case MiscInfo.ScenesID.FirstMatch:
+			case GameTypes.ScenesID.FirstMatch:
 				var scene = matchPackedScene.Instantiate<BoardReferences>();
 				if (scene == null) return;
 				
@@ -42,7 +42,7 @@ public partial class ScenesReferences : Node
 				Mediator.Instance.GetTree().ChangeSceneToNode(scene);
 				break;
 			
-			case MiscInfo.ScenesID.SinglePlayerMatch:
+			case GameTypes.ScenesID.SinglePlayerMatch:
 				var match = matchPackedScene.Instantiate<BoardReferences>();
 				if (match == null) return;
 				
@@ -52,7 +52,8 @@ public partial class ScenesReferences : Node
 				
 				Mediator.Instance.GetTree().ChangeSceneToNode(match);
 				break;
-			case MiscInfo.ScenesID.deckBuilder:
+			
+			case GameTypes.ScenesID.DeckBuilder:
 				var deckBuilder = deckBuilderPackedScene.Instantiate<DeckBuilder>();
 				if(deckBuilder == null) return;
 				

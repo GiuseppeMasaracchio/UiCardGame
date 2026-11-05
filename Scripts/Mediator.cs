@@ -29,11 +29,11 @@ public partial class Mediator : Node2D
 			
 			switch (c.GetState())
 			{
-				case MiscInfo.CardStates.inHand:
+				case GameTypes.CardStates.inHand:
 					_boardReferences.SummonSystem.SetCreature(c);
 					break;
 				
-				 case MiscInfo.CardStates.onBoard:
+				 case GameTypes.CardStates.onBoard:
 					if(_boardReferences.SummonSystem.IsSummoning())
 						_boardReferences.SummonSystem.SacrificeCreature(c);
 					break;
@@ -59,7 +59,7 @@ public partial class Mediator : Node2D
 			_boardReferences.match.PassButtonPressed();
 		}
 
-		public void OnAbilityIconClick(MiscInfo.AbilityInfo ab, Card owner)
+		public void OnAbilityIconClick(GameTypes.AbilityInfo ab, Card owner)
 		{
 			if(ActivateAbility(ab,  owner))
 				_boardReferences._p1.manabar.SpendMana(ab.manaCost);
@@ -78,7 +78,7 @@ public partial class Mediator : Node2D
 		}
 		
 	#endregion
-	public Card GenerateCard(MiscInfo.CardInfo cardToGenerate)
+	public Card GenerateCard(GameTypes.CardInfo cardToGenerate)
 	{
 		return _cardSpawner.GenerateCard(cardToGenerate);
 	}
@@ -88,20 +88,20 @@ public partial class Mediator : Node2D
 		_cardSpawner.GenerateTutorialsDeck(d);
 	}
 	
-	public AbilityButton GetAbilityButton(MiscInfo.AbilityID id)
+	public AbilityButton GetAbilityButton(GameTypes.AbilityID id)
 	{
 		return _abilitiesRef.GetAbilityButton(id);
 	}
 
-	public MiscInfo.AbilityInfo GetAbilityInfo(MiscInfo.AbilityID id)
+	public GameTypes.AbilityInfo GetAbilityInfo(GameTypes.AbilityID id)
 	{
 		return _abilitiesRef.allAbliities[(int)id];
 	}
 	
-	private bool ActivateAbility(MiscInfo.AbilityInfo ability, Card owner)
+	private bool ActivateAbility(GameTypes.AbilityInfo ability, Card owner)
 	{
 		if (owner == null) return false;
-		if (owner.GetState() == MiscInfo.CardStates.inHand) return false;
+		if (owner.GetState() == GameTypes.CardStates.inHand) return false;
 		
 		if (_boardReferences._p1.manabar.currentMana < ability.manaCost)
 		{
@@ -136,7 +136,7 @@ public partial class Mediator : Node2D
 		_highlightFrame.Reparent(this);
 	}
 	
-	public void NewScene(MiscInfo.ScenesID newId)
+	public void NewScene(GameTypes.ScenesID newId)
 	{
 		_scenes.ChangeScene(newId);
 	}

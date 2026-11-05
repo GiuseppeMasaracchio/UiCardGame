@@ -27,25 +27,25 @@ public partial class PlayerReferences : Node
 			if (currentHand[i].body.GetSacrifices() == 0)
 			{
 				currentHand[i].ShowBack(false);
-				currentHand[i].GetAdoptedFrom(slotsContainer.GetRandomEmptySlot());
+				currentHand[i].TransferTo(slotsContainer.GetRandomEmptySlot());
 				await Task.Delay(1000);
 			}
 		}
 		//Evoca le carte forti
 		for (int i = 0; i < currentHand.Count; i++)
 		{
-			if (currentHand[i].GetState() != MiscInfo.CardStates.inHand) continue; 
+			if (currentHand[i].GetState() != GameTypes.CardStates.inHand) continue; 
 			if (currentHand[i].body.GetSacrifices() > slotsContainer.GetCreaturesCount()) continue;
 
 			for (int k = 0; k < currentHand[i].body.GetSacrifices(); k++)
 			{
-				slotsContainer.GetRandomCreature().GetAdoptedFrom(removedDeck);
+				slotsContainer.GetRandomCreature().TransferTo(removedDeck);
 				await Task.Delay(1000);
 			}
 			
 			//evoca esattamente la prima carta possibile e poi passa
 			currentHand[i].ShowBack(false);
-			currentHand[i].GetAdoptedFrom(slotsContainer.GetRandomEmptySlot());
+			currentHand[i].TransferTo(slotsContainer.GetRandomEmptySlot());
 			break;
 		}
 		await Task.Delay(1000);
@@ -61,9 +61,9 @@ public partial class PlayerReferences : Node
 
 	public void DrawFrom(Deck d)
 	{
-		if (d.type == MiscInfo.DeckTypes.removed) return;
+		if (d.type == GameTypes.DeckTypes.removed) return;
 		
-		d.TakeFirst().GetAdoptedFrom(hand);
+		d.TakeFirst().TransferTo(hand);
 	}
 
 	public void StartTurn()

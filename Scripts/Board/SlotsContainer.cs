@@ -74,6 +74,6 @@ public partial class SlotsContainer : BoxContainer
 	{
 		if (slots[idx].GetChildCount() > 0) return;
 		
-		creature.GetAdoptedFrom(slots[idx]);
+		creature.TransferTo(slots[idx]);
 	}
 }

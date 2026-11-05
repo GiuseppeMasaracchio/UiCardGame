@@ -51,7 +51,7 @@ public partial class DataHandler : RefCounted
 
 	public Deck LoadPlayersDeck()
 	{
-		MiscInfo.CardInfo tempCardInfo;
+		GameTypes.CardInfo tempCardInfo;
 		Godot.Collections.Dictionary<string, int> data;
 		Card tempCard;
 		Deck result = new();
@@ -70,7 +70,7 @@ public partial class DataHandler : RefCounted
 			tempCardInfo.abilityId = data["AbilityId"];
 
 			tempCard = Mediator.Instance.GenerateCard(tempCardInfo);
-			tempCard.GetAdoptedFrom(result);
+			tempCard.TransferTo(result);
 			
 			result.cardArray.Add(tempCard);
 		}

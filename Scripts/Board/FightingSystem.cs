@@ -23,7 +23,7 @@ public partial class FightingSystem (BoardReferences boardRef) : Node
 			int newHp = d.body.GetHealth() - a.body.GetAttack();
 			if (newHp <= 0)
 			{
-				d.GetAdoptedFrom(boardRef._p2.removedDeck);
+				d.TransferTo(boardRef._p2.removedDeck);
 			}
 			else
 				d.body.SetStats(d.body.GetAttack(), newHp);
@@ -48,7 +48,7 @@ public partial class FightingSystem (BoardReferences boardRef) : Node
 			int newHp = d.body.GetHealth() - a.body.GetAttack();
 			if (newHp <= 0)
 			{
-				d.GetAdoptedFrom(boardRef._p1.removedDeck);
+				d.TransferTo(boardRef._p1.removedDeck);
 			}
 			else
 				d.body.SetStats(d.body.GetAttack(), newHp);

@@ -5,13 +5,13 @@ public partial class Deck : Control
 {
 	
 
-	[Export] public MiscInfo.DeckTypes type;
+	[Export] public GameTypes.DeckTypes type;
 	public Array<Card> cardArray = new ();
 	
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Ready()
 	{
-		if (type != MiscInfo.DeckTypes.tokens) return;
+		if (type != GameTypes.DeckTypes.tokens) return;
 		
 		GenerateTokensDeck();
 		ChildEnteredTree += (Node n) =>
@@ -25,11 +25,11 @@ public partial class Deck : Control
 	{
 		for (int i = 0; i < 10; i++)
 		{
-			var tempInfo = new MiscInfo.CardInfo("Token", 0, 1, (int)MiscInfo.AbilityID.nothing);
+			var tempInfo = new GameTypes.CardInfo("Token", 0, 1, (int)GameTypes.AbilityID.nothing);
 			var tempCard = Mediator.Instance.GenerateCard(tempInfo);
 			tempCard.isToken = true;
 			tempCard.AddToGroup(GetParent().GetGroups()[0]);
-			tempCard.GetAdoptedFrom(this);
+			tempCard.TransferTo(this);
 			cardArray.Add(tempCard);
 		}
 	}

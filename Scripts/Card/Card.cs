@@ -9,7 +9,7 @@ public partial class Card : Control
 	[Export] public CardBody body;
 	
 	
-	private MiscInfo.CardStates state;
+	private GameTypes.CardStates state;
 	
 	public bool isToken = false;
 	public int lastBoardIndex = -1;
@@ -30,29 +30,29 @@ public partial class Card : Control
 		_nameLabel.Text = newName;
 	}
 	
-	private void SetState(MiscInfo.CardStates newState)
+	private void SetState(GameTypes.CardStates newState)
 	{
 		state =  newState;
 		switch (newState)
 		{
-			case MiscInfo.CardStates.removed
-				or MiscInfo.CardStates.inDeck:
+			case GameTypes.CardStates.removed
+				or GameTypes.CardStates.inDeck:
 				MouseFilter = MouseFilterEnum.Pass;
 				body.currentAbility?.SetSelectable(false);
 				break;
 			
-			case MiscInfo.CardStates.inHand:
+			case GameTypes.CardStates.inHand:
 				MouseFilter = MouseFilterEnum.Stop;
 				break;
 			
-			case MiscInfo.CardStates.onBoard:
+			case GameTypes.CardStates.onBoard:
 				MouseFilter = MouseFilterEnum.Stop;
 				body.currentAbility?.SetSelectable(true);
 				break;
 		}
 	}
 	
-	public MiscInfo.CardStates GetState()
+	public GameTypes.CardStates GetState()
 	{
 		return state;
 	}
@@ -62,34 +62,36 @@ public partial class Card : Control
 		_cardBack?.SetVisible(b);
 	}
 	
-	public void GetAdoptedFrom<T>(T toBeParent)
+	public void TransferTo<T>(T toBeParent)
 	{
 		if (toBeParent is not Node temp) return;
 		
 		switch (toBeParent)
 		{
 			case Hand:
-				SetState(MiscInfo.CardStates.inHand);
+				SetState(GameTypes.CardStates.inHand);
 				break;
 			
 			case EmptySlot e:
-				SetState(MiscInfo.CardStates.onBoard);
+				SetState(GameTypes.CardStates.onBoard);
 				break;
 			
 			case Deck d:
-				if(d.type == MiscInfo.DeckTypes.removed)
+				if(d.type == GameTypes.DeckTypes.removed)
 				{
 					body.Reset();
 					body.SetStats(body.currentStats.X,  body.currentStats.Y);
-					SetState(MiscInfo.CardStates.removed);
+					SetState(GameTypes.CardStates.removed);
 					break;
 				}
-				SetState(MiscInfo.CardStates.inDeck);
+				SetState(GameTypes.CardStates.inDeck);
 				ShowBack(true);
 				break;
 		}
 		
-		if(GetParent() != null) Reparent(temp, false); 
+		if(GetParent() != null) 
+			Reparent(temp, false); 
+		
 		else temp.AddChild(this);
 		SetPosition(Vector2.Zero);
 	}

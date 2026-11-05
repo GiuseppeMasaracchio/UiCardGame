@@ -10,8 +10,8 @@ public partial class AbilityButton : Control
 	
 	
 
-	private MiscInfo.AbilityInfo _cA;
-	public MiscInfo.AbilityInfo currentAbilityInfo
+	private GameTypes.AbilityInfo _cA;
+	public GameTypes.AbilityInfo currentAbilityInfo
 	{
 		get => _cA;
 		set
@@ -53,24 +53,24 @@ public partial class AbilityButton : Control
 		_manaLabel.Text = $"{cost}";
 	}
 
-	private void UpdateIcon(MiscInfo.AbilityID ability)
+	private void UpdateIcon(GameTypes.AbilityID ability)
 	{
 		switch (ability)
 		{
-			case MiscInfo.AbilityID.buffAttack:
-				_icons[(int)MiscInfo.AbilityIcon.buffAttack].SetVisible(true);
+			case GameTypes.AbilityID.buffAttack:
+				_icons[(int)GameTypes.AbilityIcon.buffAttack].SetVisible(true);
 				break;
 			
-			case MiscInfo.AbilityID.buffHealth:
-				_icons[(int)MiscInfo.AbilityIcon.buffHealth].SetVisible(true);
+			case GameTypes.AbilityID.buffHealth:
+				_icons[(int)GameTypes.AbilityIcon.buffHealth].SetVisible(true);
 				break;
 			
-			case MiscInfo.AbilityID.drawCreature:
-				_icons[(int)MiscInfo.AbilityIcon.drawCreature].SetVisible(true);
+			case GameTypes.AbilityID.drawCreature:
+				_icons[(int)GameTypes.AbilityIcon.drawCreature].SetVisible(true);
 				break;
 			
-			case MiscInfo.AbilityID.drawToken:
-				_icons[(int)MiscInfo.AbilityIcon.drawToken].SetVisible(true);
+			case GameTypes.AbilityID.drawToken:
+				_icons[(int)GameTypes.AbilityIcon.drawToken].SetVisible(true);
 				break;
 		}
 	}
