@@ -9,8 +9,12 @@ public partial class FightingSystem (BoardReferences boardRef) : Node
 	{
 		for (int i = 0; i < 4; i++)
 		{
-			attacker = boardRef._p1.slotsContainer.GetCreatureAt(i);
-			defender = boardRef._p2.slotsContainer.GetCreatureAt(i);
+			attacker = boardRef._p1.slotsContainer.ReturnAtIndex(i);
+			defender = boardRef._p2.slotsContainer.ReturnAtIndex(i);
+			
+			GD.Print(attacker.GetName() + " slot:  " + +attacker.GetParent().GetIndex());
+			GD.Print(defender.GetName() + " slot:  " + +defender.GetParent().GetIndex());
+			
 
 			if (attacker is not Card a) continue;
 
@@ -34,8 +38,8 @@ public partial class FightingSystem (BoardReferences boardRef) : Node
 	{
 		for (int i = 0; i < 4; i++)
 		{
-			attacker = boardRef._p2.slotsContainer.GetCreatureAt(i);
-			defender = boardRef._p1.slotsContainer.GetCreatureAt(i);
+			attacker = boardRef._p2.slotsContainer.ReturnAtIndex(i);
+			defender = boardRef._p1.slotsContainer.ReturnAtIndex(i);
 			
 			if (attacker is not Card a) continue;
 

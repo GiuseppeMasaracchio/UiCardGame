@@ -34,9 +34,9 @@ public partial class CommunicationLabel : Control
 		}
 
 		busy = true;
-		_label.Text = "";
-		SetVisible(true);
+		_label.Text = hint;
 		_label.VisibleCharacters = 0;
+		SetVisible(true);
 
 		foreach (char c in hint)
 		{

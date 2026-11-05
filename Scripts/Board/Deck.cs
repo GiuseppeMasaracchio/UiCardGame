@@ -13,12 +13,12 @@ public partial class Deck : Control
 	{
 		if (type != GameTypes.DeckTypes.tokens) return;
 		
-		GenerateTokensDeck();
 		ChildEnteredTree += (Node n) =>
 		{
 			if(n.GetIndex() > 10) 
 				((Control)n).SetVisible(false);
 		};
+		GenerateTokensDeck();
 	}
 	
 	private void GenerateTokensDeck()

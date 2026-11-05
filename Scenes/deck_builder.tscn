@@ -5,19 +5,25 @@
 [ext_resource type="Texture2D" uid="uid://dqe6q4e077241" path="res://Sprites/plain-arrow.svg" id="3_dg6tx"]
 [ext_resource type="PackedScene" uid="uid://blli84sep25qt" path="res://Scenes/Card/ability_button.tscn" id="4_lvbgl"]
 
-[node name="DeckBuilder" type="Panel" unique_id=1205470141 node_paths=PackedStringArray("nameEdit", "confirmButton", "attackBuff", "attackNerf", "healthBuff", "healthNerf")]
+[node name="DeckBuilder" type="Panel" unique_id=1205470141 node_paths=PackedStringArray("_previewCard", "_nameEdit", "_addButton", "_exitButton", "attackBuff", "attackNerf", "healthBuff", "healthNerf", "_previousAbilityButton", "_nextAbilityButton", "_displayAbility", "_description")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_a0mbk")
-nameEdit = NodePath("Buttons/NameEdit")
-confirmButton = NodePath("Buttons/Confirm")
+_previewCard = NodePath("Card")
+_nameEdit = NodePath("Buttons/NameEdit")
+_addButton = NodePath("Buttons/Add")
+_exitButton = NodePath("Buttons/Exit")
 attackBuff = NodePath("Buttons/Attack/Increase")
 attackNerf = NodePath("Buttons/Attack/Decrease")
 healthBuff = NodePath("Buttons/Health/Increase")
 healthNerf = NodePath("Buttons/Health/Decrease")
+_previousAbilityButton = NodePath("Buttons/Ability/Previous")
+_nextAbilityButton = NodePath("Buttons/Ability/Next")
+_displayAbility = NodePath("Buttons/Ability/AbilityButton")
+_description = NodePath("Buttons/Ability/Description")
 
 [node name="Title" type="Label" parent="." unique_id=1031544107]
 layout_mode = 0
@@ -59,17 +65,26 @@ offset_left = 34.736847
 offset_top = -33.684235
 offset_right = 610.7368
 offset_bottom = 179.31577
-theme_override_font_sizes/font_size = 150
+theme_override_font_sizes/font_size = 90
 placeholder_text = "Insert Name"
 
-[node name="Confirm" type="Button" parent="Buttons" unique_id=1714291380]
+[node name="Add" type="Button" parent="Buttons" unique_id=1714291380]
 layout_mode = 0
-offset_left = 1286.3159
+offset_left = 227.36841
 offset_top = 822.1053
-offset_right = 1800.3159
+offset_right = 652.3154
 offset_bottom = 967.1053
 theme_override_font_sizes/font_size = 100
-text = "Confirm"
+text = "Add"
+
+[node name="Exit" type="Button" parent="Buttons" unique_id=1163059055]
+layout_mode = 0
+offset_left = 1122.1053
+offset_top = 822.1053
+offset_right = 1547.0524
+offset_bottom = 967.1053
+theme_override_font_sizes/font_size = 100
+text = "Exit"
 
 [node name="Attack" type="Control" parent="Buttons" unique_id=340335724]
 anchors_preset = 0
@@ -153,13 +168,6 @@ offset_top = 54.736843
 offset_right = 604.21045
 offset_bottom = 354.73685
 
-[node name="AbilityButton2" parent="Buttons/Ability" unique_id=509130816 instance=ExtResource("4_lvbgl")]
-layout_mode = 0
-offset_left = 304.21048
-offset_top = 54.736843
-offset_right = 604.21045
-offset_bottom = 354.73685
-
 [node name="Description" type="Label" parent="Buttons/Ability" unique_id=1185373001]
 layout_mode = 1
 anchors_preset = 15
@@ -178,8 +186,9 @@ anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -259.0
-offset_top = 7.0
+offset_top = 3.27
 offset_right = -9.0
-offset_bottom = -188.0
+offset_bottom = -191.72998
 grow_horizontal = 0
 grow_vertical = 2
+scale = Vector2(1.0301003, 1.2098764)

@@ -23,13 +23,14 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
-[node name="ContinuePage" type="Control" unique_id=1088729483 node_paths=PackedStringArray("_singlePlayerButton", "_multiplayerButton", "_secondPageContainer", "_hostButton", "_joinButton")]
+[node name="ContinuePage" type="Control" unique_id=1088729483 node_paths=PackedStringArray("_deckBuilderButton", "_singlePlayerButton", "_multiplayerButton", "_secondPageContainer", "_hostButton", "_joinButton")]
 layout_mode = 3
 anchors_preset = 0
 offset_top = 890.0
 offset_right = 1920.0
 offset_bottom = 890.0
 script = ExtResource("1_bltu0")
+_deckBuilderButton = NodePath("FirstPage/DeckBuilderButton")
 _singlePlayerButton = NodePath("FirstPage/SinglePlayerButton")
 _multiplayerButton = NodePath("FirstPage/MultiplayerButton")
 _secondPageContainer = NodePath("SecondPage")

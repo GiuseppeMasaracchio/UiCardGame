@@ -3,28 +3,26 @@ using Godot;
 public partial class DeckBuilder : Control
 {
     [Export] private Card _previewCard;
-    [Export] private LineEdit nameEdit;
-    [Export] private Button confirmButton;
+    [Export] private LineEdit _nameEdit;
+    [Export] private Button _addButton, _exitButton;
     [ExportGroup("BodyButtons")] 
     [Export] private Button attackBuff, attackNerf, healthBuff, healthNerf;
 
     [ExportGroup("AbilityButtons")] 
     [Export] private Button _previousAbilityButton, _nextAbilityButton;
-    [Export] private AbilityButton _abilityButton;
+    [Export] private AbilityButton _displayAbility;
     [Export] private Label _description;
 
     public Deck currentDeck;
     
     private GameTypes.CardInfo cardToGenerate;
 
-    private int sacrifices => (cardToGenerate.attack + cardToGenerate.health + _abilityButton.currentAbilityInfo.minSacrifices) - 1;
+    private int sacrifices => (cardToGenerate.attack + cardToGenerate.health + _displayAbility.currentAbilityInfo.minSacrifices) - 1;
     
     
     
     public override void _Ready()
     {
-        currentDeck = Mediator.Instance.LoadPlayerDeck();
-        
         InitButtons();
         ResetPreviewCard();
     }
@@ -40,7 +38,7 @@ public partial class DeckBuilder : Control
         healthNerf.Pressed += OnHealthNerfButtonPressed;
 
         //Name edit
-        nameEdit.TextChanged += (newText) =>
+        _nameEdit.TextChanged += (newText) =>
         {
             cardToGenerate.name =  newText;
             _previewCard.body.SetName(newText);
@@ -50,7 +48,8 @@ public partial class DeckBuilder : Control
         _previousAbilityButton.Pressed += OnPreviusAbilityButtonPressed;
         _nextAbilityButton.Pressed += OnNextAbilityAbilityButtonPressed;
 
-        confirmButton.Pressed += OnConfirmPressed;
+        _addButton.Pressed += OnAddPressed;
+        _exitButton.Pressed += () => Mediator.Instance.SavePlayerDeck(currentDeck);
     }
 
     private void OnAttackBuffButtonPressed()
@@ -104,11 +103,11 @@ public partial class DeckBuilder : Control
     
     private void UpdateAbilityPreview()
     { 
-        _abilityButton = Mediator.Instance.GetAbilityButton((GameTypes.AbilityID)cardToGenerate.abilityId);
+        _displayAbility = Mediator.Instance.GetAbilityButton((GameTypes.AbilityID)cardToGenerate.abilityId);
         _description.Text = Mediator.Instance.GetAbilityInfo((GameTypes.AbilityID)cardToGenerate.abilityId).descritpion;
     }
 
-    private void OnConfirmPressed()
+    private void OnAddPressed()
     {
         var tempCard = Mediator.Instance.GenerateCard(cardToGenerate);
         tempCard.TransferTo(currentDeck);

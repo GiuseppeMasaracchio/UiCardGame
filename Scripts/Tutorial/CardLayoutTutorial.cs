@@ -1,7 +1,7 @@
 using Godot;
 using System.Threading.Tasks;
 
-public partial class CardLayout : Control
+public partial class CardLayoutTutorial : Control
 {
 	[Export] private Card _giantCard;
 	[Export] private AnimationPlayer _animator;
@@ -11,6 +11,7 @@ public partial class CardLayout : Control
 	private FileAccess _file;
 	private int counter = 0;
 	private Godot.Collections.Array<string> allLines = new();
+	private Timer timer = new ();
 
 
 
@@ -19,11 +20,18 @@ public partial class CardLayout : Control
 		_nextButton.Pressed += LoadNextLine;
 		_file = FileAccess.Open("res://Texts/CardLayoutTutorial.txt", FileAccess.ModeFlags.Read);
 		
-		
+		SetTimer();
 		SetCard();
 		SetLabel();
 	}
 
+	private void SetTimer()
+	{
+		timer.OneShot = false;
+		timer.WaitTime = 0.04f;
+		AddChild(timer);
+	}
+	
 	private void SetCard()
 	{
 		_giantCard.body.SetAbility(
@@ -51,8 +59,11 @@ public partial class CardLayout : Control
 	
 	private async void LoadNextLine()
 	{
-		if(counter == allLines.Count - 1)
+		if (counter == allLines.Count - 1)
+		{
 			Mediator.Instance.NewScene(GameTypes.ScenesID.FirstMatch);
+			return;
+		}
 			
 		_label.VisibleCharacters = 0;
 		_label.Text = allLines[counter];
@@ -76,7 +87,8 @@ public partial class CardLayout : Control
 		foreach (char c in _label.Text)
 		{
 			_label.VisibleCharacters++;
-			await Task.Delay(40);
+			timer.Start();
+			await ToSignal(timer, "timeout");
 		}
 		
 		counter++;

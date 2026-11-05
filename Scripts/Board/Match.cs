@@ -55,6 +55,7 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 
 		boardRef._communicationLabel.NewHint($"{winner} wins!");
 		await Task.Delay(1500);
-		GetTree().Quit();
+
+		Mediator.Instance.NewScene(GameTypes.ScenesID.MainMenu);
 	}
 }

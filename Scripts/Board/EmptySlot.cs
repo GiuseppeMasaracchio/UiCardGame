@@ -5,7 +5,11 @@ public partial class EmptySlot : Panel
 {
 	public override void _Ready()
 	{
-		ChildEnteredTree += (Node n) => ((SlotsContainer)GetParent()).OnCreatureSummon();
+		ChildEnteredTree += (Node n) =>
+		{
+			var idx = GetIndex();
+			((SlotsContainer)GetParent()).UpddateArray(idx, n);
+		};
 	}
 	
 	public override void _GuiInput(InputEvent @event)

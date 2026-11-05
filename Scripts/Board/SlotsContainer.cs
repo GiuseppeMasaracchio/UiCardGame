@@ -3,77 +3,88 @@ using Godot.Collections;
 
 public partial class SlotsContainer : BoxContainer
 {
-	private Array<EmptySlot> slots = new();
+	private Array<Node> slots = new();
+	private Array<int> indexes = new();
 
+	
 	public override void _Ready()
 	{
-		foreach (Node n in GetChildren())
-		{
-			slots.Add(n as EmptySlot);
-			if(GetParent().IsInGroup("P2"))
-				slots.Reverse();
-		}
+		slots = GetChildren();
+		if (GetParent().IsInGroup("P2"))
+			slots.Reverse();
 	}
 
-	public void OnCreatureSummon()
+	public void UpddateArray(int idx, Node newObj)
 	{
-		// for (int i = 0; i < slots.Count - 2; i++)
+		slots[idx] =  newObj;
+
+		// for (int i = 0; i < array.Count - 1 - 2; i++)
 		// {
-		// 	if (slots[i].GetChildOrNull<Card>(0) != null
-		// 	    && slots[i + 1].GetChildOrNull<Card>(0) == null
-		// 	    && slots[i + 2].GetChildOrNull<Card>(0) != null)
+		// 	if (array[i] is Card
+		// 	    && array[i + 1] is EmptySlot
+		// 	    && array[i + 2] is Card)
 		// 		SignalFusion();
 		// }
-		
 	}
-	
+
 	public EmptySlot GetRandomEmptySlot()
 	{
-		var idx = GD.RandRange(0, slots.Count - 1);
-		while(slots[idx].GetChildOrNull<Card>(0) != null)
-			idx = GD.RandRange(0, slots.Count - 1);
+		indexes.Clear();
+		for (int i = 0; i < slots.Count; i++)
+		{
+			if (slots[i] is EmptySlot)
+				indexes.Add(i);
+		}
 		
-		return slots[idx];
+		if (indexes.Count == 0)
+			return null;
+		
+		indexes.Shuffle();
+		return slots[indexes[0]] as EmptySlot;
 	}
+	
 
 	public int GetCreaturesCount()
 	{
-		Array<Card> temp = new();
-
-		Card c;
-		for (int i = 0; i < slots.Count-1; i++)
+		indexes.Clear();
+		for (int i = 0; i < slots.Count; i++)
 		{
-			c = slots[i].GetChildOrNull<Card>(0);
-			if(c != null)
-				temp.Add(c);
+			if(slots[i] is Card)
+				indexes.Add(i);
 		}
-		return temp.Count;
+		return indexes.Count;
 	}
-
+	
 	public Card GetRandomCreature()
 	{
-		Array<Card> temp = new();
+		indexes.Clear();
 		
-		Card c;
-		for (int i = 0; i < slots.Count-1; i++)
+		for (int i = 0; i < slots.Count; i++)
 		{
-			c = slots[i].GetChildOrNull<Card>(0);
-			if(c != null)
-				temp.Add(c);
+			if(slots[i] is Card)
+				indexes.Add(i);
 		}
-		temp.Shuffle();
-		return temp[0];
-	}
-
-	public Card GetCreatureAt(int index)
-	{
-		return slots[index].GetChildOrNull<Card>(0);
-	}
-
-	public void MoveCreatureTo(Card creature, int idx)
-	{
-		if (slots[idx].GetChildCount() > 0) return;
 		
-		creature.TransferTo(slots[idx]);
+		if (indexes.Count == 0)
+			return null;
+		
+		indexes.Shuffle();
+		return slots[indexes[0]] as Card;
 	}
+
+	public Node ReturnAtIndex(int idx)
+	{
+		return 
+			(slots[idx] is Card) ?  
+			slots[idx] as Card 
+			: slots[idx] as EmptySlot;
+	}
+
+	// public void ChangeCreatureSlot(Card creature, int idx)
+	// {
+	// 	if (slots[idx].GetChildCount() > 0)
+	// 		return;
+	// 	
+	// 	creature.TransferTo(slots[idx]);
+	// }
 }

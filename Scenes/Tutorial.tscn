@@ -232,7 +232,6 @@ _boardLayout = NodePath("BoardLayout")
 _skipButton = NodePath("SkipButton")
 
 [node name="CardLayout" type="Control" parent="." unique_id=908012925 node_paths=PackedStringArray("_giantCard", "_animator", "_label", "_nextButton")]
-visible = false
 anchors_preset = 0
 offset_left = 972.0
 offset_top = -59.0
@@ -301,6 +300,7 @@ theme_override_font_sizes/font_size = 100
 text = "Next"
 
 [node name="BoardLayout" type="Control" parent="." unique_id=1424335261]
+visible = false
 anchors_preset = 0
 offset_left = 972.0
 offset_top = -59.0

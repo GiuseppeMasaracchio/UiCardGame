@@ -117,14 +117,14 @@ public partial class Mediator : Node2D
 	{
 		_highlightFrame.SetPosition(Vector2.Zero);
 		_highlightFrame.Reparent(node, false);
-		Vector2 newSize = node.Size;
-		if (node.GetChildCount() > 0)
-		{
-			foreach (Node n in node.GetChildren())
-				newSize += ((Control)n).GetSize();
-		}
-		
-		_highlightFrame.SetSize(newSize);
+		// Vector2 newSize = node.Size;
+		// if (node.GetChildCount() > 0)
+		// {
+		// 	foreach (Node n in node.GetChildren())
+		// 		newSize += ((Control)n).GetSize();
+		// }
+		// _highlightFrame.SetSize(newSize);
+		_highlightFrame.SetSize(node.Size);
 		_highlightFrame.SetVisible(true);
 	}
 
@@ -169,6 +169,11 @@ public partial class Mediator : Node2D
 	public void SaveSettingsData()
 	{
 		_dataHandler.SaveSettings();
+	}
+
+	public void SavePlayerDeck(Deck deck)
+	{
+		_dataHandler.SavePlayersDeck(deck);
 	}
 
 	public Deck LoadPlayerDeck()
