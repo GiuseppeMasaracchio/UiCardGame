@@ -10,7 +10,7 @@ public partial class BoardReferences : Node
     [Export] public Healthbar _healthbar;
     [Export] public PassButton _passButton;
     [Export] public CommunicationLabel _communicationLabel, _abilityDetailsLabel;
-
+    [Export] public SelectionArrow _selectionArrow;
     
     public Card _creatureToSummon;
     public System.Collections.Generic.List<Card> removedCreaturesQueue = new();

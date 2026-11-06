@@ -1,54 +1,54 @@
 using Godot;
 using System;
 using System.Runtime.Intrinsics;
+using System.Threading.Tasks;
 
 public partial class SelectionArrow : Path2D
 {
-	[Export] private Line2D trail;
-	[Export] private Sprite2D head;
+	[Export] private Line2D _trail;
+	[Export] private Sprite2D _head;
 
-	private Vector2 startPoint, endPoint;
+	private Vector2 lerpedPosition;
 
 
 	private bool beginAnimation = false;
 	private Vector2 endPositionAnimation;
-	public override void _Process(double delta)
-	{
-		if (!beginAnimation) return;
-
-		endPositionAnimation = new Vector2(
-			Mathf.Lerp(startPoint.X, endPoint.Y, 0.5f)
-			,Mathf.Lerp(startPoint.Y, endPoint.Y, 0.5f) 
-			);
-		Curve.SetPointPosition(1, endPositionAnimation);
-		foreach(var point in Curve.GetBakedPoints())
-			trail.AddPoint(point);
-
-		int lastIdx = trail.GetPointCount() - 1;
-		head.SetGlobalPosition(trail.ToGlobal(
-				trail.GetPointPosition(lastIdx)
-			)
-		);
-		
-		beginAnimation = false;
-	}
 	
-	public void SetNewPath(Vector2 startPosition, Vector2 endPosition)
+	
+	public async Task SetNewPath(Vector2 startPosition, Vector2 endPosition)
 	{
-		startPoint = startPosition;
-		endPoint = endPosition;
+		SetVisible(true);
 		
-		
-		//Duplica per non sovrascrivere risorse
-		Curve = (Curve2D)Curve.Duplicate();
+		Curve.ClearPoints();
+		_trail.ClearPoints();
 		
 		Curve.AddPoint(startPosition);
-		Curve.AddPoint(endPosition);
-		//Aggiunge la curvatura alla linea
-		Curve.SetPointIn(1, new Vector2(-200, -25));
+		Curve.SetPointIn(0, Vector2.Left * 1000);
 		
-		trail.ClearPoints();
+		Curve.AddPoint(endPosition);
+		Curve.SetPointIn(1, Vector2.Left * 1000);
+		
+		//Aggiungi la scia
+		foreach(var point in Curve.GetBakedPoints())
+			_trail.AddPoint(point);
 
-		beginAnimation = true;
+		var idx = _trail.GetPointCount() - 1;
+		var endPosiiton = _trail.GetPointPosition(idx);
+		var globalEndPosition = _trail.ToGlobal(endPosiiton);
+		_head.SetGlobalPosition(globalEndPosition);
+
+		await Task.Delay(300);
+		SetVisible(false);
+		
+		//
+		// Curve.SetPointPosition(1, endPositionAnimation);
+		// foreach(var point in Curve.GetBakedPoints())
+		// 	trail.AddPoint(point);
+		//
+		// int lastIdx = trail.GetPointCount() - 1;
+		// head.SetGlobalPosition(trail.ToGlobal(
+		// 		trail.GetPointPosition(lastIdx)
+		// 	)
+		// );
 	}
 }

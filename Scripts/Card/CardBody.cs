@@ -16,13 +16,6 @@ public partial class CardBody : Node
 	public override void _Ready()
 	{
 		startingStats = currentStats;
-		_abilitiesContainer.ChildEnteredTree += (Node n) =>
-		{
-			if (GetChildCount() < 1) 
-				return;
-
-			_abilitiesContainer.Columns = 2;
-		};
 	}
 	
 	public void SetAbility(AbilityButton button)
@@ -44,8 +37,7 @@ public partial class CardBody : Node
 	{
 		sacrificesNeeded = sacrifices;
 		
-		for(int i = 0; i < sacrifices; i++)
-			_sacrificesLabel.Text += "/";
+		_sacrificesLabel.Text = $"{sacrificesNeeded}";
 	}
 
 	public void Reset()

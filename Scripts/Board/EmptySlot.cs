@@ -1,15 +1,18 @@
 using Godot;
 using System;
+using System.Security.Cryptography.X509Certificates;
 
 public partial class EmptySlot : Panel
 {
+	public Card currentCreature { private set; get; }
+
 	public override void _Ready()
 	{
 		ChildEnteredTree += (Node n) =>
-		{
-			var idx = GetIndex();
-			((SlotsContainer)GetParent()).UpddateArray(idx, n);
-		};
+			currentCreature = n as Card;
+		
+		ChildExitingTree +=  (Node n) => 
+			currentCreature = null;
 	}
 	
 	public override void _GuiInput(InputEvent @event)

@@ -42,7 +42,7 @@ public partial class Mediator : Node2D
 		
 		public void OnSlotClick(EmptySlot s)
 		{
-			if(s.GetParent().IsInGroup("P2")) return;
+			if(s.GetParent().GetParent().IsInGroup("P2")) return;
 			
 			_boardReferences.SummonSystem.SetSlot(s);
 		}
@@ -117,13 +117,7 @@ public partial class Mediator : Node2D
 	{
 		_highlightFrame.SetPosition(Vector2.Zero);
 		_highlightFrame.Reparent(node, false);
-		// Vector2 newSize = node.Size;
-		// if (node.GetChildCount() > 0)
-		// {
-		// 	foreach (Node n in node.GetChildren())
-		// 		newSize += ((Control)n).GetSize();
-		// }
-		// _highlightFrame.SetSize(newSize);
+		
 		_highlightFrame.SetSize(node.Size);
 		_highlightFrame.SetVisible(true);
 	}

@@ -3,81 +3,64 @@ using Godot.Collections;
 
 public partial class SlotsContainer : BoxContainer
 {
-	private Array<Node> slots = new();
-	private Array<int> indexes = new();
+	private Array<EmptySlot> slots = new();
 
+	//Aggiungere la freccia
 	
 	public override void _Ready()
 	{
-		slots = GetChildren();
-		if (GetParent().IsInGroup("P2"))
+		foreach (Node n in GetChildren())
+			slots.Add((EmptySlot)n);
+		
+		if(GetParent().IsInGroup("P2"))
 			slots.Reverse();
 	}
 
-	public void UpddateArray(int idx, Node newObj)
-	{
-		slots[idx] =  newObj;
-
-		// for (int i = 0; i < array.Count - 1 - 2; i++)
-		// {
-		// 	if (array[i] is Card
-		// 	    && array[i + 1] is EmptySlot
-		// 	    && array[i + 2] is Card)
-		// 		SignalFusion();
-		// }
-	}
-
+	
 	public EmptySlot GetRandomEmptySlot()
 	{
-		indexes.Clear();
-		for (int i = 0; i < slots.Count; i++)
+		var temp = slots;
+		for (int i = 0; i < temp.Count; i++)
 		{
-			if (slots[i] is EmptySlot)
-				indexes.Add(i);
+			if(temp[i].currentCreature != null)
+				temp.RemoveAt(i);
 		}
-		
-		if (indexes.Count == 0)
-			return null;
-		
-		indexes.Shuffle();
-		return slots[indexes[0]] as EmptySlot;
+		temp.Shuffle();
+		return temp[0];
 	}
 	
 
 	public int GetCreaturesCount()
 	{
-		indexes.Clear();
-		for (int i = 0; i < slots.Count; i++)
-		{
-			if(slots[i] is Card)
-				indexes.Add(i);
-		}
-		return indexes.Count;
+		int count = 0;		
+		
+		foreach(var slot in slots)
+			if(slot.currentCreature != null)
+				count++;
+		
+		return count;
 	}
 	
 	public Card GetRandomCreature()
 	{
-		indexes.Clear();
+		Array<Card> temp = new Array<Card>();
 		
-		for (int i = 0; i < slots.Count; i++)
-		{
-			if(slots[i] is Card)
-				indexes.Add(i);
-		}
+		foreach (var s in slots)
+			if(s.currentCreature != null)
+				temp.Add(s.currentCreature);
 		
-		if (indexes.Count == 0)
-			return null;
-		
-		indexes.Shuffle();
-		return slots[indexes[0]] as Card;
+		temp.Shuffle();
+		return temp[0];
 	}
 
 	public Node ReturnAtIndex(int idx)
 	{
-		return 
-			(slots[idx] is Card) ?  
-			slots[idx] as Card 
-			: slots[idx] as EmptySlot;
+		var temp = slots[idx].GetChildOrNull<Node>(0);
+
+		if (temp is Card c)
+			return c;
+		
+		return slots[idx];
 	}
 
 	// public void ChangeCreatureSlot(Card creature, int idx)
