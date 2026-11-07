@@ -23,8 +23,13 @@ public partial class BoardReferences : Node
         {
             if (_aP == value) return;
             _aP = value;
-            match.OnActivePlayerChange();
+            Foo();
         }
+    }
+
+    private async void Foo()
+    {
+        await  match.OnActivePlayerChange();
     }
 
     public bool hasP1Drawn;
@@ -73,13 +78,13 @@ public partial class BoardReferences : Node
         _communicationLabel.NewHint("Select a card");
     }
 
-    public void Fight()
+    public async Task Fight()
     {
         if (activePlayer == 1) { 
-            FightingSystem.P1Attacks();
+            await FightingSystem.P1Attacks();
             return; 
         }
-        FightingSystem.P2Attacks();
+        await FightingSystem.P2Attacks();
     }
     
 }

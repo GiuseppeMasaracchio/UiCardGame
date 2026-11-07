@@ -13,19 +13,19 @@ point_count = 2
 load_path = "res://.godot/imported/white-dotted-line.svg-0a53ee2664dd18f41c2512b0711560be.ctex"
 
 [node name="SelectionArrow" type="Path2D" unique_id=456333246 node_paths=PackedStringArray("_trail", "_head")]
-visible = false
 curve = SubResource("Curve2D_sylbv")
 script = ExtResource("1_2y6rw")
-_trail = NodePath("Line2D")
-_head = NodePath("Line2D/Sprite2D")
+_trail = NodePath("Trail")
+_head = NodePath("Head")
 
-[node name="Line2D" type="Line2D" parent="." unique_id=1604915721]
-width = 20.0
+[node name="Trail" type="Line2D" parent="." unique_id=1604915721]
+width = 40.0
 width_curve = SubResource("Curve_8naen")
 texture = SubResource("CompressedTexture2D_kn26s")
 texture_mode = 1
 end_cap_mode = 1
 
-[node name="Sprite2D" type="Sprite2D" parent="Line2D" unique_id=1385021619]
-scale = Vector2(0.71, 0.71)
+[node name="Head" type="Sprite2D" parent="." unique_id=1385021619]
+rotation = -1.5707964
+scale = Vector2(0.3, 0.3)
 texture = ExtResource("3_1iax3")

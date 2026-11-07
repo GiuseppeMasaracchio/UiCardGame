@@ -11,26 +11,27 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 		boardRef.activePlayer = GD.RandRange(1, 2);
 	}
 
-	public void PassButtonPressed()
+	public async Task PassButtonPressed()
 	{
-		
-		PassTurn();
+		await PassTurn();
 		if(!boardRef.hasP1Drawn)
 			boardRef._passButton.Reset();
 	}
 			
-	private void PassTurn()
+	private async Task PassTurn()
 	{
 		if (boardRef._creatureToSummon != null) return;
 		if (boardRef.activePlayer == 1 && !boardRef.hasP1Drawn) return;
 		
-		if (boardRef.canAttack) boardRef.Fight();
+		if (boardRef.canAttack) 
+			await boardRef.Fight();
+		
 		else boardRef.canAttack = true;
 
 		boardRef.activePlayer = (boardRef.activePlayer == 1) ? 2 : 1;
 	}
 				
-	public async void OnActivePlayerChange()
+	public async Task OnActivePlayerChange()
 	{
 		if (boardRef.activePlayer == 2)
 		{

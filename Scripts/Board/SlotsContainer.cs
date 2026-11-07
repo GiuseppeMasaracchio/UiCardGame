@@ -3,14 +3,12 @@ using Godot.Collections;
 
 public partial class SlotsContainer : BoxContainer
 {
-	private Array<EmptySlot> slots = new();
+	[Export] private Array<EmptySlot> slots = new();
 
 	//Aggiungere la freccia
 	
 	public override void _Ready()
 	{
-		foreach (Node n in GetChildren())
-			slots.Add((EmptySlot)n);
 		
 		if(GetParent().IsInGroup("P2"))
 			slots.Reverse();
@@ -19,7 +17,7 @@ public partial class SlotsContainer : BoxContainer
 	
 	public EmptySlot GetRandomEmptySlot()
 	{
-		var temp = slots;
+		var temp = slots.Duplicate();
 		for (int i = 0; i < temp.Count; i++)
 		{
 			if(temp[i].currentCreature != null)
@@ -55,12 +53,11 @@ public partial class SlotsContainer : BoxContainer
 
 	public Node ReturnAtIndex(int idx)
 	{
-		var temp = slots[idx].GetChildOrNull<Node>(0);
-
-		if (temp is Card c)
-			return c;
+		if(slots[idx].GetChildCount() == 0)
+			return slots[idx];
 		
-		return slots[idx];
+		var temp = slots[idx].GetChildOrNull<Card>(0);
+		return temp;
 	}
 
 	// public void ChangeCreatureSlot(Card creature, int idx)

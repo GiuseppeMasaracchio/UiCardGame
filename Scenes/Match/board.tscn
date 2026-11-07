@@ -49,6 +49,7 @@ layout_mode = 0
 layout_mode = 1
 
 [node name="AbilitiesDetailsLabel" type="Control" parent="." unique_id=1192579595 node_paths=PackedStringArray("_label")]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -70,12 +71,9 @@ grow_vertical = 2
 scale = Vector2(0.1, 0.1)
 theme_override_font_sizes/font_size = 100
 theme_override_styles/normal = SubResource("StyleBoxFlat_u6c2y")
-text = "Prova"
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
-
-[node name="Timer" type="Timer" parent="AbilitiesDetailsLabel" unique_id=352649769]
 
 [node name="UI" type="Control" parent="." unique_id=1266989230]
 anchors_preset = 0
@@ -118,10 +116,8 @@ offset_bottom = 1362.0
 scale = Vector2(0.1, 0.1)
 theme_override_font_sizes/font_size = 800
 theme_override_styles/normal = SubResource("StyleBoxFlat_qlllu")
-text = "Prova"
 horizontal_alignment = 1
 
-[node name="Timer" type="Timer" parent="UI/CommunicationLabel" unique_id=403724153]
-
 [node name="SelectionArrow" parent="UI" unique_id=456333246 instance=ExtResource("7_uqm1k")]
+visible = false
 scale = Vector2(0.3, 0.3)

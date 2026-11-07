@@ -1,50 +1,63 @@
 using Godot;
 using Godot.Collections;
+using System.Threading.Tasks;
 
 public partial class FightingSystem (BoardReferences boardRef) : Node
 {
 	private Node attacker, defender;
 	private Vector2 startPosition, endPostion;
 
-	public async void P1Attacks()
+	public async Task P1Attacks()
 	{
-		for (int i = 0; i < 4; i++)
+		for (int i = 0; i <= 4; i++)
 		{
 			attacker = boardRef._p1.slotsContainer.ReturnAtIndex(i);
 			defender = boardRef._p2.slotsContainer.ReturnAtIndex(i);
 			
+			Vector2 endPos =  ((Control)defender).GetGlobalRect().GetCenter();
 			
-			await boardRef._selectionArrow.SetNewPath(((Control)attacker).GlobalPosition, ((Control)defender).GlobalPosition);
 
-			if (attacker is not Card a) continue;
+			if (attacker is not Card a) 
+				continue;
+			
 
+			Vector2 startPos = a.GetGlobalRect().GetCenter();
+			await boardRef._selectionArrow.SetNewPath(startPos, endPos);
+			
+			
 			if (defender is not Card d)
 			{
 				boardRef._healthbar.DamageP2(a.body.GetAttack());
 				continue;
 			}
-
+			
 			int newHp = d.body.GetHealth() - a.body.GetAttack();
 			if (newHp <= 0)
 			{
 				d.TransferTo(boardRef._p2.removedDeck);
+				continue;
 			}
-			else
-				d.body.SetStats(d.body.GetAttack(), newHp);
+			
+			d.body.SetStats(d.body.GetAttack(), newHp);
 		}
 	}
 
-	public async void P2Attacks()
+	public async Task P2Attacks()
 	{
-		for (int i = 0; i < 4; i++)
+		for (int i = 0; i <= 4; i++)
 		{
 			attacker = boardRef._p2.slotsContainer.ReturnAtIndex(i);
 			defender = boardRef._p1.slotsContainer.ReturnAtIndex(i);
 			
-			await boardRef._selectionArrow.SetNewPath(((Control)attacker).GlobalPosition, ((Control)defender).GlobalPosition);
+			Vector2 endPos =  ((Control)defender).GetGlobalRect().GetCenter();
+			
 			
 
-			if (attacker is not Card a) continue;
+			if (attacker is not Card a) 
+				continue;
+			
+			Vector2 startPos = a.GetGlobalRect().GetCenter();
+			await boardRef._selectionArrow.SetNewPath(startPos, endPos);
 
 			if (defender is not Card d)
 			{
@@ -56,9 +69,10 @@ public partial class FightingSystem (BoardReferences boardRef) : Node
 			if (newHp <= 0)
 			{
 				d.TransferTo(boardRef._p1.removedDeck);
+				continue;
 			}
-			else
-				d.body.SetStats(d.body.GetAttack(), newHp);
+			
+			d.body.SetStats(d.body.GetAttack(), newHp);
 		}
 	}
 }

@@ -43,6 +43,9 @@ public partial class CardBody : Node
 	public void Reset()
 	{
 		currentStats = startingStats;
+		
+		_attackLabel.Text = currentStats.X.ToString();
+		_healthLabel.Text = currentStats.Y.ToString();
 	}
 
 	public int GetAttack()
