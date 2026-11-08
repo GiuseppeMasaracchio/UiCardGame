@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Transactions;
 
 public partial class CardBody : Node
 {
@@ -61,5 +62,13 @@ public partial class CardBody : Node
 	public int GetSacrifices()
 	{
 		return  sacrificesNeeded;
+	}
+
+	public GameTypes.AbilityID GetAbilityId()
+	{
+		if (currentAbility == null
+		    || currentAbility.currentAbilityInfo.Equals(null))
+			return 0;
+		return currentAbility.currentAbilityInfo.id;
 	}
 }

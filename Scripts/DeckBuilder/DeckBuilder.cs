@@ -5,6 +5,7 @@ public partial class DeckBuilder : Control
     [Export] private Card _previewCard;
     [Export] private LineEdit _nameEdit;
     [Export] private Button _addButton, _exitButton;
+    [Export] private VBoxContainer _deckPreview;
     [ExportGroup("BodyButtons")] 
     [Export] private Button attackBuff, attackNerf, healthBuff, healthNerf;
 
@@ -13,7 +14,8 @@ public partial class DeckBuilder : Control
     [Export] private AbilityButton _displayAbility;
     [Export] private Label _description;
 
-    public Deck currentDeck;
+    
+    public Deck resultDeck;
     
     private GameTypes.CardInfo cardToGenerate;
 
@@ -25,6 +27,13 @@ public partial class DeckBuilder : Control
     {
         InitButtons();
         ResetPreviewCard();
+    }
+
+    public void RemoveEntry(CreaturePreview preview)
+    {
+        foreach(var c in _deckPreview.GetChildren())
+           if(c == preview)
+            _deckPreview.RemoveChild(c);
     }
 
     private void InitButtons()
@@ -49,7 +58,7 @@ public partial class DeckBuilder : Control
         _nextAbilityButton.Pressed += OnNextAbilityAbilityButtonPressed;
 
         _addButton.Pressed += OnAddPressed;
-        _exitButton.Pressed += () => Mediator.Instance.SavePlayerDeck(currentDeck);
+        _exitButton.Pressed += () => Mediator.Instance.SavePlayerDeck(resultDeck);
     }
 
     private void OnAttackBuffButtonPressed()
@@ -110,8 +119,14 @@ public partial class DeckBuilder : Control
     private void OnAddPressed()
     {
         var tempCard = Mediator.Instance.GenerateCard(cardToGenerate);
-        tempCard.TransferTo(currentDeck);
-        currentDeck.cardArray.Add(tempCard);
+        var tempPreview = new CreaturePreview(this);
+        
+        tempPreview.SetNewPreview(tempCard);
+        _deckPreview.AddChild(tempPreview);
+        
+        tempCard.TransferTo(resultDeck);
+        resultDeck.cardArray.Add(tempCard);
+        
         ResetPreviewCard();
     }
 

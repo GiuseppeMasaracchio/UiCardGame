@@ -3,8 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://3x5nt1ig05ax" path="res://Sprites/WhiteSprite.png" id="1_cs1jj"]
 [ext_resource type="Script" uid="uid://d3mmwlvn4fdkh" path="res://Scripts/Tutorial/Tutorial.cs" id="2_3j26a"]
 [ext_resource type="PackedScene" uid="uid://2xhmi85i226w" path="res://Scenes/Card/card.tscn" id="2_cs1jj"]
-[ext_resource type="Script" uid="uid://0ieuos1ha0lg" path="res://Scripts/Tutorial/CardLayout.cs" id="3_rlm2d"]
+[ext_resource type="Script" uid="uid://0ieuos1ha0lg" path="res://Scripts/Tutorial/CardLayoutTutorial.cs" id="3_rlm2d"]
 [ext_resource type="PackedScene" uid="uid://bnukoakegahi8" path="res://Scenes/highlight_frame.tscn" id="3_uo1fs"]
+[ext_resource type="Script" uid="uid://dudxx55d6bcck" path="res://Scripts/Tutorial/BoardLayoutTutorial.cs" id="5_3j26a"]
 
 [sub_resource type="Animation" id="Animation_x7a1n"]
 resource_name = "CardAbility"
@@ -308,6 +309,7 @@ offset_right = 972.0
 offset_bottom = -59.0
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.75
+script = ExtResource("5_3j26a")
 
 [node name="Label" type="Label" parent="BoardLayout" unique_id=307228080]
 layout_mode = 0

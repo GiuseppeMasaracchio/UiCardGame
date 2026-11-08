@@ -80,4 +80,17 @@ public partial class PlayerReferences : Node
 		manabar.IncreaseMaxMana();
 		manabar.Refillmana();
 	}
+
+	public void ResetDecks()
+	{
+		foreach (var c in slotsContainer.slots)
+		{
+			var creature = c.GetChildOrNull<Card>(0);
+			if(creature != null)
+				creature.TransferTo(creaturesDeck);
+		}
+		
+		foreach(var c in removedDeck.cardArray)
+			c.TransferTo(creaturesDeck);
+	}
 }

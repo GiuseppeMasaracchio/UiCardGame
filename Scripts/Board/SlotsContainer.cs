@@ -3,7 +3,7 @@ using Godot.Collections;
 
 public partial class SlotsContainer : BoxContainer
 {
-	[Export] private Array<EmptySlot> slots = new();
+	[Export] public Array<EmptySlot> slots = new();
 
 	//Aggiungere la freccia
 	

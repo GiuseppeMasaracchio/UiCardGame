@@ -86,5 +86,5 @@ public partial class BoardReferences : Node
         }
         await FightingSystem.P2Attacks();
     }
-    
+
 }

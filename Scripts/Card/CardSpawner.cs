@@ -12,7 +12,8 @@ public partial class CardSpawner : Node
 		tempCard.SetCreaturesName(cardToGenerate.name);
 		tempCard.body.SetStats(cardToGenerate.attack, cardToGenerate.health);
 		
-		int sacrifices = cardToGenerate.attack + cardToGenerate.health - 1 - Mediator.Instance.GetAbilityInfo((GameTypes.AbilityID)cardToGenerate.abilityId).minSacrifices;
+		int sacrifices = Mediator.Instance.GetAbilityInfo((GameTypes.AbilityID)cardToGenerate.abilityId).minSacrifices;
+		sacrifices += cardToGenerate.attack + cardToGenerate.health - 1;
 		tempCard.body.SetSacrifices(sacrifices);
 		
 		if ((GameTypes.AbilityID)cardToGenerate.abilityId != GameTypes.AbilityID.nothing)

@@ -18,10 +18,12 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 			return;
 		}
 
-		string hint = (c.body.GetSacrifices() == boardRef.removedCreaturesQueue.Count)
+		int remaining = c.body.GetSacrifices() - boardRef.removedCreaturesQueue.Count;
+
+		string hint = remaining <= 0
 			? "Select a slot"
-			: $"Sacrifice {c.body.GetSacrifices() - boardRef.removedCreaturesQueue.Count} more";
-					
+			: $"Sacrifice {remaining} more";
+		
 		boardRef._communicationLabel.NewHint(hint);
 				
 		Mediator.Instance.StartHighlighting(c);
@@ -43,17 +45,17 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 	public void SacrificeCreature(Card c)
 	{
 		if (!boardRef.hasP1Drawn) return;
-		if(boardRef._creatureToSummon.body.GetSacrifices() - boardRef.removedCreaturesQueue.Count - 1 < 0) return;
+		if(boardRef._creatureToSummon.body.GetSacrifices() - boardRef.removedCreaturesQueue.Count == 0) return;
 		
 		boardRef.removedCreaturesQueue.Add(c);
 		//se è un token rimettilo nel mazzo
 		c.TransferTo(c.isToken ? boardRef._p1.tokensDeck : boardRef._p1.removedDeck);
 				
-				
-		string hint = (c.body.GetSacrifices() == boardRef.removedCreaturesQueue.Count) ? 
-			"Select a slot"
-			: 
-			$"Sacrifice {c.body.GetSacrifices() - boardRef.removedCreaturesQueue.Count} more";
+		int remaining = boardRef._creatureToSummon.body.GetSacrifices() - (boardRef.removedCreaturesQueue.Count);
+
+		string hint = remaining <= 0
+			? "Select a slot"
+			: $"Sacrifice {remaining} more";
 					
 		boardRef._communicationLabel.NewHint(hint);
 	}

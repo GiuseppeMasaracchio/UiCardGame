@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bjnuwqt2n1qwo"]
 
-[ext_resource type="Script" uid="uid://cw1q4j163jdyi" path="res://Scripts/PlayerReferences.cs" id="1_1aaov"]
+[ext_resource type="Script" uid="uid://cw1q4j163jdyi" path="res://Scripts/Board/PlayerReferences.cs" id="1_1aaov"]
 [ext_resource type="PackedScene" uid="uid://bjyk3sokfrpl3" path="res://Scenes/UI/Board/manabar.tscn" id="1_syyrk"]
 [ext_resource type="PackedScene" uid="uid://vs65j2rr0iis" path="res://Scenes/Match/slots_container.tscn" id="1_vkdmi"]
 [ext_resource type="Script" uid="uid://cgk6ihnt1ubyw" path="res://Scripts/Board/Deck.cs" id="2_dt8a4"]

@@ -65,8 +65,6 @@ public partial class Mediator : Node2D
 			if(ActivateAbility(ab,  owner))
 				_boardReferences._p1.manabar.SpendMana(ab.manaCost);
 		}
-		
-		
 
 		public void OnAbilityHovered(Card owner, string abilityDescription)
 		{
@@ -77,8 +75,8 @@ public partial class Mediator : Node2D
 		{
 			_boardReferences._abilityDetailsLabel.HideDescription();
 		}
-		
 	#endregion
+	
 	public Card GenerateCard(GameTypes.CardInfo cardToGenerate)
 	{
 		return _cardSpawner.GenerateCard(cardToGenerate);
@@ -101,6 +99,7 @@ public partial class Mediator : Node2D
 	
 	private bool ActivateAbility(GameTypes.AbilityInfo ability, Card owner)
 	{
+		if (!_boardReferences.hasP1Drawn) return false;
 		if (owner == null) return false;
 		if (owner.GetState() == GameTypes.CardStates.inHand) return false;
 		
@@ -146,9 +145,9 @@ public partial class Mediator : Node2D
 		_boardReferences = boardRef;
 	}
 
-	public void EndMatch(string winner)
+	public async void EndMatch(string winner)
 	{
-		_boardReferences.match.End(winner);
+		await _boardReferences.match.End(winner);
 	}
 
 	public Godot.Collections.Dictionary<string, Variant> LoadSettingsData()

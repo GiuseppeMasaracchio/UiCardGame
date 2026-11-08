@@ -9,8 +9,12 @@ public partial class Manabar : Control
 	public int maxMana = 0, currentMana;
 	public void IncreaseMaxMana()
 	{
+		if (maxMana >= _bars.Length)
+			return;
+
 		_bars[maxMana].SetVisible(true);
-		if(maxMana < 4) maxMana++;
+		maxMana++;
+
 		UpdateLabel();
 	}
 
@@ -29,8 +33,6 @@ public partial class Manabar : Control
 
 	public void Refillmana()
 	{
-		// foreach (Panel b in _bars)
-		// 	b.SetModulate(Colors.Aqua);
 		for(currentMana = 0; currentMana < maxMana; currentMana++)
 			_bars[currentMana].Modulate = Colors.Aqua;
 		
@@ -39,9 +41,15 @@ public partial class Manabar : Control
 
 	public void SpendMana(int cost)
 	{
-		for (;currentMana == currentMana - cost; currentMana--)
+		if (cost < 0 || cost > currentMana)
+			return;
+
+		for (int i = 0; i < cost; i++)
+		{
+			currentMana--;
 			_bars[currentMana].Modulate = Colors.White;
-		
+		}
+
 		UpdateLabel();
 	}
 

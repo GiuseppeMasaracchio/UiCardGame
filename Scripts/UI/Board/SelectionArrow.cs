@@ -9,12 +9,11 @@ public partial class SelectionArrow : Path2D
 	private Vector2 localStartPosition, localEndPosition;
 
 
-	public async Task SetNewPath(Vector2 startPosition, Vector2 endPosition)
+	public async Task SetNewPath(Vector2 startPosition, Vector2 endPosition, bool flipped)
 	{
 		SetVisible(true);
 		
 		Curve.ClearPoints();
-		_trail.ClearPoints();
 		
 		localStartPosition = ToLocal(startPosition);
 		localEndPosition = ToLocal(endPosition);
@@ -26,30 +25,21 @@ public partial class SelectionArrow : Path2D
 		//Curve.SetPointIn(1, Vector2.Left * 1000);
 		
 		//Aggiungi la scia
+		_trail.ClearPoints();
 		foreach (var point in Curve.GetBakedPoints())
 		{
 			Vector2 globalPoint = ToGlobal(point);
-			_trail.AddPoint(_trail.ToLocal(globalPoint));
+			_trail.AddPoint(globalPoint);
 		}
 		
 		
 		// var idx = _trail.GetPointCount() - 1;
 		// var endPosiiton = _trail.GetPointPosition(idx);
 		// var globalEndPosition = _trail.ToGlobal(endPosiiton);
+		_head.FlipV = flipped;
 		_head.SetGlobalPosition(endPosition);
 
 		await Task.Delay(1000);
 		SetVisible(false);
-		
-		//
-		// Curve.SetPointPosition(1, endPositionAnimation);
-		// foreach(var point in Curve.GetBakedPoints())
-		// 	trail.AddPoint(point);
-		//
-		// int lastIdx = trail.GetPointCount() - 1;
-		// head.SetGlobalPosition(trail.ToGlobal(
-		// 		trail.GetPointPosition(lastIdx)
-		// 	)
-		// );
 	}
 }

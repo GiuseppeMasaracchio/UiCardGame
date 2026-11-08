@@ -9,18 +9,6 @@ public partial class Healthbar : Control
 	{
 		_p1Hp.ChildEnteredTree += (Node n) => ((Panel)n).Modulate = Colors.Blue;
 		_p2Hp.ChildEnteredTree += (Node n) => ((Panel)n).Modulate = Colors.Red;
-
-		_p1Hp.ChildExitingTree += (Node n) =>
-		{
-			if (_p1Hp.GetChildCount() == 0)
-				Mediator.Instance.EndMatch("P2");
-		};
-
-		_p2Hp.ChildExitingTree += (Node n) =>
-		{
-			if (_p2Hp.GetChildCount() == 0)
-				Mediator.Instance.EndMatch("P1");
-		};
 	}
 
 	public void DamageP1(int dmg)
@@ -29,6 +17,9 @@ public partial class Healthbar : Control
 		
 		for(int i = 0; i < target; i++)
 			_p1Hp.GetChild(0).Reparent(_p2Hp);
+		
+		if (_p1Hp.GetChildCount() <= 0)
+			Mediator.Instance.EndMatch("P2");
 	}
 
 	public void DamageP2(int dmg)
@@ -37,5 +28,8 @@ public partial class Healthbar : Control
 		
 		for(int i = 0; i < target; i++)
 			_p2Hp.GetChild(0).Reparent(_p1Hp);
+		
+		if (_p2Hp.GetChildCount() <= 0)
+			Mediator.Instance.EndMatch("P1");
 	}
 }

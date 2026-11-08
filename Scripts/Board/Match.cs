@@ -50,13 +50,15 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 		boardRef._passButton.Reset();
 	}
 
-	public async void End(string winner)
+	public async Task End(string winner)
 	{
 		boardRef.activePlayer = 0;
 
 		boardRef._communicationLabel.NewHint($"{winner} wins!");
-		await Task.Delay(1500);
-
+		await Task.Delay(500);
+		
+		boardRef._p1.ResetDecks();
+		Mediator.Instance.SavePlayerDeck(boardRef._p1.creaturesDeck);
 		Mediator.Instance.NewScene(GameTypes.ScenesID.MainMenu);
 	}
 }

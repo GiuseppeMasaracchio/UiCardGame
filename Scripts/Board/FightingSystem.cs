@@ -22,7 +22,7 @@ public partial class FightingSystem (BoardReferences boardRef) : Node
 			
 
 			Vector2 startPos = a.GetGlobalRect().GetCenter();
-			await boardRef._selectionArrow.SetNewPath(startPos, endPos);
+			await boardRef._selectionArrow.SetNewPath(startPos, endPos, false);
 			
 			
 			if (defender is not Card d)
@@ -57,7 +57,7 @@ public partial class FightingSystem (BoardReferences boardRef) : Node
 				continue;
 			
 			Vector2 startPos = a.GetGlobalRect().GetCenter();
-			await boardRef._selectionArrow.SetNewPath(startPos, endPos);
+			await boardRef._selectionArrow.SetNewPath(startPos, endPos, true);
 
 			if (defender is not Card d)
 			{

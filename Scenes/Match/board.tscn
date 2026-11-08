@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dkllkriu7a04u" path="res://Scenes/UI/Board/healthbar.tscn" id="4_7ohde"]
 [ext_resource type="PackedScene" uid="uid://nvoqrdqtt5ch" path="res://Scenes/UI/Board/pass_button.tscn" id="5_x1pfr"]
 [ext_resource type="Script" uid="uid://ci6h082sybk0j" path="res://Scripts/UI/Board/CommunicationLabel.cs" id="6_4l5f1"]
-[ext_resource type="PackedScene" uid="uid://dx02utbwot7ke" path="res://Scenes/UI/selection_arrow.tscn" id="7_uqm1k"]
+[ext_resource type="PackedScene" uid="uid://dx02utbwot7ke" path="res://Scenes/UI/Board/selection_arrow.tscn" id="7_uqm1k"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u6c2y"]
 bg_color = Color(0.20990813, 0.20990813, 0.20990801, 1)

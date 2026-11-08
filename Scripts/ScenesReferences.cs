@@ -6,7 +6,7 @@ public partial class ScenesReferences : Node
 	private PackedScene tutorialPackedScene = GD.Load<PackedScene>("res://Scenes/Tutorial.tscn");
 	private PackedScene mainMenuPackedScene = GD.Load<PackedScene>("res://Scenes/UI/Menu/main_menu.tscn");
 	private PackedScene matchPackedScene = GD.Load<PackedScene>("res://Scenes/Match/board.tscn");
-	private PackedScene deckBuilderPackedScene = GD.Load<PackedScene>("res://Scenes/deck_builder.tscn");
+	private PackedScene deckBuilderPackedScene = GD.Load<PackedScene>("res://Scenes/DeckBuilder/deck_builder.tscn");
 
 	
 	public GameTypes.ScenesID currentScene;
@@ -60,8 +60,8 @@ public partial class ScenesReferences : Node
 				var deck = Mediator.Instance.LoadPlayerDeck();
 				
 				if(deck == null)
-					Mediator.Instance.GetTutorialDeck(deckBuilder.currentDeck);
-				else deckBuilder.currentDeck = deck;
+					Mediator.Instance.GetTutorialDeck(deckBuilder.resultDeck);
+				else deckBuilder.resultDeck = deck;
 				
 				Mediator.Instance.GetTree().ChangeSceneToNode(deckBuilder);
 				break;

@@ -22,6 +22,23 @@ public partial class DataHandler : RefCounted
 	{
 		foreach (var c in deck.cardArray)
 		{
+			if (c == null)
+			{
+				GD.PrintErr("Card null");
+				return;
+			}
+			if (c.body == null)
+			{
+				GD.PrintErr("Body null");
+				return;
+			}
+
+			if (c.body.currentAbility == null)
+			{
+				GD.PrintErr("Ability null");
+				return;
+			}
+
 			cardData.Clear();
 			cardData.Add("Attack", c.body.GetAttack());
 			cardData.Add("Health",  c.body.GetHealth());
