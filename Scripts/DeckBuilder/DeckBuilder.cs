@@ -2,10 +2,10 @@ using Godot;
 
 public partial class DeckBuilder : Control
 {
-    [Export] private Card _previewCard;
+    [Export] private Card _giantCard, _deckEntryPreview;
     [Export] private LineEdit _nameEdit;
     [Export] private Button _addButton, _exitButton;
-    [Export] private VBoxContainer _deckPreview;
+    [Export] private VBoxContainer _deckPreviewContainer;
     [ExportGroup("BodyButtons")] 
     [Export] private Button attackBuff, attackNerf, healthBuff, healthNerf;
 
@@ -14,8 +14,9 @@ public partial class DeckBuilder : Control
     [Export] private AbilityButton _displayAbility;
     [Export] private Label _description;
 
+    private PackedScene _entryScene = GD.Load<PackedScene>("res://Scenes/DeckBuilder/creature_preview.tscn");
     
-    public Deck resultDeck;
+    public Deck resultDeck = new();
     
     private GameTypes.CardInfo cardToGenerate;
 
@@ -25,15 +26,9 @@ public partial class DeckBuilder : Control
     
     public override void _Ready()
     {
+        InitDeckPreview();
         InitButtons();
-        ResetPreviewCard();
-    }
-
-    public void RemoveEntry(CreaturePreview preview)
-    {
-        foreach(var c in _deckPreview.GetChildren())
-           if(c == preview)
-            _deckPreview.RemoveChild(c);
+        ResetGiantCard();
     }
 
     private void InitButtons()
@@ -50,30 +45,31 @@ public partial class DeckBuilder : Control
         _nameEdit.TextChanged += (newText) =>
         {
             cardToGenerate.name =  newText;
-            _previewCard.body.SetName(newText);
+            _giantCard.body.SetName(newText);
         };
 
         //Ability buttons
         _previousAbilityButton.Pressed += OnPreviusAbilityButtonPressed;
         _nextAbilityButton.Pressed += OnNextAbilityAbilityButtonPressed;
 
-        _addButton.Pressed += OnAddPressed;
-        _exitButton.Pressed += () => Mediator.Instance.SavePlayerDeck(resultDeck);
+        _addButton.Pressed += OnAddButtonPressed;
+        _exitButton.Pressed += OnExitButtonPress;
     }
 
+    #region ButtonsMethods
     private void OnAttackBuffButtonPressed()
     {
         if (cardToGenerate.attack + cardToGenerate.health - 1 > 3) return;
         cardToGenerate.attack++;
         
-        _previewCard.body.SetStats(cardToGenerate.attack,  _previewCard.body.GetHealth());
+        _giantCard.body.SetStats(cardToGenerate.attack,  _giantCard.body.GetHealth());
     }
     private void OnAttackNerfButtonPressed()
     {
         if (cardToGenerate.attack == 0) return;
         cardToGenerate.attack--;
         
-        _previewCard.body.SetStats(cardToGenerate.attack,  _previewCard.body.GetHealth());
+        _giantCard.body.SetStats(cardToGenerate.attack,  _giantCard.body.GetHealth());
     }
 
     private void OnHealthBuffButtonPressed()
@@ -81,7 +77,7 @@ public partial class DeckBuilder : Control
         if (cardToGenerate.attack + cardToGenerate.health - 1 > 3) return;
         cardToGenerate.health++;
         
-        _previewCard.body.SetStats(_previewCard.body.GetAttack(),  cardToGenerate.health);
+        _giantCard.body.SetStats(_giantCard.body.GetAttack(),  cardToGenerate.health);
     }
 
     private void OnHealthNerfButtonPressed()
@@ -89,7 +85,7 @@ public partial class DeckBuilder : Control
         if (cardToGenerate.health == 1) return;
         cardToGenerate.health--;
 
-        _previewCard.body.SetStats(_previewCard.body.GetAttack(),  cardToGenerate.health);
+        _giantCard.body.SetStats(_giantCard.body.GetAttack(),  cardToGenerate.health);
     }
 
     private void OnPreviusAbilityButtonPressed()
@@ -110,27 +106,32 @@ public partial class DeckBuilder : Control
         UpdateAbilityPreview();
     }
     
+    
+    private void OnAddButtonPressed()
+    {
+        var tempCard = Mediator.Instance.GenerateCard(cardToGenerate);
+       AddEntry(tempCard);
+       
+        resultDeck.cardArray.Add(tempCard);
+        
+        ResetGiantCard();
+    }
+
+    private async void OnExitButtonPress()
+    {
+        await Mediator.Instance.SavePlayerDeck(resultDeck);
+        Mediator.Instance.NewScene(GameTypes.ScenesID.MainMenu);
+    }
+    #endregion
+    
     private void UpdateAbilityPreview()
     { 
         _displayAbility = Mediator.Instance.GetAbilityButton((GameTypes.AbilityID)cardToGenerate.abilityId);
         _description.Text = Mediator.Instance.GetAbilityInfo((GameTypes.AbilityID)cardToGenerate.abilityId).descritpion;
     }
 
-    private void OnAddPressed()
-    {
-        var tempCard = Mediator.Instance.GenerateCard(cardToGenerate);
-        var tempPreview = new CreaturePreview(this);
-        
-        tempPreview.SetNewPreview(tempCard);
-        _deckPreview.AddChild(tempPreview);
-        
-        tempCard.TransferTo(resultDeck);
-        resultDeck.cardArray.Add(tempCard);
-        
-        ResetPreviewCard();
-    }
 
-    private void ResetPreviewCard()
+    private void ResetGiantCard()
     {
         cardToGenerate.attack = 0;
         cardToGenerate.health = 1;
@@ -138,5 +139,42 @@ public partial class DeckBuilder : Control
         cardToGenerate.abilityId = (int)GameTypes.AbilityID.nothing;
     }
 
-   
+    private void InitDeckPreview()
+    {
+        if (resultDeck == null)
+            return;
+        
+        foreach(Card c in  resultDeck.cardArray)
+            AddEntry(c);
+    }
+    public void AddEntry(Card card)
+    {
+        var entry = _entryScene.Instantiate<CreaturePreview>();
+        entry.Initialize(this);
+        entry.SetNewPreview(card);
+        _deckPreviewContainer.AddChild(entry);
+    }
+    
+    public void RemoveEntry(CreaturePreview preview)
+    {
+        foreach(var c in _deckPreviewContainer.GetChildren())
+            if (c == preview)
+            {
+                _deckPreviewContainer.RemoveChild(c);
+                c.QueueFree();
+            }
+    }
+
+    public void ShowDeckEntryPreview(Card c, Vector2 position)
+    {
+        _deckEntryPreview = c;
+        _deckEntryPreview.SetGlobalPosition(position);
+        GD.Print($"Entry preview position:  {_deckEntryPreview.GetGlobalPosition()}");
+        _deckEntryPreview.Show();
+    }
+    
+    public void HideDeckEntryPreview()
+    {
+        _deckEntryPreview.Hide();
+    }
 }

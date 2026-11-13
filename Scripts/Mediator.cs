@@ -165,13 +165,20 @@ public partial class Mediator : Node2D
 		_dataHandler.SaveSettings();
 	}
 
-	public void SavePlayerDeck(Deck deck)
-	{
-		_dataHandler.SavePlayersDeck(deck);
+	public async System.Threading.Tasks.Task SavePlayerDeck(Deck deck)
+	{ 
+		await _dataHandler.SavePlayersDeck(deck);
 	}
+	
+	
 
-	public Deck LoadPlayerDeck()
+	public void LoadPlayerDeck(Deck deck)
 	{
-		return _dataHandler.LoadPlayersDeck();
+		_dataHandler.LoadPlayersDeck(deck);
+	}
+	
+	public void Debug(Deck deck)
+	{
+		_cardSpawner.Debug(deck);
 	}
 }

@@ -29,6 +29,11 @@ public partial class Card : Control
 		Name = newName;
 		_nameLabel.Text = newName;
 	}
+
+	public string GetCreaturesName()
+	{
+		return _nameLabel.Text;
+	}
 	
 	private void SetState(GameTypes.CardStates newState)
 	{

@@ -4,20 +4,21 @@
 [ext_resource type="PackedScene" uid="uid://2xhmi85i226w" path="res://Scenes/Card/card.tscn" id="2_a0hbt"]
 [ext_resource type="Texture2D" uid="uid://dqe6q4e077241" path="res://Sprites/plain-arrow.svg" id="3_ueekh"]
 [ext_resource type="PackedScene" uid="uid://blli84sep25qt" path="res://Scenes/Card/ability_button.tscn" id="4_2ww2u"]
-[ext_resource type="PackedScene" uid="uid://cdrff76krjj8f" path="res://Scenes/DeckBuilder/creature_preview.tscn" id="5_a0hbt"]
 
-[node name="DeckBuilder" type="Panel" unique_id=1205470141 node_paths=PackedStringArray("_previewCard", "_nameEdit", "_addButton", "_exitButton", "_deckPreview", "attackBuff", "attackNerf", "healthBuff", "healthNerf", "_previousAbilityButton", "_nextAbilityButton", "_displayAbility", "_description")]
+[node name="DeckBuilder" type="Panel" unique_id=1205470141 node_paths=PackedStringArray("_giantCard", "_deckEntryPreview", "_nameEdit", "_addButton", "_exitButton", "_deckPreviewContainer", "attackBuff", "attackNerf", "healthBuff", "healthNerf", "_previousAbilityButton", "_nextAbilityButton", "_displayAbility", "_description")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_r5bdj")
-_previewCard = NodePath("Card")
+_giantCard = NodePath("GiantCard")
+_deckEntryPreview = NodePath("Preview/DeckEntryPreview")
 _nameEdit = NodePath("Buttons/NameEdit")
 _addButton = NodePath("Buttons/Add")
 _exitButton = NodePath("Buttons/Exit")
-_deckPreview = NodePath("DeckPreview")
+_deckPreviewContainer = NodePath("Preview/DeckPreviewContainer")
 attackBuff = NodePath("Buttons/Attack/Increase")
 attackNerf = NodePath("Buttons/Attack/Decrease")
 healthBuff = NodePath("Buttons/Health/Increase")
@@ -41,7 +42,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="Card" parent="." unique_id=1926004840 instance=ExtResource("2_a0hbt")]
+[node name="GiantCard" parent="." unique_id=1926004840 instance=ExtResource("2_a0hbt")]
 layout_mode = 1
 anchor_left = 0.37395832
 anchor_top = 0.15092592
@@ -181,20 +182,30 @@ grow_vertical = 2
 theme_override_font_sizes/font_size = 90
 horizontal_alignment = 1
 
-[node name="DeckPreview" type="VBoxContainer" parent="." unique_id=532174183]
+[node name="Preview" type="Control" parent="." unique_id=1606981148]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DeckEntryPreview" parent="Preview" unique_id=850683507 instance=ExtResource("2_a0hbt")]
+visible = false
+layout_mode = 1
+
+[node name="DeckPreviewContainer" type="VBoxContainer" parent="Preview" unique_id=532174183]
 layout_mode = 1
 anchors_preset = 11
 anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -252.0
-offset_top = 77.0
-offset_right = -2.0
-offset_bottom = -118.0
+offset_left = -233.0
+offset_top = 39.0
+offset_right = 17.0
+offset_bottom = -38.11255
 grow_horizontal = 0
 grow_vertical = 2
 scale = Vector2(0.8486294, 1.0025035)
-
-[node name="CreaturePreview" parent="DeckPreview" unique_id=603026824 instance=ExtResource("5_a0hbt")]
-custom_minimum_size = Vector2(0, 50)
-layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 20

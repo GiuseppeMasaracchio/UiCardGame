@@ -2,15 +2,16 @@
 
 [ext_resource type="Script" uid="uid://djrctukgywiu5" path="res://Scripts/DeckBuilder/CreaturePreview.cs" id="1_0n71p"]
 [ext_resource type="Texture2D" uid="uid://c61kl1637ano3" path="res://Sprites/card-background.svg" id="1_kfdrl"]
-[ext_resource type="PackedScene" uid="uid://2xhmi85i226w" path="res://Scenes/Card/card.tscn" id="2_kfdrl"]
 
-[node name="CreaturePreview" type="NinePatchRect" unique_id=603026824 node_paths=PackedStringArray("_label", "_creature")]
+[node name="CreaturePreview" type="NinePatchRect" unique_id=603026824 node_paths=PackedStringArray("_label")]
+custom_minimum_size = Vector2(0, 50)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
+mouse_filter = 0
 texture = ExtResource("1_kfdrl")
 region_rect = Rect2(-7, -6, 140, 139)
 patch_margin_left = 7
@@ -19,7 +20,6 @@ patch_margin_right = 5
 patch_margin_bottom = 5
 script = ExtResource("1_0n71p")
 _label = NodePath("Label")
-_creature = NodePath("Control/Card")
 cardOffset = Vector2(-500, 0)
 
 [node name="Label" type="Label" parent="." unique_id=1873775132]
@@ -30,26 +30,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 25
 text = "Prova"
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="Control" type="Control" parent="." unique_id=1898784407]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Card" parent="Control" unique_id=1926004840 instance=ExtResource("2_kfdrl")]
-visible = false
-layout_mode = 1
-anchor_left = -26.609894
-anchor_top = -7.822222
-anchor_right = -26.54216
-anchor_bottom = -7.6555543
-offset_left = 577.39575
-offset_top = 41.88889
-offset_right = 704.68744
-offset_bottom = 215.22221
-scale = Vector2(2, 2)

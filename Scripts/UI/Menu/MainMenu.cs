@@ -11,7 +11,8 @@ public partial class MainMenu : Control
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		var decksData = Mediator.Instance.LoadPlayerDeck();
+		var decksData = new Deck();
+		Mediator.Instance.LoadPlayerDeck(decksData);
 		InitializeButtons(decksData == null);
 	}
 
@@ -29,7 +30,8 @@ public partial class MainMenu : Control
 		{
 			if(_settingsPage.IsVisible())
 				Mediator.Instance.SaveSettingsData();
-			
+
+			_continuePage.Visible = false;
 			_settingsPage.Visible = false;
 			_backButton.Visible = false;
 			_mainMenuButtons.Visible = true;
@@ -53,5 +55,13 @@ public partial class MainMenu : Control
 		
 		_settingsPage.SetVisible(true);
 		_backButton.SetVisible(true);
+	}
+	
+	private async System.Threading.Tasks.Task Debug()
+	{
+		var temp = new Deck();
+		Mediator.Instance.Debug(temp);
+		await Mediator.Instance.SavePlayerDeck(temp);
+		Mediator.Instance.NewScene(GameTypes.ScenesID.DeckBuilder);
 	}
 }

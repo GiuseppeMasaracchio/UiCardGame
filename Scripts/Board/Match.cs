@@ -58,7 +58,7 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 		await Task.Delay(500);
 		
 		boardRef._p1.ResetDecks();
-		Mediator.Instance.SavePlayerDeck(boardRef._p1.creaturesDeck);
+		await Mediator.Instance.SavePlayerDeck(boardRef._p1.creaturesDeck);
 		Mediator.Instance.NewScene(GameTypes.ScenesID.MainMenu);
 	}
 }

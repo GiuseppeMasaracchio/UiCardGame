@@ -105,10 +105,10 @@ public partial class ContinuePage : Control
 			tempCard.TransferTo(opponentsDeck);
 			opponentsDeck.cardArray.Add(tempCard);
 		}
+
+		var playersDeck = new Deck();
+		Mediator.Instance.LoadPlayerDeck(playersDeck);
 		
-		
-		Mediator.Instance.SetMultiplayerScene(
-			Mediator.Instance.LoadPlayerDeck(),
-			opponentsDeck);
+		Mediator.Instance.SetMultiplayerScene(playersDeck, opponentsDeck);
 	}
 }

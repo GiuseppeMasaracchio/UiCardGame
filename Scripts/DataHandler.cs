@@ -1,11 +1,13 @@
 using Godot;
+using Godot.Collections;
+using System.Threading.Tasks;
 
 public partial class DataHandler : RefCounted
 {
 	[Export] private string decksDataPath = "user://Decks.data";
 	[Export] private string settingsDataPath = "user://Settings.cfg";
 
-	private Godot.Collections.Dictionary<string, Variant> settingsData = new Godot.Collections.Dictionary<string, Variant>
+	private Dictionary<string, Variant> settingsData = new Godot.Collections.Dictionary<string, Variant>
 	{
 		{"Fullscreen", new CheckButton()},
 		{"Resolution", new OptionButton()},
@@ -14,40 +16,70 @@ public partial class DataHandler : RefCounted
 		{"EffectsVolume", new HSlider()},
 	};
 
-	private Godot.Collections.Dictionary<string, Variant> decksData = new();
-	private Godot.Collections.Dictionary<string, int> cardData = new();
-	
+	private Dictionary<string, int> cardData = new();
 
-	public void SavePlayersDeck(Deck deck)
+	private Dictionary<string, Variant> SerializeData(Deck d)
 	{
-		foreach (var c in deck.cardArray)
+		var serializedData = new Dictionary<string, Variant>();
+		var cardData = new Dictionary<string, Variant>();
+		int index = 0;
+		foreach (Card c in d.cardArray)
 		{
-			if (c == null)
-			{
-				GD.PrintErr("Card null");
-				return;
-			}
-			if (c.body == null)
-			{
-				GD.PrintErr("Body null");
-				return;
-			}
-
-			if (c.body.currentAbility == null)
-			{
-				GD.PrintErr("Ability null");
-				return;
-			}
-
-			cardData.Clear();
+			cardData.Add("Name", c.GetCreaturesName());
 			cardData.Add("Attack", c.body.GetAttack());
-			cardData.Add("Health",  c.body.GetHealth());
-			cardData.Add("AbilityId", (int)c.body.currentAbility.currentAbilityInfo.id);
-			decksData.Add(c.GetName(), cardData);
+			cardData.Add("Health", c.body.GetHealth());
+			cardData.Add("AbilityId", (int)c.body.GetAbilityId());
+			
+			serializedData.Add($"Card_{index}", cardData.Duplicate());
+			index++;
+			cardData.Clear();
 		}
 		
-		SaveAsBinary(decksDataPath, decksData);
+		return serializedData;
 	}
+
+	private void DeserializeData(Dictionary<string, Variant> data, Deck deck)
+	{
+		foreach (var kvp in data)
+		{
+			var cardData = kvp.Value.AsGodotDictionary<string, Variant>();
+			GameTypes.CardInfo tempCardInfo = new()
+			{
+				name = cardData["Name"].AsString(),
+				attack = cardData["Attack"].AsInt32(),
+				health = cardData["Health"].AsInt32(),
+				abilityId = cardData["AbilityId"].AsInt32()
+			};
+
+			var tempCard = Mediator.Instance.GenerateCard(tempCardInfo);
+			
+			tempCard.TransferTo(deck);
+			tempCard.AddToGroup("P1");
+			deck.cardArray.Add(tempCard);
+		}
+	}
+	
+	public async Task SavePlayersDeck(Deck deck)
+	{
+		if (deck == null || deck.cardArray == null)
+		{
+			GD.PrintErr("Salvataggio fallito: Deck non valido!");
+			return;
+		}
+
+		var decksData = SerializeData(deck);
+		await SaveAsBinary(decksDataPath, decksData);
+	}
+	public void LoadPlayersDeck(Deck deck)
+	{
+		var decksData = LoadFromBinary(decksDataPath);
+
+		if (decksData == null)
+			return;
+
+		DeserializeData(decksData, deck);
+	}
+	
 
 	public void SaveSettings()
 	{
@@ -65,37 +97,9 @@ public partial class DataHandler : RefCounted
 
 		settingsData[settingName] = value;
 	}
+	
 
-	public Deck LoadPlayersDeck()
-	{
-		GameTypes.CardInfo tempCardInfo;
-		Godot.Collections.Dictionary<string, int> data;
-		Card tempCard;
-		Deck result = new();
-		
-		decksData = LoadFromBinary(decksDataPath);
-		if (decksData == null)
-			return null;
-
-		foreach (var kvp in decksData)
-		{
-			data = (Godot.Collections.Dictionary<string, int>)kvp.Value;
-			
-			tempCardInfo.name =  kvp.Key;
-			tempCardInfo.attack = data["Attack"];
-			tempCardInfo.health = data["Health"];
-			tempCardInfo.abilityId = data["AbilityId"];
-
-			tempCard = Mediator.Instance.GenerateCard(tempCardInfo);
-			tempCard.TransferTo(result);
-			
-			result.cardArray.Add(tempCard);
-		}
-
-		return result;
-	}
-
-	public Godot.Collections.Dictionary<string, Variant> LoadSettingsData()
+	public Dictionary<string, Variant> LoadSettingsData()
 	{
 		LoadPlayerPrefs(settingsDataPath);
 
@@ -111,7 +115,7 @@ public partial class DataHandler : RefCounted
 	}
 	
 	#region JSON
-	private void SaveAsJson(string path, Godot.Collections.Dictionary<string, Variant> dataToSave)
+	private void SaveAsJson(string path, Dictionary<string, Variant> dataToSave)
 	{
 		if(!DirAccess.DirExistsAbsolute(path))
 			DirAccess.MakeDirRecursiveAbsolute(path);
@@ -127,7 +131,7 @@ public partial class DataHandler : RefCounted
 		file.Close();
 	}
 
-	private Godot.Collections.Dictionary<string, Variant> LoadFromJson(string path)
+	private Dictionary<string, Variant> LoadFromJson(string path)
 	{
 		if(!DirAccess.DirExistsAbsolute(path))
 			DirAccess.MakeDirRecursiveAbsolute(path);
@@ -154,41 +158,63 @@ public partial class DataHandler : RefCounted
 	#endregion
 
 	#region Binary
-	private void SaveAsBinary(string path, Godot.Collections.Dictionary<string, Variant> dataToSave)
+
+	private Task SaveAsBinary(string path, Dictionary<string, Variant> dataToSave)
 	{
-		if(!DirAccess.DirExistsAbsolute(path))
-			DirAccess.MakeDirRecursiveAbsolute(path);
+		var globalPath = ProjectSettings.GlobalizePath(path); //Superfluo
 		
-		var file = FileAccess.Open(path, FileAccess.ModeFlags.Write);
+		var file = FileAccess.Open(globalPath, FileAccess.ModeFlags.Write);
 		if (file == null)
 		{
-			GD.PrintErr("Error opening file: ", FileAccess.GetOpenError());
-			return;
+			GD.PrintErr($"Salvataggio fallito: errore file {path} ", Error.CantOpen);
+			return Task.CompletedTask;
+		}
+
+		if (!file.StoreVar(dataToSave))
+		{
+			GD.PrintErr($"Salvataggio fallito: errore file: {path} ", Error.InvalidData);
+			return Task.CompletedTask;
 		}
 		
-		file.StoreVar(dataToSave);
+		file.Flush();
 		file.Close();
+		
+		return  Task.CompletedTask;
 	}
 
-	private Godot.Collections.Dictionary<string, Variant> LoadFromBinary(string path)
+	private Dictionary<string, Variant> LoadFromBinary(string path)
 	{
-		if(!DirAccess.DirExistsAbsolute(path))
-			DirAccess.MakeDirRecursiveAbsolute(path);
-
-		var file = FileAccess.Open(path, FileAccess.ModeFlags.Read);
+		var globalPath = ProjectSettings.GlobalizePath(path);
+		
+		if(!FileAccess.FileExists(globalPath))
+		{
+			GD.PrintErr($"Errore file {globalPath}: Caricamento fallito", Error.DoesNotExist);
+			return null;
+		}
+		var file = FileAccess.Open(globalPath, FileAccess.ModeFlags.Read);
 		if (file == null)
 		{
-			GD.PrintErr("Error opening file: ", FileAccess.GetOpenError());
+			GD.PrintErr($"Errore file {globalPath}: Caricamento fallito", Error.CantOpen);
 			return null;
 		}
 
-		return file.GetVar().AsGodotDictionary<string, Variant>();
+		var data = file.GetVar();
+		if (data.VariantType != Variant.Type.Dictionary)
+		{
+			GD.PrintErr($"Tipo di dato non valido: {data.VariantType}", Error.InvalidData);
+
+			return null;
+		}
+		file.Flush();
+		file.Close();
+
+		return data.AsGodotDictionary<string, Variant>();
 	}
 	#endregion
 
 	#region PlayerPrefs
 	ConfigFile playerPrefs = new();
-	private void SavePlayerPrefs(string path, Godot.Collections.Dictionary<string, Variant> dataToSave)
+	private void SavePlayerPrefs(string path, Dictionary<string, Variant> dataToSave)
 	{
 		foreach (var kvp in dataToSave)
 			playerPrefs.SetValue("PlayerPrefs",  kvp.Key,  kvp.Value);

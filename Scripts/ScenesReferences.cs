@@ -46,7 +46,7 @@ public partial class ScenesReferences : Node
 				var match = matchPackedScene.Instantiate<BoardReferences>();
 				if (match == null) return;
 				
-				match._p1.creaturesDeck =  Mediator.Instance.LoadPlayerDeck();
+				Mediator.Instance.LoadPlayerDeck(match._p1.creaturesDeck);
 				
 				Mediator.Instance.GetTutorialDeck(match._p2.creaturesDeck);
 				
@@ -57,12 +57,12 @@ public partial class ScenesReferences : Node
 				var deckBuilder = deckBuilderPackedScene.Instantiate<DeckBuilder>();
 				if(deckBuilder == null) return;
 				
-				var deck = Mediator.Instance.LoadPlayerDeck();
+				Mediator.Instance.LoadPlayerDeck(deckBuilder.resultDeck);
 				
-				if(deck == null)
-					Mediator.Instance.GetTutorialDeck(deckBuilder.resultDeck);
-				else deckBuilder.resultDeck = deck;
+				if(deckBuilder.resultDeck == null)
+					Mediator.Instance.Debug(deckBuilder.resultDeck);
 				
+				GD.Print(deckBuilder.resultDeck);
 				Mediator.Instance.GetTree().ChangeSceneToNode(deckBuilder);
 				break;
 		}
