@@ -44,10 +44,10 @@ public partial class DeckBuilder : Control
         //Name edit
         _nameEdit.TextChanged += (newText) =>
         {
-            cardToGenerate.name =  newText;
-            _giantCard.body.SetName(newText);
+            cardToGenerate.name =  (newText.Length == 0) ? _nameEdit.PlaceholderText : newText;
+           _giantCard.SetCreaturesName((newText.Length == 0) ? _nameEdit.PlaceholderText : newText);
         };
-
+       
         //Ability buttons
         _previousAbilityButton.Pressed += OnPreviusAbilityButtonPressed;
         _nextAbilityButton.Pressed += OnNextAbilityAbilityButtonPressed;
@@ -62,14 +62,17 @@ public partial class DeckBuilder : Control
         if (cardToGenerate.attack + cardToGenerate.health - 1 > 3) return;
         cardToGenerate.attack++;
         
-        _giantCard.body.SetStats(cardToGenerate.attack,  _giantCard.body.GetHealth());
+        _giantCard.body.SetStats(cardToGenerate.attack, _giantCard.body.GetHealth());
+        _giantCard.body.SetSacrifices(sacrifices);
     }
     private void OnAttackNerfButtonPressed()
     {
         if (cardToGenerate.attack == 0) return;
         cardToGenerate.attack--;
         
-        _giantCard.body.SetStats(cardToGenerate.attack,  _giantCard.body.GetHealth());
+        _giantCard.body.SetStats(cardToGenerate.attack, _giantCard.body.GetHealth());
+        _giantCard.body.SetSacrifices(sacrifices);
+        
     }
 
     private void OnHealthBuffButtonPressed()
@@ -78,6 +81,7 @@ public partial class DeckBuilder : Control
         cardToGenerate.health++;
         
         _giantCard.body.SetStats(_giantCard.body.GetAttack(),  cardToGenerate.health);
+        _giantCard.body.SetSacrifices(sacrifices);
     }
 
     private void OnHealthNerfButtonPressed()
@@ -86,6 +90,7 @@ public partial class DeckBuilder : Control
         cardToGenerate.health--;
 
         _giantCard.body.SetStats(_giantCard.body.GetAttack(),  cardToGenerate.health);
+        _giantCard.body.SetSacrifices(sacrifices);
     }
 
     private void OnPreviusAbilityButtonPressed()
@@ -95,6 +100,7 @@ public partial class DeckBuilder : Control
         else cardToGenerate.abilityId--;
         
         UpdateAbilityPreview();
+        _giantCard.body.SetSacrifices(sacrifices);
     }
 
     private void OnNextAbilityAbilityButtonPressed()
@@ -104,6 +110,7 @@ public partial class DeckBuilder : Control
         else cardToGenerate.abilityId++;
         
         UpdateAbilityPreview();
+        _giantCard.body.SetSacrifices(sacrifices);
     }
     
     
@@ -126,8 +133,12 @@ public partial class DeckBuilder : Control
     
     private void UpdateAbilityPreview()
     { 
-        _displayAbility = Mediator.Instance.GetAbilityButton((GameTypes.AbilityID)cardToGenerate.abilityId);
+        var tempButton = Mediator.Instance.GetAbilityButton((GameTypes.AbilityID)cardToGenerate.abilityId);
+
+        _displayAbility.currentAbilityInfo = tempButton.currentAbilityInfo;
+        _giantCard.body.SetAbility(tempButton);
         _description.Text = Mediator.Instance.GetAbilityInfo((GameTypes.AbilityID)cardToGenerate.abilityId).descritpion;
+        _giantCard.body.SetSacrifices(sacrifices);
     }
 
 
@@ -137,6 +148,14 @@ public partial class DeckBuilder : Control
         cardToGenerate.health = 1;
         cardToGenerate.name = "Insert Name";
         cardToGenerate.abilityId = (int)GameTypes.AbilityID.nothing;
+        
+        _nameEdit.Text = "";
+        
+        _giantCard.SetCreaturesName(cardToGenerate.name);
+        _giantCard.body.SetStats(cardToGenerate.attack,  cardToGenerate.health);
+        _giantCard.body.SetSacrifices(sacrifices);
+        var tempButton = Mediator.Instance.GetAbilityButton((GameTypes.AbilityID)cardToGenerate.abilityId);
+        _giantCard.body.SetAbility(tempButton);
     }
 
     private void InitDeckPreview()
@@ -163,5 +182,7 @@ public partial class DeckBuilder : Control
                 _deckPreviewContainer.RemoveChild(c);
                 c.QueueFree();
             }
+
+        resultDeck.cardArray.Remove(preview._creature);
     }
 }

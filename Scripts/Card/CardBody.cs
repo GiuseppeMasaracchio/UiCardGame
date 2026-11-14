@@ -21,6 +21,10 @@ public partial class CardBody : Node
 	
 	public void SetAbility(AbilityButton button)
 	{
+		if(_abilitiesContainer.GetChildCount() > 0)
+			foreach (var node in _abilitiesContainer.GetChildren())
+				node.QueueFree();
+		
 		currentAbility = button;
 		_abilitiesContainer.AddChild(button);
 	}

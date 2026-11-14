@@ -3,10 +3,10 @@ using Godot;
 public partial class CreaturePreview: NinePatchRect
 {
 	[Export] private Label _label;
-	[Export] public Card _creature;
 	[Export] public Vector2 cardOffset;
 
 	private DeckBuilder _builder;
+	public Card _creature;
 
 	public void Initialize(DeckBuilder builder)
 	{
@@ -54,12 +54,9 @@ public partial class CreaturePreview: NinePatchRect
 	public void SetNewPreview(Card creature)
 	{
 		_label.Text = creature.GetCreaturesName();
-		
-		_creature.SetCreaturesName(creature.GetCreaturesName());
-		_creature.body.SetStats(creature.body.GetAttack(), creature.body.GetHealth());
-		
-		var abilityID = creature.body.GetAbilityId();
-		var abilityButton = Mediator.Instance.GetAbilityButton(abilityID);
-		_creature.body.SetAbility(abilityButton);
+		creature.ShowBack(false);
+		creature.TransferTo(this);
+		creature.Hide();
+		_creature = creature;
 	}	
 }

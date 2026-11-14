@@ -169,6 +169,7 @@ offset_left = 304.21048
 offset_top = 54.736843
 offset_right = 604.21045
 offset_bottom = 354.73685
+scale = Vector2(3, 3)
 
 [node name="Description" type="Label" parent="Buttons/Ability" unique_id=1185373001]
 layout_mode = 1

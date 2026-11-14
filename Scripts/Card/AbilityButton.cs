@@ -55,6 +55,9 @@ public partial class AbilityButton : Control
 
 	private void UpdateIcon(GameTypes.AbilityID ability)
 	{
+		foreach(var i in _icons)
+			i.SetVisible(false);
+		
 		switch (ability)
 		{
 			case GameTypes.AbilityID.buffAttack:
