@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dqe6q4e077241" path="res://Sprites/plain-arrow.svg" id="3_ueekh"]
 [ext_resource type="PackedScene" uid="uid://blli84sep25qt" path="res://Scenes/Card/ability_button.tscn" id="4_2ww2u"]
 
-[node name="DeckBuilder" type="Panel" unique_id=1205470141 node_paths=PackedStringArray("_giantCard", "_deckEntryPreview", "_nameEdit", "_addButton", "_exitButton", "_deckPreviewContainer", "attackBuff", "attackNerf", "healthBuff", "healthNerf", "_previousAbilityButton", "_nextAbilityButton", "_displayAbility", "_description")]
+[node name="DeckBuilder" type="Panel" unique_id=1205470141 node_paths=PackedStringArray("_giantCard", "_nameEdit", "_addButton", "_exitButton", "_deckPreviewContainer", "attackBuff", "attackNerf", "healthBuff", "healthNerf", "_previousAbilityButton", "_nextAbilityButton", "_displayAbility", "_description")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -14,11 +14,10 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_r5bdj")
 _giantCard = NodePath("GiantCard")
-_deckEntryPreview = NodePath("Preview/DeckEntryPreview")
 _nameEdit = NodePath("Buttons/NameEdit")
 _addButton = NodePath("Buttons/Add")
 _exitButton = NodePath("Buttons/Exit")
-_deckPreviewContainer = NodePath("Preview/DeckPreviewContainer")
+_deckPreviewContainer = NodePath("DeckPreviewContainer")
 attackBuff = NodePath("Buttons/Attack/Increase")
 attackNerf = NodePath("Buttons/Attack/Decrease")
 healthBuff = NodePath("Buttons/Health/Increase")
@@ -182,19 +181,7 @@ grow_vertical = 2
 theme_override_font_sizes/font_size = 90
 horizontal_alignment = 1
 
-[node name="Preview" type="Control" parent="." unique_id=1606981148]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="DeckEntryPreview" parent="Preview" unique_id=850683507 instance=ExtResource("2_a0hbt")]
-visible = false
-layout_mode = 1
-
-[node name="DeckPreviewContainer" type="VBoxContainer" parent="Preview" unique_id=532174183]
+[node name="DeckPreviewContainer" type="VBoxContainer" parent="." unique_id=532174183]
 layout_mode = 1
 anchors_preset = 11
 anchor_left = 1.0

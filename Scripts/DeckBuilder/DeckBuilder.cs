@@ -2,7 +2,7 @@ using Godot;
 
 public partial class DeckBuilder : Control
 {
-    [Export] private Card _giantCard, _deckEntryPreview;
+    [Export] private Card _giantCard;
     [Export] private LineEdit _nameEdit;
     [Export] private Button _addButton, _exitButton;
     [Export] private VBoxContainer _deckPreviewContainer;
@@ -163,18 +163,5 @@ public partial class DeckBuilder : Control
                 _deckPreviewContainer.RemoveChild(c);
                 c.QueueFree();
             }
-    }
-
-    public void ShowDeckEntryPreview(Card c, Vector2 position)
-    {
-        _deckEntryPreview = c;
-        _deckEntryPreview.SetGlobalPosition(position);
-        GD.Print($"Entry preview position:  {_deckEntryPreview.GetGlobalPosition()}");
-        _deckEntryPreview.Show();
-    }
-    
-    public void HideDeckEntryPreview()
-    {
-        _deckEntryPreview.Hide();
     }
 }

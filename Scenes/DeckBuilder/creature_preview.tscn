@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://djrctukgywiu5" path="res://Scripts/DeckBuilder/CreaturePreview.cs" id="1_0n71p"]
 [ext_resource type="Texture2D" uid="uid://c61kl1637ano3" path="res://Sprites/card-background.svg" id="1_kfdrl"]
+[ext_resource type="PackedScene" uid="uid://2xhmi85i226w" path="res://Scenes/Card/card.tscn" id="3_kfdrl"]
 
-[node name="CreaturePreview" type="NinePatchRect" unique_id=603026824 node_paths=PackedStringArray("_label")]
+[node name="CreaturePreview" type="NinePatchRect" unique_id=603026824 node_paths=PackedStringArray("_label", "_creature")]
 custom_minimum_size = Vector2(0, 50)
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,6 +21,7 @@ patch_margin_right = 5
 patch_margin_bottom = 5
 script = ExtResource("1_0n71p")
 _label = NodePath("Label")
+_creature = NodePath("Control/Card")
 cardOffset = Vector2(-500, 0)
 
 [node name="Label" type="Label" parent="." unique_id=1873775132]
@@ -36,3 +38,13 @@ theme_override_font_sizes/font_size = 25
 text = "Prova"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Control" type="Control" parent="." unique_id=2114869366]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Card" parent="Control" unique_id=1926004840 instance=ExtResource("3_kfdrl")]
+visible = false
+layout_mode = 1
+scale = Vector2(2, 2)

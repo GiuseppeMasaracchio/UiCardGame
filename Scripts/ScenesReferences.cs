@@ -62,7 +62,6 @@ public partial class ScenesReferences : Node
 				if(deckBuilder.resultDeck == null)
 					Mediator.Instance.Debug(deckBuilder.resultDeck);
 				
-				GD.Print(deckBuilder.resultDeck);
 				Mediator.Instance.GetTree().ChangeSceneToNode(deckBuilder);
 				break;
 		}
