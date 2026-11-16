@@ -36,7 +36,6 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 				
 		Mediator.Instance.StopHighlighting(boardRef._creatureToSummon);
 		boardRef._creatureToSummon.TransferTo(s);
-		boardRef._creatureToSummon.lastBoardIndex = s.GetIndex();
 				
 		boardRef._creatureToSummon = null;
 		boardRef.removedCreaturesQueue.Clear();

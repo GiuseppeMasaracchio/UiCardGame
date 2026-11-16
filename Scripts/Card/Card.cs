@@ -27,8 +27,14 @@ public partial class Card : Control
 	public void SetCreaturesName(string newName)
 	{
 		Name = newName;
-		_nameLabel.HorizontalAlignment = (newName.Length > 6) ? HorizontalAlignment.Left : HorizontalAlignment.Center;
-		_nameLabel.AddThemeFontSizeOverride("font_size", newName.Length > 6 ? 200 : 250);
+		
+		_nameLabel.HorizontalAlignment = (newName.Length > 6) ? 
+			HorizontalAlignment.Left 
+			: HorizontalAlignment.Center;
+		
+		_nameLabel.AddThemeFontSizeOverride("font_size", (newName.Length > 6) ? 
+			200 
+			: 250);
 		_nameLabel.Text = newName;
 	}
 
@@ -81,6 +87,7 @@ public partial class Card : Control
 			
 			case EmptySlot e:
 				SetState(GameTypes.CardStates.onBoard);
+				lastBoardIndex = e.GetIndex();
 				break;
 			
 			case Deck d:

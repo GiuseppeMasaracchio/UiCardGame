@@ -58,6 +58,9 @@ public partial class SlotsContainer : BoxContainer
 		foreach(var s in slots)
 			if(s.currentCreature != null)
 				temp.Add(s.currentCreature);
+
+		if (temp.Count == 0)
+			return -1;
 		
 		temp.Sort( (a, b) => b.body.GetAttack().CompareTo( a.body.GetAttack() ) );
 		
