@@ -17,7 +17,7 @@ _giantCard = NodePath("GiantCard")
 _nameEdit = NodePath("Buttons/NameEdit")
 _addButton = NodePath("Buttons/Add")
 _exitButton = NodePath("Buttons/Exit")
-_deckPreviewContainer = NodePath("DeckPreviewContainer")
+_deckPreviewContainer = NodePath("ScrollContainer/DeckPreviewContainer")
 attackBuff = NodePath("Buttons/Attack/Increase")
 attackNerf = NodePath("Buttons/Attack/Decrease")
 healthBuff = NodePath("Buttons/Health/Increase")
@@ -182,18 +182,17 @@ grow_vertical = 2
 theme_override_font_sizes/font_size = 90
 horizontal_alignment = 1
 
-[node name="DeckPreviewContainer" type="VBoxContainer" parent="." unique_id=532174183]
-layout_mode = 1
-anchors_preset = 11
-anchor_left = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -233.0
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1729225174]
+layout_mode = 0
+offset_left = 1687.0
 offset_top = 39.0
-offset_right = 17.0
-offset_bottom = -38.11255
-grow_horizontal = 0
-grow_vertical = 2
+offset_right = 1937.0
+offset_bottom = 1041.8875
 scale = Vector2(0.8486294, 1.0025035)
+
+[node name="DeckPreviewContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=532174183]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 mouse_filter = 2
 theme_override_constants/separation = 20

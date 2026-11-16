@@ -11,8 +11,8 @@ public partial class FightingSystem (BoardReferences boardRef) : Node
 	{
 		for (int i = 0; i <= 4; i++)
 		{
-			attacker = boardRef._p1.slotsContainer.ReturnAtIndex(i);
-			defender = boardRef._p2.slotsContainer.ReturnAtIndex(i);
+			attacker = boardRef._p1.slotsContainer.GetAtindex(i);
+			defender = boardRef._p2.slotsContainer.GetAtindex(i);
 			
 			Vector2 endPos =  ((Control)defender).GetGlobalRect().GetCenter();
 			
@@ -46,8 +46,8 @@ public partial class FightingSystem (BoardReferences boardRef) : Node
 	{
 		for (int i = 0; i <= 4; i++)
 		{
-			attacker = boardRef._p2.slotsContainer.ReturnAtIndex(i);
-			defender = boardRef._p1.slotsContainer.ReturnAtIndex(i);
+			attacker = boardRef._p2.slotsContainer.GetAtindex(i);
+			defender = boardRef._p1.slotsContainer.GetAtindex(i);
 			
 			Vector2 endPos =  ((Control)defender).GetGlobalRect().GetCenter();
 			

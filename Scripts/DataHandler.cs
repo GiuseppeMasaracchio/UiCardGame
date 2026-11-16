@@ -70,14 +70,16 @@ public partial class DataHandler : RefCounted
 		var decksData = SerializeData(deck);
 		await SaveAsBinary(decksDataPath, decksData);
 	}
-	public void LoadPlayersDeck(Deck deck)
+	public bool LoadPlayersDeck(Deck deck)
 	{
 		var decksData = LoadFromBinary(decksDataPath);
 
 		if (decksData == null)
-			return;
+			return false;
 
 		DeserializeData(decksData, deck);
+		
+		return true;
 	}
 	
 
@@ -188,20 +190,20 @@ public partial class DataHandler : RefCounted
 		
 		if(!FileAccess.FileExists(globalPath))
 		{
-			GD.PrintErr($"Errore file {globalPath}: Caricamento fallito", Error.DoesNotExist);
+			GD.PrintErr($"Errore file {globalPath}: Caricamento fallito ", Error.DoesNotExist);
 			return null;
 		}
 		var file = FileAccess.Open(globalPath, FileAccess.ModeFlags.Read);
 		if (file == null)
 		{
-			GD.PrintErr($"Errore file {globalPath}: Caricamento fallito", Error.CantOpen);
+			GD.PrintErr($"Errore file {globalPath}: Caricamento fallito ", Error.CantOpen);
 			return null;
 		}
 
 		var data = file.GetVar();
 		if (data.VariantType != Variant.Type.Dictionary)
 		{
-			GD.PrintErr($"Tipo di dato non valido: {data.VariantType}", Error.InvalidData);
+			GD.PrintErr($"Tipo di dato non valido: {data.VariantType} ", Error.InvalidData);
 
 			return null;
 		}

@@ -49,7 +49,8 @@ public partial class ScenesReferences : Node
 				Mediator.Instance.LoadPlayerDeck(match._p1.creaturesDeck);
 				
 				Mediator.Instance.GetTutorialDeck(match._p2.creaturesDeck);
-				
+
+				match.hardMode = true;
 				Mediator.Instance.GetTree().ChangeSceneToNode(match);
 				break;
 			
@@ -72,6 +73,10 @@ public partial class ScenesReferences : Node
 	public void SetMultiplayerMatch(Deck playersDeck, Deck opponentsDeck)
 	{
 		var match = matchPackedScene.Instantiate<BoardReferences>();
+		if (match == null) return;
+
+		match.isMultiplayer = true;
+		
 		MultiplayerSynchronizer synchronizer = new();
 		NodePath path;
 		

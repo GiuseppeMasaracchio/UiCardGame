@@ -7,7 +7,7 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 	{
 		boardRef._p1.DrawStartingHand();
 		boardRef._p2.DrawStartingHand();
-
+		
 		boardRef.activePlayer = GD.RandRange(1, 2);
 	}
 
@@ -35,9 +35,17 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 	{
 		if (boardRef.activePlayer == 2)
 		{
+			if (boardRef.isMultiplayer)
+				return;
+			
 			boardRef._communicationLabel.NewHint("Player2 is playing");
 			boardRef._p2.StartTurn();
-			await boardRef._p2.PlayTurn();
+			
+			if (boardRef.hardMode)
+				await boardRef._p2.PlayHardMode(boardRef._p1);
+			else
+				await boardRef._p2.PlayEasyMode();
+			
 			PassTurn();
 			boardRef._communicationLabel.NewHint("Player2 turn ended");
 			return;

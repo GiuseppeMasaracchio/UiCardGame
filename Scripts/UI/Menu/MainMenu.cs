@@ -12,17 +12,18 @@ public partial class MainMenu : Control
 	public override void _Ready()
 	{
 		var decksData = new Deck();
-		Mediator.Instance.LoadPlayerDeck(decksData);
-		InitializeButtons(decksData == null);
+		InitializeButtons(
+			Mediator.Instance.LoadPlayerDeck(decksData)
+			);
 	}
 
-	private void InitializeButtons(bool activateContinueButton)
+	private void InitializeButtons(bool saveFound)
 	{
 		_mainMenuButtons._newGameButton.Pressed += () => Mediator.Instance.NewScene(GameTypes.ScenesID.Tutorial);
 		_mainMenuButtons._settingsButton.Pressed += OnSettingsButtonPress;
 		_mainMenuButtons._quitButton.Pressed += () => GetTree().Quit();
 	
-		_mainMenuButtons._continueButton.Disabled = activateContinueButton;
+		_mainMenuButtons._continueButton.Disabled = !saveFound;
 		_mainMenuButtons._continueButton.Pressed += OnContinueButtonPressed;
 			
 		

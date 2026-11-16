@@ -1,5 +1,4 @@
 using Godot;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -39,14 +38,24 @@ public partial class Hand : HBoxContainer
 		}
 	}
 
-	public List<Card> GetCurrentHand()
+	public Godot.Collections.Array<Card> GetCurrentHand()
 	{
-		var cardArray = currentHand.ToList();
-		cardArray.Sort((a, b) => b.body.GetAttack().CompareTo(a.body.GetAttack()));
-		return cardArray;
+		return currentHand;
 	}
 
-	public Godot.Collections.Array<Card> GetInstantSummonCards()
+	public List<Card> GetCreaturesWithSacrifices()
+	{
+		var cardList = currentHand.ToList();
+		
+		foreach(var c in GetExpendables())
+			cardList.Remove(c);
+		
+		cardList.Sort((a, b) => b.body.GetSacrifices().CompareTo(a.body.GetSacrifices()));
+		
+		return cardList;
+	}
+
+	public Godot.Collections.Array<Card> GetExpendables()
 	{
 		Godot.Collections.Array<Card> temp = new Godot.Collections.Array<Card>();
 		foreach (Node n in GetChildren())

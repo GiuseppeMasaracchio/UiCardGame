@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Collections;
 using System.Threading.Tasks;
 
 public partial class PlayerReferences : Node
@@ -14,7 +15,7 @@ public partial class PlayerReferences : Node
 	private bool playersFirstTurn = true;
 	
 
-	public async Task PlayTurn()
+	public async Task PlayEasyMode()
 	{
 		//Pesca random
 		 if(GD.RandRange(0, 1) == 1) DrawFrom(tokensDeck);
@@ -39,7 +40,7 @@ public partial class PlayerReferences : Node
 
 			for (int k = 0; k < currentHand[i].body.GetSacrifices(); k++)
 			{
-				slotsContainer.GetRandomCreature().TransferTo(removedDeck);
+				slotsContainer.GetRandomCreature(-1).TransferTo(removedDeck);
 				await Task.Delay(1000);
 			}
 			
@@ -49,6 +50,69 @@ public partial class PlayerReferences : Node
 			break;
 		}
 		await Task.Delay(1000);
+	}
+
+	private bool dontSacrifice = false;
+	public async Task PlayHardMode(PlayerReferences p1)
+	{
+		//Osserva la board dell'avversario
+		var oppIndex = p1.slotsContainer.GetBestCreatureIndex();
+		var oppCreature = p1.slotsContainer.GetAtindex(oppIndex);
+		
+		//Osserva se hai il counter
+		if (slotsContainer.GetAtindex(oppIndex) is Card att
+		    && att.body.GetAttack() >= ((Card)oppCreature).body.GetHealth())
+			dontSacrifice = true;
+		
+		//Scegli cosa evocare
+		var creatureToSummon = ChooseCreatureToSummon(dontSacrifice);
+		
+		//Pesca se non l'hai ancora fatto
+		if(creatureToSummon == null)
+			DrawFrom(creaturesDeck);
+
+		//Evoca tutte le carte con 0 sacrifici
+		foreach (var c in hand.GetExpendables())
+			c.TransferTo(slotsContainer.GetRandomEmptySlot());
+
+		//Sacrifica per evocare roba grossa
+		for (int i = 0; i - creatureToSummon.body.GetSacrifices() == 0; i++)
+		{
+			var sacrifice = slotsContainer.GetRandomCreature(oppIndex);
+			sacrifice.TransferTo(removedDeck);
+		}
+		
+		//Roba grossa evocata
+		creatureToSummon.ShowBack(false);
+		creatureToSummon.TransferTo(slotsContainer.GetRandomEmptySlot());
+		
+		//Attiva tutte le abilità (in serie) che puoi
+		foreach(var c in slotsContainer.GetAllCreatures())
+			if(c.body.currentAbility.currentAbilityInfo.manaCost - manabar.currentMana <= 0)
+				Mediator.Instance.OnAbilityIconClick(c.body.currentAbility.currentAbilityInfo, c);
+		
+		await Task.Delay(1000);
+	}
+
+	private Card ChooseCreatureToSummon(bool dontSacrifice)
+	{
+		var bigCreatures = hand.GetCreaturesWithSacrifices();
+		var expendables = hand.GetExpendables();
+		var creaturesOnBoard = slotsContainer.GetCreaturesCount();
+
+		foreach (var c in bigCreatures)
+		{
+			var condition = dontSacrifice
+				? c.body.GetSacrifices() - expendables.Count - creaturesOnBoard
+				: c.body.GetSacrifices() - expendables.Count - creaturesOnBoard - 1;
+			if (condition == 1)
+			{
+				DrawFrom(tokensDeck);
+				return c;
+			}
+		}
+
+		return null;
 	}
 
 	public void DrawStartingHand()

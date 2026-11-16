@@ -14,6 +14,9 @@ public partial class BoardReferences : Node
     
     public Card _creatureToSummon;
     public System.Collections.Generic.List<Card> removedCreaturesQueue = new();
+    public bool hardMode = false;
+    public bool isMultiplayer = false;
+    
     
     private int _aP;
     public int activePlayer
@@ -43,11 +46,11 @@ public partial class BoardReferences : Node
     //Provvisorio
     public override void _Input(InputEvent @event)
     {
-        if(Input.IsActionJustPressed("Esc")) GetTree().Quit();
+        if(Input.IsActionJustPressed("Esc")) 
+            GetTree().Quit();
+        
         if(Input.IsActionJustPressed("Right Click"))
-        {
             SummonSystem.Cancel();
-        }	
     }
     
     public override void _Ready()

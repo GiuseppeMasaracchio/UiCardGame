@@ -39,25 +39,50 @@ public partial class SlotsContainer : BoxContainer
 		return count;
 	}
 	
-	public Card GetRandomCreature()
+	public Card GetRandomCreature(int exeptionIndex)
 	{
 		Array<Card> temp = new Array<Card>();
 		
 		foreach (var s in slots)
-			if(s.currentCreature != null)
+			if(s.currentCreature != null 
+			   && s.GetIndex() != exeptionIndex) 
 				temp.Add(s.currentCreature);
 		
 		temp.Shuffle();
 		return temp[0];
 	}
 
-	public Node ReturnAtIndex(int idx)
+	public int GetBestCreatureIndex()
+	{
+		System.Collections.Generic.List<Card> temp = new();
+		foreach(var s in slots)
+			if(s.currentCreature != null)
+				temp.Add(s.currentCreature);
+		
+		temp.Sort( (a, b) => b.body.GetAttack().CompareTo( a.body.GetAttack() ) );
+		
+		return temp[0].lastBoardIndex;
+	}
+	
+	public System.Collections.Generic.List<Card> GetAllCreatures()
+	{
+		System.Collections.Generic.List<Card> temp = new();
+		
+		foreach (var s in slots)
+			if(s.currentCreature != null)
+				temp.Add(s.currentCreature);
+		
+		
+		temp.Sort( (a, b) => b.body.GetAttack().CompareTo( a.body.GetAttack() ) );
+		return temp;
+	}
+
+	public Node GetAtindex(int idx)
 	{
 		if(slots[idx].GetChildCount() == 0)
 			return slots[idx];
 		
-		var temp = slots[idx].GetChildOrNull<Card>(0);
-		return temp;
+		return slots[idx].GetChild<Card>(0);
 	}
 
 	// public void ChangeCreatureSlot(Card creature, int idx)

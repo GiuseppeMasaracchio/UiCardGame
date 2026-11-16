@@ -172,9 +172,9 @@ public partial class Mediator : Node2D
 	
 	
 
-	public void LoadPlayerDeck(Deck deck)
+	public bool LoadPlayerDeck(Deck deck)
 	{
-		_dataHandler.LoadPlayersDeck(deck);
+		return _dataHandler.LoadPlayersDeck(deck);
 	}
 	
 	public void Debug(Deck deck)

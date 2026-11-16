@@ -25,7 +25,7 @@ public partial class CommunicationLabel : Control
 		}
 	}
 
-	public async void NewHint(string hint)
+	public async Task NewHint(string hint)
 	{
 		if(busy)
 		{
