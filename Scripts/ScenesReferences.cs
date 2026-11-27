@@ -50,7 +50,7 @@ public partial class ScenesReferences : Node
 				
 				Mediator.Instance.GetTutorialDeck(match._p2.creaturesDeck);
 
-				match.hardMode = true;
+				match.isHardMode = true;
 				Mediator.Instance.GetTree().ChangeSceneToNode(match);
 				break;
 			

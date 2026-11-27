@@ -20,7 +20,7 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 			
 	private async Task PassTurn()
 	{
-		if (boardRef._creatureToSummon != null) return;
+		if (boardRef.summonSystem._creatureToSummon != null) return;
 		if (boardRef.activePlayer == 1 && !boardRef.hasP1Drawn) return;
 		
 		if (boardRef.canAttack) 
@@ -41,7 +41,7 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 			boardRef._communicationLabel.NewHint("Player2 is playing");
 			boardRef._p2.StartTurn();
 			
-			if (boardRef.hardMode)
+			if (boardRef.isHardMode)
 				await boardRef._p2.PlayHardMode(boardRef._p1);
 			else
 				await boardRef._p2.PlayEasyMode();

@@ -31,12 +31,12 @@ public partial class Mediator : Node2D
 			switch (c.GetState())
 			{
 				case GameTypes.CardStates.inHand:
-					_boardReferences.SummonSystem.SetCreature(c);
+					_boardReferences.summonSystem.SetCreature(c);
 					break;
 				
 				 case GameTypes.CardStates.onBoard:
-					if(_boardReferences.SummonSystem.IsSummoning())
-						_boardReferences.SummonSystem.SacrificeCreature(c);
+					if(_boardReferences.summonSystem.IsSummoning())
+						_boardReferences.summonSystem.SacrificeCreature(c);
 					break;
 			}
 		}
@@ -45,7 +45,7 @@ public partial class Mediator : Node2D
 		{
 			if(s.GetParent().GetParent().IsInGroup("P2")) return;
 			
-			_boardReferences.SummonSystem.SetSlot(s);
+			_boardReferences.summonSystem.SetSlot(s);
 		}
 
 		public void OnDeckClick(Deck d)
@@ -57,7 +57,7 @@ public partial class Mediator : Node2D
 
 		public void OnPassButtonClick()
 		{
-			_boardReferences.match.PassButtonPressed();
+			_boardReferences.matchSystem.PassButtonPressed();
 		}
 
 		public void OnAbilityIconClick(GameTypes.AbilityInfo ab, Card owner)
@@ -147,7 +147,7 @@ public partial class Mediator : Node2D
 
 	public async void EndMatch(string winner)
 	{
-		await _boardReferences.match.End(winner);
+		await _boardReferences.matchSystem.End(winner);
 	}
 
 	public Godot.Collections.Dictionary<string, Variant> LoadSettingsData()
@@ -170,8 +170,6 @@ public partial class Mediator : Node2D
 		await _dataHandler.SavePlayersDeck(deck);
 	}
 	
-	
-
 	public bool LoadPlayerDeck(Deck deck)
 	{
 		return _dataHandler.LoadPlayersDeck(deck);
@@ -180,5 +178,33 @@ public partial class Mediator : Node2D
 	public void Debug(Deck deck)
 	{
 		_cardSpawner.Debug(deck);
+	}
+
+	public void CheckForFusions()
+	{
+		_boardReferences._p1.slotsContainer.CheckForFusions();
+	}
+
+	public void SetSlotForFusion(EmptySlot slot)
+	{
+		_boardReferences.summonSystem.slotForFusion = slot;
+	}
+	
+
+	public void StopHighlightingSlotForFusion()
+	{
+		_boardReferences._p1.HideFusions();
+		_boardReferences.summonSystem.StopHighlightingSlotForFusion();
+	}
+
+	public void OnFusionsDeckClick()
+	{
+		_boardReferences._p1.ShowFusions();
+		_boardReferences.summonSystem.StartHighlitingSlotForFusion();
+	}
+
+	public void OnFusionClick(Card fusion)
+	{
+		_boardReferences.summonSystem.SetFusion(fusion);	
 	}
 }

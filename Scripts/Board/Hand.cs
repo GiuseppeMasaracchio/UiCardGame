@@ -4,38 +4,14 @@ using System.Linq;
 
 public partial class Hand : HBoxContainer
 {
-	Godot.Collections.Array<Card> currentHand = new Godot.Collections.Array<Card>();
+	Godot.Collections.Array<Card> currentHand = new();
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		ChildEnteredTree += (Node n) =>
-		{
-			if (n.IsInGroup("P1")) ((Card)n).ShowBack(false);
-			currentHand.Add(n as Card);
-			
-			//Modifica del margine tra le carte
-			if (currentHand.Count > 4) 
-				AddThemeConstantOverride("separation", 50/(currentHand.Count - 2)); 
-		};
+		ChildEnteredTree += OnCreatureDrawn;
 
-		ChildExitingTree += (Node n) =>
-		{
-			currentHand.Remove(n as Card);
-			
-			//Modifica del margine tra le carte
-			if(currentHand.Count < 4) AddThemeConstantOverride("separation", 50);
-			else AddThemeConstantOverride("separation", 50/currentHand.Count); 
-		};
-	}
-	
-	public void ShowOnlyThisCard(Card c)
-	{
-		foreach (Node n in GetChildren())
-		{
-			if (n.GetIndex() != c.GetIndex())
-				((Control)n).SetVisible(false);
-		}
+		ChildExitingTree += OnCreatureDiscarded;
 	}
 
 	public Godot.Collections.Array<Card> GetCurrentHand()
@@ -67,9 +43,22 @@ public partial class Hand : HBoxContainer
 		return temp;
 	}
 
-	public void ShowHand(bool b)
+	private void OnCreatureDrawn(Node n)
 	{
-		foreach (Node n in GetChildren())
-			((Control)n).SetVisible(b);
+		if (n.IsInGroup("P1")) ((Card)n).ShowBack(false);
+		currentHand.Add(n as Card);
+			
+		//Modifica del margine tra le carte
+		if (currentHand.Count > 4) 
+			AddThemeConstantOverride("separation", 50/(currentHand.Count - 2)); 
+	}
+	
+	private void OnCreatureDiscarded(Node n)
+	{
+		currentHand.Remove(n as Card);
+			
+		//Modifica del margine tra le carte
+		if(currentHand.Count < 4) AddThemeConstantOverride("separation", 50);
+		else AddThemeConstantOverride("separation", 50/currentHand.Count); 
 	}
 }

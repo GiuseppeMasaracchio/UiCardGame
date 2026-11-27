@@ -90,10 +90,10 @@ public partial class PlayerReferences : Node
 	{
 		//Osserva la board dell'avversario
 		var oppIndex = p1.slotsContainer.GetBestCreatureIndex();
-		var oppCreature = p1.slotsContainer.GetAtindex(oppIndex);
+		var oppCreature = p1.slotsContainer.GetElementAtIndex(oppIndex);
 
 		//Osserva se hai il counter sulla board
-		if (slotsContainer.GetAtindex(oppIndex) is Card att
+		if (slotsContainer.GetElementAtIndex(oppIndex) is Card att
 		    && att.body.GetAttack() >= ((Card)oppCreature).body.GetHealth())
 			dontSacrifice = true;
 
@@ -125,7 +125,7 @@ public partial class PlayerReferences : Node
 		creatureToSummon.ShowBack(false);
 		creatureToSummon.TransferTo(dontSacrifice ? 
 			slotsContainer.GetRandomEmptySlot() 
-			: slotsContainer.GetAtindex(oppIndex));
+			: slotsContainer.GetElementAtIndex(oppIndex));
 
 		//Attiva tutte le abilità (in serie) che puoi
 		foreach (var c in slotsContainer.GetAllCreatures())
@@ -181,7 +181,7 @@ public partial class PlayerReferences : Node
 		}
 	}
 
-public void DrawStartingHand()
+	public void DrawStartingHand()
 	{
 		if (hand == null || creaturesDeck == null) return;
 			
@@ -222,5 +222,23 @@ public void DrawStartingHand()
 		
 		foreach(var c in removedDeck.cardArray)
 			c.TransferTo(creaturesDeck);
+	}
+
+	public void ShowFusions()
+	{
+		foreach(var c in hand.GetCurrentHand())
+			c.SetVisible(false);
+		
+		foreach(var f in fusionsDeck.cardArray)
+			f.TransferTo(hand);
+	}
+
+	public void HideFusions()
+	{
+		foreach(var f in fusionsDeck.cardArray)
+			f.TransferTo(fusionsDeck);
+		
+		foreach(var c in hand.GetCurrentHand())
+			c.SetVisible(true);
 	}
 }

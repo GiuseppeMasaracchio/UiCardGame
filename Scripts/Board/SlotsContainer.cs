@@ -5,7 +5,6 @@ public partial class SlotsContainer : BoxContainer
 {
 	[Export] public Array<EmptySlot> slots = new();
 
-	//Aggiungere la freccia
 	
 	public override void _Ready()
 	{
@@ -80,12 +79,27 @@ public partial class SlotsContainer : BoxContainer
 		return temp;
 	}
 
-	public Node GetAtindex(int idx)
+	public Node GetElementAtIndex(int idx)
 	{
 		if(slots[idx].GetChildCount() == 0)
 			return slots[idx];
 		
 		return slots[idx].GetChild<Card>(0);
+	}
+
+	public void CheckForFusions()
+	{
+		for (int i = 1; i < 3; i++)
+		{
+			if (GetElementAtIndex(i - 1) is not Card c1
+			    || GetElementAtIndex(i) is not EmptySlot slot
+			    || GetElementAtIndex(i + 1) is not Card c2) continue;
+			
+			
+			if(c1.body.GetSacrifices() > 0
+			   && c2.body.GetSacrifices() > 0)
+				Mediator.Instance.SetSlotForFusion(slot);
+		}
 	}
 
 	// public void ChangeCreatureSlot(Card creature, int idx)

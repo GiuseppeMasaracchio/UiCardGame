@@ -12,6 +12,7 @@ public partial class Card : Control
 	private GameTypes.CardStates state;
 	
 	public bool isToken = false;
+	public bool isFusion = false;
 	public int lastBoardIndex = -1;
 
 	public override void _GuiInput(InputEvent @event)
@@ -19,7 +20,12 @@ public partial class Card : Control
 		if(@event is InputEventMouseButton mb 
 		   && mb.Pressed 
 		   && mb.ButtonIndex == MouseButton.Left)
-		{ 
+		{
+			if (isFusion)
+			{
+				Mediator.Instance.OnFusionClick(this);
+				return;
+			}
 			Mediator.Instance.OnCardClick(this);
 		}
 	}

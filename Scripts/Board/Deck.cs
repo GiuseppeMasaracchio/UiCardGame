@@ -3,20 +3,24 @@ using Godot.Collections;
 
 public partial class Deck : Control
 {
-	
-
 	[Export] public GameTypes.DeckTypes type;
 	public Array<Card> cardArray = new ();
 	
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Ready()
 	{
-		if (type != GameTypes.DeckTypes.tokens) return;
+		if(type == GameTypes.DeckTypes.tokens)
+			InitTokensDeck();
+	}
+	
+	private void InitTokensDeck()
+	{
 		
-		ChildEnteredTree += (Node n) =>
+		ChildOrderChanged += () =>
 		{
-			if(n.GetIndex() > 10) 
-				((Control)n).SetVisible(false);
+			for(int i = 0; i < GetChildren().Count; i++)
+				if (i > 10)
+					GetChild<Card>(i).SetVisible(false);
 		};
 		GenerateTokensDeck();
 	}
@@ -36,10 +40,17 @@ public partial class Deck : Control
 
 	public override void _GuiInput(InputEvent @event)
 	{
-		if (@event is InputEventMouseButton mb && mb.Pressed && mb.ButtonIndex == MouseButton.Left ||
-			@event is InputEventScreenTouch st && st.Pressed)
+		if (@event is InputEventMouseButton mb 
+		    && mb.Pressed 
+		    && mb.ButtonIndex == MouseButton.Left 
+		    ||
+			@event is InputEventScreenTouch st 
+			&& st.Pressed)
 		{
 			Mediator.Instance.OnDeckClick(this);
+
+			if (type == GameTypes.DeckTypes.fusions)
+				Mediator.Instance.OnFusionsDeckClick();
 		}
 	}
 
