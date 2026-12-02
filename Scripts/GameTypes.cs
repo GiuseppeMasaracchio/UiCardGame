@@ -43,7 +43,8 @@ public partial class GameTypes : Node
 		drawCreature,
 	};
 	
-	public record struct AbilityInfo(AbilityID _id, int _manaCost, string _description, int _minSacrifices, Action<Card,  PlayerReferences, PlayerReferences> _activate)
+	public record struct AbilityInfo(AbilityID _id, int _manaCost, string _description, int _minSacrifices, 
+		Action<Card,  PlayerReferences, PlayerReferences> _activate)
 	{
 		public AbilityID id = _id;
 		public int manaCost = _manaCost;
@@ -60,5 +61,11 @@ public partial class GameTypes : Node
 		SinglePlayerMatch,
 		DeckBuilder,
 	};
+
+	public enum AudioID
+	{
+		cardPlayed,
+		cardDrawn,
+	}
 
 }

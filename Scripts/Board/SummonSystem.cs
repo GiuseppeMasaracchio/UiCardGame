@@ -57,6 +57,8 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 				
 		Mediator.Instance.StopHighlighting(_creatureToSummon);
 		_creatureToSummon.TransferTo(s);
+		
+		Mediator.Instance.StartSoundClip(GameTypes.AudioID.cardPlayed);
 				
 		_creatureToSummon = null;
 		removedCreaturesQueue.Clear();

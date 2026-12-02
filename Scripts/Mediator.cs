@@ -11,13 +11,14 @@ public partial class Mediator : Node2D
 	private AbilitiesRef _abilitiesRef = new();
 	private CardSpawner _cardSpawner = new();
 	private DataHandler _dataHandler = new();
+	private AudioHandler _audioHandler = new();
 
 	private NinePatchRect _highlightFrame;
 
-	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		Instance = this;
+		
 		_highlightFrame = GD.Load<PackedScene>("res://Scenes/highlight_frame.tscn").Instantiate<NinePatchRect>();
 		AddChild(_highlightFrame);
 	}
@@ -206,5 +207,10 @@ public partial class Mediator : Node2D
 	public void OnFusionClick(Card fusion)
 	{
 		_boardReferences.summonSystem.SetFusion(fusion);	
+	}
+
+	public void StartSoundClip(GameTypes.AudioID audioId)
+	{
+		_audioHandler.StartSoundClip(audioId);
 	}
 }

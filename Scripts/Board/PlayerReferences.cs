@@ -194,6 +194,7 @@ public partial class PlayerReferences : Node
 		if (d.type == GameTypes.DeckTypes.removed) return;
 		
 		d.TakeFirst().TransferTo(hand);
+		Mediator.Instance.StartSoundClip(GameTypes.AudioID.cardDrawn);
 	}
 
 	public void StartTurn()
