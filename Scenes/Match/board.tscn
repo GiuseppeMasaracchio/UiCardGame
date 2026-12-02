@@ -76,9 +76,12 @@ vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="UI" type="Control" parent="." unique_id=1266989230]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 
 [node name="Healthbar" parent="UI" unique_id=428129464 instance=ExtResource("4_7ohde")]
@@ -91,10 +94,10 @@ scale = Vector2(0.8, 0.7)
 
 [node name="PassButton" parent="UI" unique_id=93198101 instance=ExtResource("5_x1pfr")]
 layout_mode = 1
-offset_left = 882.0
-offset_top = 470.0
-offset_right = 882.0
-offset_bottom = 470.0
+offset_left = -60.0
+offset_top = -50.99997
+offset_right = -60.0
+offset_bottom = -50.99997
 scale = Vector2(2.9, 2.9)
 
 [node name="CommunicationLabel" type="Control" parent="UI" unique_id=1758981623 node_paths=PackedStringArray("_label")]

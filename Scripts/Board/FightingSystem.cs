@@ -13,16 +13,13 @@ public partial class FightingSystem (BoardReferences boardRef) : Node
 		{
 			attacker = boardRef._p1.slotsContainer.GetElementAtIndex(i);
 			defender = boardRef._p2.slotsContainer.GetElementAtIndex(i);
-			
-			Vector2 endPos =  ((Control)defender).GetGlobalRect().GetCenter();
-			
+
 
 			if (attacker is not Card a) 
 				continue;
 			
 
-			Vector2 startPos = a.GetGlobalRect().GetCenter();
-			await boardRef._selectionArrow.SetNewPath(startPos, endPos, false);
+			await boardRef._selectionArrow.SetNewPath(a, ((Control)defender), false);
 			
 			
 			if (defender is not Card d)
@@ -49,15 +46,10 @@ public partial class FightingSystem (BoardReferences boardRef) : Node
 			attacker = boardRef._p2.slotsContainer.GetElementAtIndex(i);
 			defender = boardRef._p1.slotsContainer.GetElementAtIndex(i);
 			
-			Vector2 endPos =  ((Control)defender).GetGlobalRect().GetCenter();
-			
-			
-
 			if (attacker is not Card a) 
 				continue;
 			
-			Vector2 startPos = a.GetGlobalRect().GetCenter();
-			await boardRef._selectionArrow.SetNewPath(startPos, endPos, true);
+			await boardRef._selectionArrow.SetNewPath(a, ((Control)defender), true);
 
 			if (defender is not Card d)
 			{

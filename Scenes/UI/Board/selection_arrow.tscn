@@ -1,30 +1,28 @@
 [gd_scene format=3 uid="uid://dx02utbwot7ke"]
 
 [ext_resource type="Script" uid="uid://d3odqrwfx3q5r" path="res://Scripts/UI/Board/SelectionArrow.cs" id="1_2y6rw"]
+[ext_resource type="Texture2D" uid="uid://bv4aos3nclsjr" path="res://Sprites/white-dotted-line.svg" id="2_cw45c"]
 [ext_resource type="Texture2D" uid="uid://ch2mw0vtves8" path="res://Sprites/white-arrow.svg" id="3_1iax3"]
 
-[sub_resource type="Curve2D" id="Curve2D_sylbv"]
+[sub_resource type="Curve2D" id="Curve2D_f5j3a"]
+bake_interval = 3.0
 
-[sub_resource type="Curve" id="Curve_8naen"]
-_data = [Vector2(0, 0.15661156), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+[sub_resource type="Curve" id="Curve_cw45c"]
+_data = [Vector2(0, 0.30165285), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kn26s"]
-load_path = "res://.godot/imported/white-dotted-line.svg-0a53ee2664dd18f41c2512b0711560be.ctex"
-
 [node name="SelectionArrow" type="Path2D" unique_id=456333246 node_paths=PackedStringArray("_trail", "_head")]
-curve = SubResource("Curve2D_sylbv")
+curve = SubResource("Curve2D_f5j3a")
 script = ExtResource("1_2y6rw")
 _trail = NodePath("Trail")
 _head = NodePath("Head")
 
 [node name="Trail" type="Line2D" parent="." unique_id=1604915721]
-scale = Vector2(3, 3)
+texture_repeat = 2
 width = 40.0
-width_curve = SubResource("Curve_8naen")
-texture = SubResource("CompressedTexture2D_kn26s")
+width_curve = SubResource("Curve_cw45c")
+texture = ExtResource("2_cw45c")
 texture_mode = 1
-end_cap_mode = 1
 
 [node name="Head" type="Sprite2D" parent="." unique_id=1385021619]
 position = Vector2(0, 43.005)

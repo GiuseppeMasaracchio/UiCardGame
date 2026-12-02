@@ -1,45 +1,44 @@
 using Godot;
 using System.Threading.Tasks;
+using Godot.NativeInterop;
 
 public partial class SelectionArrow : Path2D
 {
 	[Export] private Line2D _trail;
 	[Export] private Sprite2D _head;
-
-	private Vector2 localStartPosition, localEndPosition;
-
-
-	public async Task SetNewPath(Vector2 startPosition, Vector2 endPosition, bool flipped)
+	
+	
+	private Vector2 CalculateCenter(Control control)
 	{
-		SetVisible(true);
-		
+		return ToLocal(
+			control.GetGlobalTransform() * (control.Size / 2f)
+		);
+	}
+	
+	
+	
+	public async Task SetNewPath(Control attacker, Control defender, bool flipped)
+	{
+		Vector2 startPosition = CalculateCenter(attacker);
+		Vector2 endPosition = CalculateCenter(defender);
+	
 		Curve.ClearPoints();
+	
+		Curve.AddPoint(startPosition);
+		Curve.AddPoint(endPosition);
 		
-		localStartPosition = ToLocal(startPosition);
-		localEndPosition = ToLocal(endPosition);
+		Curve.SetPointOut(0, Vector2.One * 100);
+		Curve.SetPointIn(1, Vector2.One * 100);
 		
-		Curve.AddPoint(localStartPosition);
-		//Curve.SetPointIn(0, Vector2.Left * 1000);
+		_trail.Points = Curve.GetBakedPoints();
 		
-		Curve.AddPoint(localEndPosition);
-		//Curve.SetPointIn(1, Vector2.Left * 1000);
-		
-		//Aggiungi la scia
-		_trail.ClearPoints();
-		foreach (var point in Curve.GetBakedPoints())
-		{
-			Vector2 globalPoint = ToGlobal(point);
-			_trail.AddPoint(globalPoint);
-		}
-		
-		
-		// var idx = _trail.GetPointCount() - 1;
-		// var endPosiiton = _trail.GetPointPosition(idx);
-		// var globalEndPosition = _trail.ToGlobal(endPosiiton);
-		_head.FlipV = flipped;
-		_head.SetGlobalPosition(endPosition);
-
+		_head.Position = endPosition;
+		_head.FlipH = flipped;
+	
+		Visible = true;
+	
 		await Task.Delay(1000);
-		SetVisible(false);
+	
+		Visible = false;
 	}
 }
