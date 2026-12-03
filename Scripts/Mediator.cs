@@ -11,13 +11,16 @@ public partial class Mediator : Node2D
 	private AbilitiesRef _abilitiesRef = new();
 	private CardSpawner _cardSpawner = new();
 	private DataHandler _dataHandler = new();
-	private AudioHandler _audioHandler = new();
 
+	private AudioHandler _audioHandler;
 	private NinePatchRect _highlightFrame;
 
 	public override void _Ready()
 	{
 		Instance = this;
+		
+		_audioHandler = GD.Load<PackedScene>("res://Scenes/audio_handler.tscn").Instantiate<AudioHandler>();
+		AddChild(_audioHandler);
 		
 		_highlightFrame = GD.Load<PackedScene>("res://Scenes/highlight_frame.tscn").Instantiate<NinePatchRect>();
 		AddChild(_highlightFrame);
@@ -123,9 +126,9 @@ public partial class Mediator : Node2D
 		_highlightFrame.SetVisible(true);
 	}
 
-	public void StopHighlighting(Control node)
+	public void StopHighlighting()
 	{
-		if (_highlightFrame.GetParent() != node) return;
+		//if (_highlightFrame.GetParent() != node) return;
 		
 		_highlightFrame.SetVisible(false);
 		_highlightFrame.Reparent(this);
@@ -174,6 +177,21 @@ public partial class Mediator : Node2D
 	public bool LoadPlayerDeck(Deck deck)
 	{
 		return _dataHandler.LoadPlayersDeck(deck);
+	}
+
+	public string SerializeDeckAsJson(Deck deck)
+	{
+		return Json.Stringify(_dataHandler.SerializeDeck(deck) );
+	}
+
+	public void DeserializeDeckFromJson(string data, Deck deck)
+	{
+		Json jsonData = new();
+		jsonData.Parse(data);
+
+		var decksData = jsonData.GetData().AsGodotDictionary<string, Variant>();
+		
+		_dataHandler.DeserializeData(decksData, deck);
 	}
 	
 	public void Debug(Deck deck)

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://jsdqd8gr10ve"]
+
+[ext_resource type="Script" uid="uid://cpe52f0vtinxl" path="res://Scripts/AudioHandler.cs" id="1_qhjxb"]
+[ext_resource type="AudioStream" uid="uid://bd5uksw31ty0a" path="res://Audio/CardDrawn.mp3" id="2_hbp62"]
+[ext_resource type="AudioStream" uid="uid://by4ejqfvpggsp" path="res://Audio/CardPlayed.wav" id="3_bkjc2"]
+[ext_resource type="AudioStream" uid="uid://b6k1wx3xkt72u" path="res://Audio/CardRemoved.mp3" id="3_hbp62"]
+
+[node name="AudioHandler" type="Node" unique_id=705828269 node_paths=PackedStringArray("_musicPlayer", "_effectsPlayer")]
+script = ExtResource("1_qhjxb")
+_musicPlayer = NodePath("MusicPlayer")
+_effectsPlayer = NodePath("EffectsPlayer")
+cardDrawnClip = ExtResource("2_hbp62")
+cardRemovedClip = ExtResource("3_hbp62")
+cardPlayedClip = ExtResource("3_bkjc2")
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1527820227]
+bus = &"Music"
+
+[node name="EffectsPlayer" type="AudioStreamPlayer" parent="." unique_id=1468217396]
+bus = &"Effects"

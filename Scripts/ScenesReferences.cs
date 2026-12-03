@@ -77,23 +77,11 @@ public partial class ScenesReferences : Node
 
 		match.isMultiplayer = true;
 		
-		MultiplayerSynchronizer synchronizer = new();
-		NodePath path;
 		
-		foreach (var c in playersDeck.cardArray)
-		{
-			path = new($"{c.GetPath()}:position");
-			synchronizer.GetReplicationConfig().AddProperty(path);
-		}
+		match._p1.SetCreaturesDeck(playersDeck);
+		match._p2.SetCreaturesDeck(opponentsDeck);
 		
-		foreach (var c in opponentsDeck.cardArray)
-		{
-			path = new($"{c.GetPath()}:position");
-			synchronizer.GetReplicationConfig().AddProperty(path);
-		}
 		
-		match.AddChild(synchronizer);
-		match._p1.creaturesDeck =  playersDeck;
-		match._p2.creaturesDeck =  opponentsDeck;
+		Mediator.Instance.GetTree().ChangeSceneToNode(match);
 	}
 }

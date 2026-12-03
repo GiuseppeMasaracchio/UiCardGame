@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://driqbk86sj0yh"]
 
 [ext_resource type="Script" uid="uid://cqyt2ajmkj5yn" path="res://Scripts/UI/Menu/ContinuePage.cs" id="1_bltu0"]
+[ext_resource type="Script" uid="uid://1n5dihegpgyv" path="res://Scenes/UI/Menu/MultiplayerPage.cs" id="2_pt7us"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lttdy"]
 bg_color = Color(0.3791798, 0.37917984, 0.3791797, 1)
@@ -23,7 +24,7 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
-[node name="ContinuePage" type="Control" unique_id=1088729483 node_paths=PackedStringArray("_deckBuilderButton", "_singlePlayerButton", "_multiplayerButton", "_secondPageContainer", "_hostButton", "_joinButton")]
+[node name="ContinuePage" type="Control" unique_id=1088729483 node_paths=PackedStringArray("_deckBuilderButton", "_singlePlayerButton", "_multiplayerButton", "_thisPage", "_multiplayerPage")]
 layout_mode = 3
 anchors_preset = 0
 offset_top = 890.0
@@ -33,9 +34,8 @@ script = ExtResource("1_bltu0")
 _deckBuilderButton = NodePath("FirstPage/DeckBuilderButton")
 _singlePlayerButton = NodePath("FirstPage/SinglePlayerButton")
 _multiplayerButton = NodePath("FirstPage/MultiplayerButton")
-_secondPageContainer = NodePath("SecondPage")
-_hostButton = NodePath("SecondPage/HostButton")
-_joinButton = NodePath("SecondPage/JoinButton")
+_thisPage = NodePath("FirstPage")
+_multiplayerPage = NodePath("MultiplayerPage")
 
 [node name="FirstPage" type="VBoxContainer" parent="." unique_id=1069810621]
 layout_mode = 1
@@ -83,7 +83,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_bltu0")
 theme_override_styles/hover = SubResource("StyleBoxFlat_3qgao")
 text = "Multiplayer"
 
-[node name="SecondPage" type="VBoxContainer" parent="." unique_id=210597707]
+[node name="MultiplayerPage" type="VBoxContainer" parent="." unique_id=210597707 node_paths=PackedStringArray("_hostButton", "_joinButton")]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -93,8 +93,11 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 250
 alignment = 1
+script = ExtResource("2_pt7us")
+_hostButton = NodePath("HostButton")
+_joinButton = NodePath("JoinButton")
 
-[node name="HostButton" type="Button" parent="SecondPage" unique_id=1616229233]
+[node name="HostButton" type="Button" parent="MultiplayerPage" unique_id=1616229233]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -105,7 +108,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_bltu0")
 theme_override_styles/hover = SubResource("StyleBoxFlat_3qgao")
 text = "Host"
 
-[node name="JoinButton" type="Button" parent="SecondPage" unique_id=1262504017]
+[node name="JoinButton" type="Button" parent="MultiplayerPage" unique_id=1262504017]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_horizontal = 3

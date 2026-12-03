@@ -65,6 +65,7 @@ public partial class GameTypes : Node
 	public enum AudioID
 	{
 		cardPlayed,
+		cardRemoved,
 		cardDrawn,
 	}
 

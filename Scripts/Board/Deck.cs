@@ -5,12 +5,16 @@ public partial class Deck : Control
 {
 	[Export] public GameTypes.DeckTypes type;
 	public Array<Card> cardArray = new ();
+	public Array<Card> startingCards;
+	private int index = 0;
 	
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Ready()
 	{
 		if(type == GameTypes.DeckTypes.tokens)
 			InitTokensDeck();
+		
+		startingCards = cardArray;
 	}
 	
 	private void InitTokensDeck()
@@ -57,9 +61,10 @@ public partial class Deck : Control
 	public Card TakeFirst()
 	{
 		if (cardArray.Count == 0) return null;
-		
+
 		Card temp = cardArray[0];
 		cardArray.RemoveAt(0);
+
 		return temp;
 	}
 }

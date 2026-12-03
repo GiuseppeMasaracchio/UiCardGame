@@ -214,15 +214,31 @@ public partial class PlayerReferences : Node
 
 	public void ResetDecks()
 	{
-		foreach (var c in slotsContainer.slots)
+		foreach (var c in slotsContainer.GetAllCreatures())
 		{
-			var creature = c.GetChildOrNull<Card>(0);
-			if(creature != null)
-				creature.TransferTo(creaturesDeck);
-		}
-		
-		foreach(var c in removedDeck.cardArray)
+			creaturesDeck.cardArray.Add(c);
 			c.TransferTo(creaturesDeck);
+		}
+
+		foreach (var c in removedDeck.cardArray)
+		{
+			creaturesDeck.cardArray.Add(c);
+			c.TransferTo(creaturesDeck);
+		}
+	}
+
+	public void SetCreaturesDeck(Deck d)
+	{
+		if (d.cardArray.Count == 0)
+			return;
+
+		foreach (var c in d.cardArray)
+		{
+			c.AddToGroup(creaturesDeck.GetParent().GetGroups()[0]);
+			creaturesDeck.cardArray.Add(c);
+			c.TransferTo(creaturesDeck);
+		}
+		creaturesDeck.startingCards = creaturesDeck.cardArray;
 	}
 
 	public void ShowFusions()

@@ -120,12 +120,13 @@ public partial class DeckBuilder : Control
        AddEntry(tempCard);
        
         resultDeck.cardArray.Add(tempCard);
-        
-        ResetGiantCard();
+        //ResetGiantCard();
     }
 
     private async void OnExitButtonPress()
     {
+        resultDeck.startingCards = resultDeck.cardArray;
+        
         await Mediator.Instance.SavePlayerDeck(resultDeck);
         Mediator.Instance.NewScene(GameTypes.ScenesID.MainMenu);
     }
@@ -160,7 +161,8 @@ public partial class DeckBuilder : Control
 
     private void InitDeckPreview()
     {
-        if (resultDeck == null)
+        if (resultDeck == null
+            ||  resultDeck.cardArray.Count == 0)
             return;
         
         foreach(Card c in  resultDeck.cardArray)

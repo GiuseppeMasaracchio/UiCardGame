@@ -18,12 +18,12 @@ public partial class DataHandler : RefCounted
 
 	private Dictionary<string, int> cardData = new();
 
-	private Dictionary<string, Variant> SerializeData(Deck d)
+	public Dictionary<string, Variant> SerializeDeck(Deck d)
 	{
 		var serializedData = new Dictionary<string, Variant>();
 		var cardData = new Dictionary<string, Variant>();
 		int index = 0;
-		foreach (Card c in d.cardArray)
+		foreach (Card c in d.startingCards)
 		{
 			cardData.Add("Name", c.GetCreaturesName());
 			cardData.Add("Attack", c.body.GetAttack());
@@ -38,7 +38,7 @@ public partial class DataHandler : RefCounted
 		return serializedData;
 	}
 
-	private void DeserializeData(Dictionary<string, Variant> data, Deck deck)
+	public void DeserializeData(Dictionary<string, Variant> data, Deck deck)
 	{
 		foreach (var kvp in data)
 		{
@@ -57,6 +57,8 @@ public partial class DataHandler : RefCounted
 			tempCard.AddToGroup("P1");
 			deck.cardArray.Add(tempCard);
 		}
+
+		deck.startingCards = deck.cardArray;
 	}
 	
 	public async Task SavePlayersDeck(Deck deck)
@@ -67,7 +69,7 @@ public partial class DataHandler : RefCounted
 			return;
 		}
 
-		var decksData = SerializeData(deck);
+		var decksData = SerializeDeck(deck);
 		await SaveAsBinary(decksDataPath, decksData);
 	}
 	public bool LoadPlayersDeck(Deck deck)

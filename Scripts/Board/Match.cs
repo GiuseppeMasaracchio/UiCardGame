@@ -5,6 +5,12 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 {
 	public void Start()
 	{
+		if (boardRef.isHardMode)
+		{
+			boardRef._p1.creaturesDeck.cardArray.Shuffle();
+			boardRef._p2.creaturesDeck.cardArray.Shuffle();
+		}
+		
 		boardRef._p1.DrawStartingHand();
 		boardRef._p2.DrawStartingHand();
 		
@@ -62,11 +68,18 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 	{
 		boardRef.activePlayer = 0;
 
+		Mediator.Instance.StopHighlighting();
+		
 		boardRef._communicationLabel.NewHint($"{winner} wins!");
 		await Task.Delay(500);
 		
-		boardRef._p1.ResetDecks();
-		await Mediator.Instance.SavePlayerDeck(boardRef._p1.creaturesDeck);
+		
+		if (boardRef.isHardMode)
+		{
+			boardRef._p1.ResetDecks();
+			await Mediator.Instance.SavePlayerDeck(boardRef._p1.creaturesDeck);
+		}
+		
 		Mediator.Instance.NewScene(GameTypes.ScenesID.MainMenu);
 	}
 }

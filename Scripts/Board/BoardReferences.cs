@@ -54,6 +54,8 @@ public partial class BoardReferences : Node
 
     public override void _Ready()
     {
+        if (isMultiplayer)
+            InitSynchronizer();
 
         Mediator.Instance.SetMatch(this);
 
@@ -64,7 +66,22 @@ public partial class BoardReferences : Node
         matchSystem.Start();
     }
 
+    private void InitSynchronizer()
+    {
+        MultiplayerSynchronizer synchronizer = new();
+        NodePath path;
 
+        foreach (var c in _p1.creaturesDeck.cardArray)
+        {
+            path = new($"{c.GetPath()}:position");
+            synchronizer.GetReplicationConfig().AddProperty(path);
+        }
+        
+        synchronizer.ReplicationConfig = new SceneReplicationConfig();
+        synchronizer.SetMultiplayerAuthority(1);
+        AddChild(synchronizer);
+    }
+    
     public void DrawFormDeck(Deck d)
     {
         if (activePlayer != 1

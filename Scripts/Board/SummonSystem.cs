@@ -7,9 +7,11 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 
 	public EmptySlot slotForFusion;
 	public Card fusionToSummon;
+
+	private int remainingSacrifices;
+	private string hint;
 	
 	#region Fusions
-
 	public void StartHighlitingSlotForFusion()
 	{
 		if (slotForFusion == null) return;
@@ -19,9 +21,22 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 
 	public void StopHighlightingSlotForFusion()
 	{
-		Mediator.Instance.StopHighlighting(slotForFusion);
+		Mediator.Instance.StopHighlighting();
 	}
 	
+	public void SetFusion(Card fusion)
+	{
+		int idx = slotForFusion.GetIndex();
+		var sacrifice1 = boardRef._p1.slotsContainer.GetElementAtIndex(idx - 1) as Card;
+		var sacrifice2 = boardRef._p1.slotsContainer.GetElementAtIndex(idx + 1) as Card;
+		
+		sacrifice1.TransferTo(boardRef._p1.removedDeck);
+		sacrifice2.TransferTo(boardRef._p1.removedDeck);
+		
+		fusion.TransferTo(slotForFusion);
+		
+		Mediator.Instance.StopHighlightingSlotForFusion();
+	}
 	#endregion
 
 	public bool IsSummoning()
@@ -39,24 +54,29 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 			return;
 		}
 
-		int remaining = c.body.GetSacrifices() - removedCreaturesQueue.Count;
+		remainingSacrifices = c.body.GetSacrifices() - removedCreaturesQueue.Count;
 
-		string hint = remaining <= 0
+		hint = remainingSacrifices <= 0
 			? "Select a slot"
-			: $"Sacrifice {remaining} more";
+			: $"Sacrifice {remainingSacrifices} more";
 		
 		boardRef._communicationLabel.NewHint(hint);
 				
 		Mediator.Instance.StartHighlighting(c);
 		_creatureToSummon = c;
+		
+		if (remainingSacrifices <= 0)
+			boardRef._selectionArrow.StartFollowingCursor(_creatureToSummon);
 	}
 	public void SetSlot(EmptySlot s)
 	{
 		if (_creatureToSummon == null) return;
 		if (_creatureToSummon.body.GetSacrifices() != removedCreaturesQueue.Count) return;
 				
-		Mediator.Instance.StopHighlighting(_creatureToSummon);
+		Mediator.Instance.StopHighlighting();
 		_creatureToSummon.TransferTo(s);
+		
+		boardRef._selectionArrow.StopFollowingCursor();
 		
 		Mediator.Instance.StartSoundClip(GameTypes.AudioID.cardPlayed);
 				
@@ -67,41 +87,31 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 	public void SacrificeCreature(Card c)
 	{
 		if (!boardRef.hasP1Drawn) return;
-		int remainingSacrifices = _creatureToSummon.body.GetSacrifices() - removedCreaturesQueue.Count;
+		remainingSacrifices = _creatureToSummon.body.GetSacrifices() - removedCreaturesQueue.Count;
 		
 		if(remainingSacrifices == 0) return;
 		
 		removedCreaturesQueue.Add(c);
 		//se è un token rimettilo nel mazzo
 		c.TransferTo(c.isToken ? boardRef._p1.tokensDeck : boardRef._p1.removedDeck);
+		
+		Mediator.Instance.StartSoundClip(GameTypes.AudioID.cardRemoved);
 				
 
-		string hint = remainingSacrifices <= 0
+		hint = remainingSacrifices <= 0
 			? "Select a slot"
 			: $"Sacrifice {remainingSacrifices} more";
 					
 		boardRef._communicationLabel.NewHint(hint);
 	}
 
-	public void SetFusion(Card fusion)
-	{
-		int idx = slotForFusion.GetIndex();
-		var sacrifice1 = boardRef._p1.slotsContainer.GetElementAtIndex(idx - 1) as Card;
-		var sacrifice2 = boardRef._p1.slotsContainer.GetElementAtIndex(idx + 1) as Card;
-		
-		sacrifice1.TransferTo(boardRef._p1.removedDeck);
-		sacrifice2.TransferTo(boardRef._p1.removedDeck);
-		
-		fusion.TransferTo(slotForFusion);
-		
-		Mediator.Instance.StopHighlightingSlotForFusion();
-	}
-
 	public void Cancel()
 	{
 		if (_creatureToSummon == null) return;
 				
-		Mediator.Instance.StopHighlighting(_creatureToSummon);
+		Mediator.Instance.StopHighlighting();
+		
+		boardRef._selectionArrow.StopFollowingCursor();
 
 		foreach (Card c in removedCreaturesQueue)
 		{

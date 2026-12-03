@@ -31,6 +31,20 @@ public partial class CardBody : Node
 	
 	public void SetStats(int attack, int health)
 	{
+		if(currentStats.X > startingStats.X)
+			_attackLabel.AddThemeColorOverride("font_color", Colors.DarkGreen) ;
+		if(currentStats.X < startingStats.X)
+			_attackLabel.AddThemeColorOverride("font_color", Colors.DarkRed) ;
+		if(currentStats.X == startingStats.X)
+			_attackLabel.AddThemeColorOverride("font_color", Colors.Black);
+		
+		if(currentStats.Y > startingStats.Y)
+			_healthLabel.AddThemeColorOverride("font_color", Colors.DarkGreen) ;
+		if(currentStats.Y <  startingStats.Y)
+			_healthLabel.AddThemeColorOverride("font_color", Colors.DarkRed) ;
+		if(currentStats.Y == startingStats.Y)
+			_attackLabel.AddThemeColorOverride("font_color", Colors.Black);
+		
 		currentStats.X = attack;
 		currentStats.Y = health;
 
