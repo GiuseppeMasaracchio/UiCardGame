@@ -27,11 +27,11 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 	public void SetFusion(Card fusion)
 	{
 		int idx = slotForFusion.GetIndex();
-		var sacrifice1 = boardRef._p1.slotsContainer.GetElementAtIndex(idx - 1) as Card;
-		var sacrifice2 = boardRef._p1.slotsContainer.GetElementAtIndex(idx + 1) as Card;
+		var sacrifice1 = boardRef._playersRef.slotsContainer.GetElementAtIndex(idx - 1) as Card;
+		var sacrifice2 = boardRef._playersRef.slotsContainer.GetElementAtIndex(idx + 1) as Card;
 		
-		sacrifice1.TransferTo(boardRef._p1.removedDeck);
-		sacrifice2.TransferTo(boardRef._p1.removedDeck);
+		sacrifice1.TransferTo(boardRef._playersRef.removedDeck);
+		sacrifice2.TransferTo(boardRef._playersRef.removedDeck);
 		
 		fusion.TransferTo(slotForFusion);
 		
@@ -50,7 +50,7 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 		if (c.IsInGroup("P2")) return;
 		
 				
-		if (c.body.GetSacrifices() > boardRef._p1.slotsContainer.GetCreaturesCount())
+		if (c.body.GetSacrifices() > boardRef._playersRef.slotsContainer.GetCreaturesCount())
 		{
 			boardRef._communicationLabel.NewHint("Not enough creatures\nto sacrifice");
 			return;
@@ -99,7 +99,7 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 		
 		removedCreaturesQueue.Add(c);
 		//se è un token rimettilo nel mazzo
-		c.TransferTo(c.isToken ? boardRef._p1.tokensDeck : boardRef._p1.removedDeck);
+		c.TransferTo(c.isToken ? boardRef._playersRef.tokensDeck : boardRef._playersRef.removedDeck);
 		
 		Mediator.Instance.StartSoundClip(GameTypes.AudioID.cardRemoved);
 				
@@ -122,7 +122,7 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 		foreach (Card c in removedCreaturesQueue)
 		{
 			if(c.isToken) c.ShowBack(false);
-			c.TransferTo(boardRef._p1.slotsContainer.GetChild(c.lastBoardIndex));
+			c.TransferTo(boardRef._playersRef.slotsContainer.GetChild(c.lastBoardIndex));
 		}
 				
 		_creatureToSummon = null;

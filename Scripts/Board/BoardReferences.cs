@@ -4,7 +4,8 @@ using Godot.Collections;
 
 public partial class BoardReferences : Node
 {
-    [Export] public PlayerReferences _p1, _p2;
+    [Export] public PlayerReferences _playersRef, _opponentsRefs;
+    [Export] public MultiplayerSynchronizer _synchronizer;
 
     [ExportGroup("UI")] [Export] public Healthbar _healthbar;
     [Export] public PassButton _passButton;
@@ -14,32 +15,12 @@ public partial class BoardReferences : Node
 
     public bool isHardMode = false;
     public bool isMultiplayer = false;
-
-
-    private int _aP;
-
-    public int activePlayer
-    {
-        get => _aP;
-        set
-        {
-            if (_aP == value) return;
-            _aP = value;
-            Foo();
-        }
-    }
-
-    private async void Foo()
-    {
-        await matchSystem.OnActivePlayerChange();
-    }
+    public bool isServer;
 
     public bool hasP1Drawn;
-    public bool canAttack;
 
     //AdditionalScripts
     public MatchSystem matchSystem;
-    private FightingSystem fightingSystem;
     public SummonSystem summonSystem;
 
     //Provvisorio
@@ -55,12 +36,15 @@ public partial class BoardReferences : Node
     public override void _Ready()
     {
         if (isMultiplayer)
+        {
+            isServer = Multiplayer.GetUniqueId() == 1;
+            
             InitSynchronizer();
+        }
 
-        Mediator.Instance.SetMatch(this);
+        Mediator.Instance.SetBoardRefrences(this);
 
         matchSystem = new MatchSystem(this);
-        fightingSystem = new FightingSystem(this);
         summonSystem = new SummonSystem(this);
 
         matchSystem.Start();
@@ -68,24 +52,20 @@ public partial class BoardReferences : Node
 
     private void InitSynchronizer()
     {
-        MultiplayerSynchronizer synchronizer = new();
         NodePath path;
-        
-        synchronizer.ReplicationConfig = new SceneReplicationConfig();
 
-        foreach (var c in _p1.creaturesDeck.cardArray)
+        foreach (var c in _playersRef.creaturesDeck.cardArray)
         {
             path = new($"{c.GetPath()}:position");
-            synchronizer.GetReplicationConfig().AddProperty(path);
+            _synchronizer.ReplicationConfig.AddProperty(path);
         }
         
-        synchronizer.SetMultiplayerAuthority(1);
-        AddChild(synchronizer);
+        _synchronizer.SetMultiplayerAuthority(1);
     }
     
     public void DrawFormDeck(Deck d)
     {
-        if (activePlayer != 1 || d.GetParent().IsInGroup("P2")) return;
+        if (matchSystem.activePlayer != 1 || d.GetParent().IsInGroup("P2")) return;
         if (summonSystem.removedCreaturesQueue.Count != 0 || hasP1Drawn) return;
         if (d.cardArray.Count == 0)
         {
@@ -93,20 +73,20 @@ public partial class BoardReferences : Node
             return;
         }
 
-        _p1.DrawFrom(d);
+        _playersRef.DrawFrom(d);
         hasP1Drawn = true;
         _communicationLabel.NewHint("Select a card");
     }
 
-    public async Task Fight()
-    {
-        if (activePlayer == 1)
-        {
-            await fightingSystem.P1Attacks();
-            return;
-        }
-
-        await fightingSystem.P2Attacks();
-    }
+    // public async Task Fight()
+    // {
+    //     if (matchSystem.activePlayer == 1)
+    //     {
+    //         await fightingSystem.P1Attacks();
+    //         return;
+    //     }
+    //
+    //     await fightingSystem.P2Attacks();
+    // }
 
 }

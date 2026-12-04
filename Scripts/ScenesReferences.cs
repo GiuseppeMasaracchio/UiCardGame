@@ -36,8 +36,8 @@ public partial class ScenesReferences : Node
 				var scene = matchPackedScene.Instantiate<BoardReferences>();
 				if (scene == null) return;
 				
-				Mediator.Instance.GetTutorialDeck(scene._p1.creaturesDeck); 
-				Mediator.Instance.GetTutorialDeck(scene._p2.creaturesDeck);
+				Mediator.Instance.GetTutorialDeck(scene._playersRef.creaturesDeck); 
+				Mediator.Instance.GetTutorialDeck(scene._opponentsRefs.creaturesDeck);
 				
 				Mediator.Instance.GetTree().ChangeSceneToNode(scene);
 				break;
@@ -46,9 +46,9 @@ public partial class ScenesReferences : Node
 				var match = matchPackedScene.Instantiate<BoardReferences>();
 				if (match == null) return;
 				
-				Mediator.Instance.LoadPlayerDeck(match._p1.creaturesDeck);
+				Mediator.Instance.LoadPlayerDeck(match._playersRef.creaturesDeck);
 				
-				Mediator.Instance.GetTutorialDeck(match._p2.creaturesDeck);
+				Mediator.Instance.GetTutorialDeck(match._opponentsRefs.creaturesDeck);
 
 				match.isHardMode = true;
 				Mediator.Instance.GetTree().ChangeSceneToNode(match);
@@ -78,8 +78,8 @@ public partial class ScenesReferences : Node
 		match.isMultiplayer = true;
 		
 		
-		match._p1.SetCreaturesDeck(playersDeck);
-		match._p2.SetCreaturesDeck(opponentsDeck);
+		match._playersRef.SetCreaturesDeck(playersDeck);
+		match._opponentsRefs.SetCreaturesDeck(opponentsDeck);
 		
 		
 		Mediator.Instance.GetTree().ChangeSceneToNode(match);

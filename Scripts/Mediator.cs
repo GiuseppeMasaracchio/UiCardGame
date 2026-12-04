@@ -6,6 +6,7 @@ public partial class Mediator : Node2D
 	public static Mediator Instance;
 	
 	private BoardReferences _boardReferences;
+	private MultiplayerBoard _multiplayerRefrences;
 	
 	private ScenesReferences _scenes = new();
 	private AbilitiesRef _abilitiesRef = new();
@@ -61,7 +62,7 @@ public partial class Mediator : Node2D
 		public void OnAbilityIconClick(GameTypes.AbilityInfo ab, Card owner)
 		{
 			if(ActivateAbility(ab,  owner))
-				_boardReferences._p1.manabar.SpendMana(ab.manaCost);
+				_boardReferences._playersRef.manabar.SpendMana(ab.manaCost);
 		}
 
 		public void OnAbilityHovered(Card owner, string abilityDescription)
@@ -101,13 +102,13 @@ public partial class Mediator : Node2D
 		if (owner == null) return false;
 		if (owner.GetState() == GameTypes.CardStates.inHand) return false;
 		
-		if (_boardReferences._p1.manabar.currentMana < ability.manaCost)
+		if (_boardReferences._playersRef.manabar.currentMana < ability.manaCost)
 		{
 			_boardReferences._communicationLabel.NewHint("Not enough mana");
 			return false;
 		}
 
-		ability.Activate(owner, _boardReferences._p1, _boardReferences._p2);
+		ability.Activate(owner, _boardReferences._playersRef, _boardReferences._opponentsRefs);
 		return true;
 	}
 
@@ -136,9 +137,16 @@ public partial class Mediator : Node2D
 		_scenes.SetMultiplayerMatch(playersDeck, opponentsDeck);
 	}
 
-	public void SetMatch(BoardReferences boardRef)
+	public void SetBoardRefrences(BoardReferences boardRef)
 	{
 		_boardReferences = boardRef;
+	}
+
+	private bool isMultiplayer;
+	public void SetMultiplayerBoardRefrences(MultiplayerBoard multiplayerRefs)
+	{
+		_multiplayerRefrences = multiplayerRefs;
+		isMultiplayer = true;
 	}
 
 	public async void EndMatch(string winner)
@@ -193,7 +201,7 @@ public partial class Mediator : Node2D
 
 	public void CheckForFusions()
 	{
-		_boardReferences._p1.slotsContainer.CheckForFusions();
+		_boardReferences._playersRef.slotsContainer.CheckForFusions();
 	}
 
 	public void SetSlotForFusion(EmptySlot slot)
@@ -204,13 +212,13 @@ public partial class Mediator : Node2D
 
 	public void StopHighlightingSlotForFusion()
 	{
-		_boardReferences._p1.HideFusions();
+		_boardReferences._playersRef.HideFusions();
 		_boardReferences.summonSystem.StopHighlightingSlotForFusion();
 	}
 
 	public void OnFusionsDeckClick()
 	{
-		_boardReferences._p1.ShowFusions();
+		_boardReferences._playersRef.ShowFusions();
 		_boardReferences.summonSystem.StartHighlitingSlotForFusion();
 	}
 
