@@ -17,7 +17,7 @@ public partial class BoardReferences : Node
     public bool isMultiplayer = false;
     public bool isServer;
 
-    public bool hasP1Drawn;
+    public string assignedGroup = "P1";
 
     //AdditionalScripts
     public MatchSystem matchSystem;
@@ -38,6 +38,9 @@ public partial class BoardReferences : Node
         if (isMultiplayer)
         {
             isServer = Multiplayer.GetUniqueId() == 1;
+
+            if (!isServer)
+                assignedGroup = "P2";
             
             InitSynchronizer();
         }
@@ -46,7 +49,16 @@ public partial class BoardReferences : Node
 
         matchSystem = new MatchSystem(this);
         summonSystem = new SummonSystem(this);
+        
+        _playersRef.SetBoardReferences(this);
+        _opponentsRefs.SetBoardReferences(this);
+    }
 
+    public void SetMatchAndStart(Deck playersDeck, Deck opponentsDeck)
+    {
+        _playersRef.SetCreaturesDeck(playersDeck);
+        _opponentsRefs.SetCreaturesDeck(opponentsDeck);
+        
         matchSystem.Start();
     }
 
@@ -59,34 +71,13 @@ public partial class BoardReferences : Node
             path = new($"{c.GetPath()}:position");
             _synchronizer.ReplicationConfig.AddProperty(path);
         }
+
+        foreach (var c in _opponentsRefs.creaturesDeck.cardArray)
+        {
+            path = new($"{c.GetPath()}:position");
+            _synchronizer.ReplicationConfig.AddProperty(path);
+        }
         
         _synchronizer.SetMultiplayerAuthority(1);
     }
-    
-    public void DrawFormDeck(Deck d)
-    {
-        if (matchSystem.activePlayer != 1 || d.GetParent().IsInGroup("P2")) return;
-        if (summonSystem.removedCreaturesQueue.Count != 0 || hasP1Drawn) return;
-        if (d.cardArray.Count == 0)
-        {
-            _communicationLabel.NewHint("This deck is empty");
-            return;
-        }
-
-        _playersRef.DrawFrom(d);
-        hasP1Drawn = true;
-        _communicationLabel.NewHint("Select a card");
-    }
-
-    // public async Task Fight()
-    // {
-    //     if (matchSystem.activePlayer == 1)
-    //     {
-    //         await fightingSystem.P1Attacks();
-    //         return;
-    //     }
-    //
-    //     await fightingSystem.P2Attacks();
-    // }
-
 }

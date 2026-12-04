@@ -6,7 +6,6 @@ public partial class Mediator : Node2D
 	public static Mediator Instance;
 	
 	private BoardReferences _boardReferences;
-	private MultiplayerBoard _multiplayerRefrences;
 	
 	private ScenesReferences _scenes = new();
 	private AbilitiesRef _abilitiesRef = new();
@@ -51,7 +50,7 @@ public partial class Mediator : Node2D
 
 		public void OnDeckClick(Deck d)
 		{
-			_boardReferences.DrawFormDeck(d);
+			_boardReferences._playersRef.DrawFrom(d);
 		}
 
 		public void OnPassButtonClick()
@@ -98,9 +97,12 @@ public partial class Mediator : Node2D
 	
 	private bool ActivateAbility(GameTypes.AbilityInfo ability, Card owner)
 	{
-		if (!_boardReferences.hasP1Drawn) return false;
-		if (owner == null) return false;
-		if (owner.GetState() == GameTypes.CardStates.inHand) return false;
+		if (!_boardReferences.matchSystem.hasP1Drawn) 
+			return false;
+		if (owner == null) 
+			return false;
+		if (owner.GetState() == GameTypes.CardStates.inHand) 
+			return false;
 		
 		if (_boardReferences._playersRef.manabar.currentMana < ability.manaCost)
 		{
@@ -140,13 +142,6 @@ public partial class Mediator : Node2D
 	public void SetBoardRefrences(BoardReferences boardRef)
 	{
 		_boardReferences = boardRef;
-	}
-
-	private bool isMultiplayer;
-	public void SetMultiplayerBoardRefrences(MultiplayerBoard multiplayerRefs)
-	{
-		_multiplayerRefrences = multiplayerRefs;
-		isMultiplayer = true;
 	}
 
 	public async void EndMatch(string winner)

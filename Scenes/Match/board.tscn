@@ -8,6 +8,13 @@
 [ext_resource type="Script" uid="uid://ci6h082sybk0j" path="res://Scripts/UI/Board/CommunicationLabel.cs" id="6_4l5f1"]
 [ext_resource type="PackedScene" uid="uid://dx02utbwot7ke" path="res://Scenes/UI/Board/selection_arrow.tscn" id="7_uqm1k"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qlllu"]
+bg_color = Color(0.20990813, 0.20990813, 0.20990801, 1)
+corner_radius_top_left = 500
+corner_radius_top_right = 500
+corner_radius_bottom_right = 500
+corner_radius_bottom_left = 500
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u6c2y"]
 bg_color = Color(0.20990813, 0.20990813, 0.20990801, 1)
 corner_radius_top_left = 200
@@ -18,14 +25,9 @@ corner_detail = 6
 expand_margin_left = 40.0
 expand_margin_right = 40.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qlllu"]
-bg_color = Color(0.20990813, 0.20990813, 0.20990801, 1)
-corner_radius_top_left = 500
-corner_radius_top_right = 500
-corner_radius_bottom_right = 500
-corner_radius_bottom_left = 500
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_uqm1k"]
 
-[node name="Board" type="Control" unique_id=1024507734 node_paths=PackedStringArray("_healthbar", "_passButton", "_communicationLabel", "_abilityDetailsLabel", "_selectionArrow")]
+[node name="Board" type="Control" unique_id=1024507734 node_paths=PackedStringArray("_playersRef", "_opponentsRefs", "_synchronizer", "_healthbar", "_passButton", "_communicationLabel", "_abilityDetailsLabel", "_selectionArrow")]
 z_index = -5
 custom_minimum_size = Vector2(1920, 1080)
 layout_mode = 3
@@ -34,10 +36,13 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
 script = ExtResource("1_whwkc")
+_playersRef = NodePath("Player1Side")
+_opponentsRefs = NodePath("Player2Side")
+_synchronizer = NodePath("MultiplayerSynchronizer")
 _healthbar = NodePath("UI/Healthbar")
 _passButton = NodePath("UI/PassButton")
 _communicationLabel = NodePath("UI/CommunicationLabel")
-_abilityDetailsLabel = NodePath("AbilitiesDetailsLabel")
+_abilityDetailsLabel = NodePath("UI/AbilitiesDetailsLabel")
 _selectionArrow = NodePath("UI/SelectionArrow")
 
 [node name="Player1Side" parent="." unique_id=870676147 instance=ExtResource("1_tnbny")]
@@ -45,33 +50,6 @@ layout_mode = 0
 
 [node name="Player2Side" parent="." unique_id=1490984840 instance=ExtResource("2_2wvcj")]
 layout_mode = 1
-
-[node name="AbilitiesDetailsLabel" type="Control" parent="." unique_id=1192579595 node_paths=PackedStringArray("_label")]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(2, 2)
-mouse_filter = 2
-script = ExtResource("6_4l5f1")
-_label = NodePath("Label")
-
-[node name="Label" type="Label" parent="AbilitiesDetailsLabel" unique_id=589419780]
-layout_mode = 1
-anchors_preset = -1
-offset_right = 277.0
-offset_bottom = 137.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.1, 0.1)
-theme_override_font_sizes/font_size = 100
-theme_override_styles/normal = SubResource("StyleBoxFlat_u6c2y")
-horizontal_alignment = 1
-vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
 
 [node name="UI" type="Control" parent="." unique_id=1266989230]
 layout_mode = 1
@@ -119,6 +97,36 @@ theme_override_font_sizes/font_size = 800
 theme_override_styles/normal = SubResource("StyleBoxFlat_qlllu")
 horizontal_alignment = 1
 
+[node name="AbilitiesDetailsLabel" type="Control" parent="UI" unique_id=1192579595 node_paths=PackedStringArray("_label")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+mouse_filter = 2
+script = ExtResource("6_4l5f1")
+_label = NodePath("Label")
+
+[node name="Label" type="Label" parent="UI/AbilitiesDetailsLabel" unique_id=589419780]
+layout_mode = 1
+anchors_preset = -1
+offset_right = 277.0
+offset_bottom = 137.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.1, 0.1)
+theme_override_font_sizes/font_size = 100
+theme_override_styles/normal = SubResource("StyleBoxFlat_u6c2y")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
 [node name="SelectionArrow" parent="UI" unique_id=456333246 instance=ExtResource("7_uqm1k")]
 visible = false
 scale = Vector2(0.3, 0.3)
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1040323504]
+replication_config = SubResource("SceneReplicationConfig_uqm1k")

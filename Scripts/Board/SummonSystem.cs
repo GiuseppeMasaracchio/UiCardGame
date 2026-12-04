@@ -45,9 +45,12 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 	}
 	public void SetCreature(Card c)
 	{
-		if (_creatureToSummon != null) return;
-		if (!boardRef.hasP1Drawn) return;
-		if (c.IsInGroup("P2")) return;
+		if (_creatureToSummon != null) 
+			return;
+		if (!boardRef.matchSystem.hasP1Drawn) 
+			return;
+		if (!c.IsInGroup(boardRef.assignedGroup)) 
+			return;
 		
 				
 		if (c.body.GetSacrifices() > boardRef._playersRef.slotsContainer.GetCreaturesCount())
@@ -72,10 +75,13 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 	}
 	public void SetSlot(EmptySlot s)
 	{
-		if(s.GetParent().GetParent().IsInGroup("P2")) return;
+		if(!s.IsInGroup(boardRef.assignedGroup)) 
+			return;
 		
-		if (_creatureToSummon == null) return;
-		if (_creatureToSummon.body.GetSacrifices() != removedCreaturesQueue.Count) return;
+		if (_creatureToSummon == null) 
+			return;
+		if (_creatureToSummon.body.GetSacrifices() != removedCreaturesQueue.Count) 
+			return;
 				
 		Mediator.Instance.StopHighlighting();
 		_creatureToSummon.TransferTo(s);
@@ -90,8 +96,10 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 
 	public void SacrificeCreature(Card c)
 	{
-		if (!boardRef.hasP1Drawn) return;
-		if (c.IsInGroup("P2")) return;
+		if (!boardRef.matchSystem.hasP1Drawn) 
+			return;
+		if (!c.IsInGroup(boardRef.assignedGroup)) 
+			return;
 		
 		remainingSacrifices = _creatureToSummon.body.GetSacrifices() - removedCreaturesQueue.Count;
 		
@@ -104,8 +112,8 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 		Mediator.Instance.StartSoundClip(GameTypes.AudioID.cardRemoved);
 				
 
-		hint = remainingSacrifices <= 0
-			? "Select a slot"
+		hint = (remainingSacrifices <= 0) ? 
+			"Select a slot"
 			: $"Sacrifice {remainingSacrifices} more";
 					
 		boardRef._communicationLabel.NewHint(hint);
@@ -113,7 +121,8 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 
 	public void Cancel()
 	{
-		if (_creatureToSummon == null) return;
+		if (_creatureToSummon == null) 
+			return;
 				
 		Mediator.Instance.StopHighlighting();
 		

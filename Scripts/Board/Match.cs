@@ -19,8 +19,10 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
     {
 	    await OnActivePlayerChange();
     }
+   
     private bool canAttack;
-
+    public bool hasP1Drawn;
+	
 
     private FightingSystem fightingSystem;
 
@@ -32,6 +34,10 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 	
 	public void Start()
 	{
+		if (!boardRef._playersRef.ready
+		    || !boardRef._opponentsRefs.ready)
+			return;
+		
 		if (boardRef.isHardMode)
 		{
 			boardRef._playersRef.creaturesDeck.cardArray.Shuffle();
@@ -48,34 +54,31 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 	public async Task PassButtonPressed()
 	{
 		await PassTurn();
-		if(!boardRef.hasP1Drawn)
+		if(!hasP1Drawn)
 			boardRef._passButton.Reset();
 	}
 			
 	private async Task PassTurn()
 	{
-		if (boardRef.summonSystem._creatureToSummon != null) return;
-		if (
-			activePlayer == 1 && !boardRef.hasP1Drawn) return;
+		if (boardRef.summonSystem._creatureToSummon != null) 
+			return;
+		if (activePlayer == 1 && !hasP1Drawn) 
+			return;
+		
 		
 		if (canAttack) 
 			await fightingSystem.Fight(activePlayer);
-		
-		else canAttack = true;
+		else 
+			canAttack = true;
 
 		
-		activePlayer = (
-			activePlayer == 1) ? 2 : 1;
+		activePlayer = (activePlayer == 1) ? 2 : 1;
 	}
 				
 	public async Task OnActivePlayerChange()
 	{
-		if (
-			activePlayer == 2)
+		if (activePlayer == 2)
 		{
-			if (boardRef.isMultiplayer)
-				return;
-			
 			boardRef._communicationLabel.NewHint("Player2 is playing");
 			boardRef._opponentsRefs.StartTurn();
 			
@@ -90,7 +93,7 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 		}
 					
 		boardRef._playersRef.StartTurn();
-		boardRef.hasP1Drawn = false;
+		hasP1Drawn = false;
 		boardRef._communicationLabel.NewHint("Select a deck to draw");
 		Mediator.Instance.StartHighlighting(boardRef._playersRef.creaturesDeck);
 		boardRef._passButton.Reset();
@@ -98,7 +101,6 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 
 	public async Task End(string winner)
 	{
-		
 		activePlayer = 0;
 
 		Mediator.Instance.StopHighlighting();

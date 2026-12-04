@@ -67,7 +67,7 @@ public partial class CardSpawner : Node
 			
 			
 			tempCard = GenerateCard(tempInfo);
-			tempCard.AddToGroup(d.GetParent().GetGroups()[0]);
+			tempCard.AddToGroup(d.GetGroups()[0]);
 			tempCard.TransferTo(d);
 			d.cardArray.Add(tempCard);
 		}
