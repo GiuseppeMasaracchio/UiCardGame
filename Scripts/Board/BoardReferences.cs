@@ -70,6 +70,8 @@ public partial class BoardReferences : Node
     {
         MultiplayerSynchronizer synchronizer = new();
         NodePath path;
+        
+        synchronizer.ReplicationConfig = new SceneReplicationConfig();
 
         foreach (var c in _p1.creaturesDeck.cardArray)
         {
@@ -77,15 +79,13 @@ public partial class BoardReferences : Node
             synchronizer.GetReplicationConfig().AddProperty(path);
         }
         
-        synchronizer.ReplicationConfig = new SceneReplicationConfig();
         synchronizer.SetMultiplayerAuthority(1);
         AddChild(synchronizer);
     }
     
     public void DrawFormDeck(Deck d)
     {
-        if (activePlayer != 1
-            || d.GetParent().IsInGroup("P2")) return;
+        if (activePlayer != 1 || d.GetParent().IsInGroup("P2")) return;
         if (summonSystem.removedCreaturesQueue.Count != 0 || hasP1Drawn) return;
         if (d.cardArray.Count == 0)
         {

@@ -52,8 +52,8 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 			else
 				await boardRef._p2.PlayEasyMode();
 			
-			PassTurn();
 			boardRef._communicationLabel.NewHint("Player2 turn ended");
+			PassTurn();
 			return;
 		}
 					
@@ -74,7 +74,7 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 		await Task.Delay(500);
 		
 		
-		if (boardRef.isHardMode)
+		if (!boardRef.isHardMode)
 		{
 			boardRef._p1.ResetDecks();
 			await Mediator.Instance.SavePlayerDeck(boardRef._p1.creaturesDeck);

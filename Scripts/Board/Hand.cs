@@ -45,7 +45,6 @@ public partial class Hand : HBoxContainer
 
 	private void OnCreatureDrawn(Node n)
 	{
-		if (n.IsInGroup("P1")) ((Card)n).ShowBack(false);
 		currentHand.Add(n as Card);
 			
 		//Modifica del margine tra le carte

@@ -192,8 +192,14 @@ public partial class PlayerReferences : Node
 	public void DrawFrom(Deck d)
 	{
 		if (d.type == GameTypes.DeckTypes.removed) return;
+
+		var cardToDraw = d.TakeFirst();
 		
-		d.TakeFirst().TransferTo(hand);
+		if (cardToDraw.IsInGroup("P1")) 
+			cardToDraw.ShowBack(false);
+		
+		cardToDraw.TransferTo(hand);
+		
 		Mediator.Instance.StartSoundClip(GameTypes.AudioID.cardDrawn);
 	}
 

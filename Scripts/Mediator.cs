@@ -30,8 +30,6 @@ public partial class Mediator : Node2D
 	#region Buttons Methods
 		public void OnCardClick(Card c)
 		{
-			if (c.IsInGroup("P2")) return;
-			
 			switch (c.GetState())
 			{
 				case GameTypes.CardStates.inHand:
@@ -47,15 +45,11 @@ public partial class Mediator : Node2D
 		
 		public void OnSlotClick(EmptySlot s)
 		{
-			if(s.GetParent().GetParent().IsInGroup("P2")) return;
-			
 			_boardReferences.summonSystem.SetSlot(s);
 		}
 
 		public void OnDeckClick(Deck d)
 		{
-			if(d.GetParent().IsInGroup("P2")) return;
-			
 			_boardReferences.DrawFormDeck(d);
 		}
 
@@ -128,8 +122,6 @@ public partial class Mediator : Node2D
 
 	public void StopHighlighting()
 	{
-		//if (_highlightFrame.GetParent() != node) return;
-		
 		_highlightFrame.SetVisible(false);
 		_highlightFrame.Reparent(this);
 	}
