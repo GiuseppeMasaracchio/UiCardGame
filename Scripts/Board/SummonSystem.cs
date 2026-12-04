@@ -45,9 +45,11 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 	}
 	public void SetCreature(Card c)
 	{
+		if(!boardRef.assignedGroup.Equals($"P{boardRef.matchSystem.activePlayer}"))
+			return;
 		if (_creatureToSummon != null) 
 			return;
-		if (!boardRef.matchSystem.hasP1Drawn) 
+		if (!boardRef.matchSystem.hasPlayerDrawn) 
 			return;
 		if (!c.IsInGroup(boardRef.assignedGroup)) 
 			return;
@@ -75,6 +77,8 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 	}
 	public void SetSlot(EmptySlot s)
 	{
+		if (!boardRef.assignedGroup.Equals($"P{boardRef.matchSystem.activePlayer}"))
+			return;
 		if(!s.IsInGroup(boardRef.assignedGroup)) 
 			return;
 		
@@ -96,7 +100,9 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 
 	public void SacrificeCreature(Card c)
 	{
-		if (!boardRef.matchSystem.hasP1Drawn) 
+		if(!boardRef.assignedGroup.Equals($"P{boardRef.matchSystem.activePlayer}"))
+			return;
+		if (!boardRef.matchSystem.hasPlayerDrawn) 
 			return;
 		if (!c.IsInGroup(boardRef.assignedGroup)) 
 			return;

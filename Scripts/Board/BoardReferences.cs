@@ -52,15 +52,10 @@ public partial class BoardReferences : Node
         
         _playersRef.SetBoardReferences(this);
         _opponentsRefs.SetBoardReferences(this);
-    }
-
-    public void SetMatchAndStart(Deck playersDeck, Deck opponentsDeck)
-    {
-        _playersRef.SetCreaturesDeck(playersDeck);
-        _opponentsRefs.SetCreaturesDeck(opponentsDeck);
         
         matchSystem.Start();
     }
+    
 
     private void InitSynchronizer()
     {

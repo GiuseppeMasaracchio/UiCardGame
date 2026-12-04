@@ -21,7 +21,7 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
     }
    
     private bool canAttack;
-    public bool hasP1Drawn;
+    public bool hasPlayerDrawn;
 	
 
     private FightingSystem fightingSystem;
@@ -54,7 +54,7 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 	public async Task PassButtonPressed()
 	{
 		await PassTurn();
-		if(!hasP1Drawn)
+		if(!hasPlayerDrawn)
 			boardRef._passButton.Reset();
 	}
 			
@@ -62,7 +62,7 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 	{
 		if (boardRef.summonSystem._creatureToSummon != null) 
 			return;
-		if (activePlayer == 1 && !hasP1Drawn) 
+		if (boardRef.assignedGroup.Equals($"P{activePlayer}") && !hasPlayerDrawn) 
 			return;
 		
 		
@@ -73,6 +73,9 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 
 		
 		activePlayer = (activePlayer == 1) ? 2 : 1;
+
+		if (boardRef.assignedGroup.Equals($"P{activePlayer}") && hasPlayerDrawn)
+			hasPlayerDrawn = false;
 	}
 				
 	public async Task OnActivePlayerChange()
@@ -93,7 +96,6 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 		}
 					
 		boardRef._playersRef.StartTurn();
-		hasP1Drawn = false;
 		boardRef._communicationLabel.NewHint("Select a deck to draw");
 		Mediator.Instance.StartHighlighting(boardRef._playersRef.creaturesDeck);
 		boardRef._passButton.Reset();

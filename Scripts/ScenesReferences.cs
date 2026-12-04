@@ -64,8 +64,6 @@ public partial class ScenesReferences : Node
 				match.isHardMode = true;
 				
 				Mediator.Instance.GetTree().ChangeSceneToNode(match);
-				
-				match.matchSystem.Start();
 				break;
 			
 			//DECKBUILDER
@@ -96,7 +94,8 @@ public partial class ScenesReferences : Node
 
 		match.isMultiplayer = true;
 		
-		match.SetMatchAndStart(playersDeck, opponentsDeck);
+		match._playersRef.SetCreaturesDeck(playersDeck);
+		match._opponentsRefs.SetCreaturesDeck(opponentsDeck);
 		
 		Mediator.Instance.GetTree().ChangeSceneToNode(match);
 	}

@@ -213,16 +213,8 @@ public partial class PlayerReferences : Node
 			DrawFrom(creaturesDeck);
 	}
 
-	public void DrawFrom(Deck d)
+	private void DrawFrom(Deck d)
 	{
-		if (_boardRef.matchSystem.activePlayer != 1 
-		    || !d.IsInGroup(_boardRef.assignedGroup)) 
-			return;
-		
-		if (_boardRef.summonSystem.removedCreaturesQueue.Count != 0 
-		    || _boardRef.matchSystem.hasP1Drawn) 
-			return;
-		
 		if (d.cardArray.Count == 0)
 		{
 			_boardRef._communicationLabel.NewHint("This deck is empty");
@@ -240,8 +232,21 @@ public partial class PlayerReferences : Node
 		cardToDraw.TransferTo(hand);
 		
 		Mediator.Instance.StartSoundClip(GameTypes.AudioID.cardDrawn);
+	}
+
+	public void TurnDraw(Deck d)
+	{
+		if (!_boardRef.assignedGroup.Equals($"P{_boardRef.matchSystem.activePlayer}")
+		    || !d.IsInGroup(_boardRef.assignedGroup)) 
+			return;
 		
-		_boardRef.matchSystem.hasP1Drawn = true;
+		if (_boardRef.summonSystem.removedCreaturesQueue.Count != 0 
+		    || _boardRef.matchSystem.hasPlayerDrawn) 
+			return;
+		
+		DrawFrom(d);
+		
+		_boardRef.matchSystem.hasPlayerDrawn = true;
 		_boardRef._communicationLabel.NewHint("Select a card");
 	}
 

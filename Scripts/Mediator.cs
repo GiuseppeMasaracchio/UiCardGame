@@ -50,7 +50,7 @@ public partial class Mediator : Node2D
 
 		public void OnDeckClick(Deck d)
 		{
-			_boardReferences._playersRef.DrawFrom(d);
+			_boardReferences._playersRef.TurnDraw(d);
 		}
 
 		public void OnPassButtonClick()
@@ -97,7 +97,7 @@ public partial class Mediator : Node2D
 	
 	private bool ActivateAbility(GameTypes.AbilityInfo ability, Card owner)
 	{
-		if (!_boardReferences.matchSystem.hasP1Drawn) 
+		if (!_boardReferences.matchSystem.hasPlayerDrawn) 
 			return false;
 		if (owner == null) 
 			return false;
