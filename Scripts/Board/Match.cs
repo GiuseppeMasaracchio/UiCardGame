@@ -17,12 +17,13 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
     
     private async void OnActivePlayerChange()
     {
+	    if(boardRef.assignedGroup.Equals($"P{activePlayer}"))
+		    hasPlayerDrawn = false;
+	    
 		if(!boardRef.isMultiplayer)
 			await ActivePlayerChangeVsCPU();
 		else
-		{
-			
-		}
+			ActivePlayerChangeVsGuest();
     }
    
     private bool canAttack;
@@ -77,12 +78,9 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 
 		
 		activePlayer = (activePlayer == 1) ? 2 : 1;
-
-		if (boardRef.assignedGroup.Equals($"P{activePlayer}") && hasPlayerDrawn)
-			hasPlayerDrawn = false;
 	}
 
-	private void ActivePlayerChangeVsPlayer()
+	private void ActivePlayerChangeVsGuest()
 	{
 		if (activePlayer == 1)
 		{
