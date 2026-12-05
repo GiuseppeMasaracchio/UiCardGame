@@ -11,13 +11,18 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 	    {
 		    if (_aP == value) return;
 		    _aP = value;
-		    Foo();
+		    OnActivePlayerChange();
 	    }
     }
     
-    private async void Foo()
+    private async void OnActivePlayerChange()
     {
-	    await OnActivePlayerChange();
+		if(!boardRef.isMultiplayer)
+			await ActivePlayerChangeVsCPU();
+		else
+		{
+			
+		}
     }
    
     private bool canAttack;
@@ -76,8 +81,24 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 		if (boardRef.assignedGroup.Equals($"P{activePlayer}") && hasPlayerDrawn)
 			hasPlayerDrawn = false;
 	}
-				
-	public async Task OnActivePlayerChange()
+
+	private void ActivePlayerChangeVsPlayer()
+	{
+		if (activePlayer == 1)
+		{
+			boardRef._playersRef.StartTurn();
+			boardRef._communicationLabel.NewHint("Host's turn");
+			Mediator.Instance.StartHighlighting(boardRef._playersRef.creaturesDeck);
+			boardRef._passButton.Reset();
+			return;
+		}
+		
+		boardRef._opponentsRefs.StartTurn();
+		boardRef._communicationLabel.NewHint("Guest's turn");
+		Mediator.Instance.StartHighlighting(boardRef._playersRef.creaturesDeck);
+		boardRef._passButton.Reset();
+	}
+	private async Task ActivePlayerChangeVsCPU()
 	{
 		if (activePlayer == 2)
 		{

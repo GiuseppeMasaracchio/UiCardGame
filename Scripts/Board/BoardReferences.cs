@@ -2,12 +2,12 @@ using System.Threading.Tasks;
 using Godot;
 using Godot.Collections;
 
-public partial class BoardReferences : Node
+public partial class BoardReferences : Control
 {
     [Export] public PlayerReferences _playersRef, _opponentsRefs;
-    [Export] public MultiplayerSynchronizer _synchronizer;
 
-    [ExportGroup("UI")] [Export] public Healthbar _healthbar;
+    [ExportGroup("UI")] 
+    [Export] public Healthbar _healthbar;
     [Export] public PassButton _passButton;
     [Export] public CommunicationLabel _communicationLabel, _abilityDetailsLabel;
     [Export] public SelectionArrow _selectionArrow;
@@ -40,9 +40,17 @@ public partial class BoardReferences : Node
             isServer = Multiplayer.GetUniqueId() == 1;
 
             if (!isServer)
+            {
                 assignedGroup = "P2";
-            
-            InitSynchronizer();
+                //Flip board
+                RotationDegrees += 180;
+                Position = Size;
+                //Flip UI
+                _healthbar.RotationDegrees += 180;
+                _passButton.RotationDegrees += 180;
+                _communicationLabel.RotationDegrees += 180;
+                _abilityDetailsLabel.RotationDegrees += 180;
+            }
         }
 
         Mediator.Instance.SetBoardRefrences(this);
@@ -54,25 +62,5 @@ public partial class BoardReferences : Node
         _opponentsRefs.SetBoardReferences(this);
         
         matchSystem.Start();
-    }
-    
-
-    private void InitSynchronizer()
-    {
-        NodePath path;
-
-        foreach (var c in _playersRef.creaturesDeck.cardArray)
-        {
-            path = new($"{c.GetPath()}:position");
-            _synchronizer.ReplicationConfig.AddProperty(path);
-        }
-
-        foreach (var c in _opponentsRefs.creaturesDeck.cardArray)
-        {
-            path = new($"{c.GetPath()}:position");
-            _synchronizer.ReplicationConfig.AddProperty(path);
-        }
-        
-        _synchronizer.SetMultiplayerAuthority(1);
     }
 }
