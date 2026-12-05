@@ -8,9 +8,11 @@ public partial class SlotsContainer : BoxContainer
 	
 	public override void _Ready()
 	{
-		
-		if(GetParent().IsInGroup("P2"))
+		if(IsInGroup("P2"))
 			slots.Reverse();
+		
+		foreach(var s in slots)
+			s.AddToGroup(GetGroups()[0]);
 	}
 
 	

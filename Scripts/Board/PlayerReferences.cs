@@ -1,6 +1,4 @@
 using Godot;
-using System;
-using System.Collections;
 using System.Threading.Tasks;
 
 public partial class PlayerReferences : Node
@@ -9,11 +7,29 @@ public partial class PlayerReferences : Node
 	[Export] public SlotsContainer slotsContainer;
 	[Export] public Manabar manabar;
 
-	[ExportGroup("Decks")] [Export] public Deck creaturesDeck, tokensDeck, removedDeck, fusionsDeck;
+	[ExportGroup("Decks")] 
+	[Export] public Deck tokensDeck, removedDeck, fusionsDeck;
+
+	private Deck _cd;
+	[Export] public Deck creaturesDeck
+	{
+		get => _cd;
+		set
+		{
+			if (value == _cd)
+				return;
+			
+			_cd = value;
+			ready = true;
+		}
+	}
 
 	private bool playersFirstTurn = true;
+	private BoardReferences _boardRef;
 
+	public bool ready = false;
 
+	#region CPU
 	public async Task PlayEasyMode()
 	{
 		//Pesca random
@@ -180,27 +196,58 @@ public partial class PlayerReferences : Node
 				Mediator.Instance.OnAbilityIconClick(c.body.currentAbility.currentAbilityInfo, c);
 		}
 	}
+	#endregion
+
+	public void SetBoardReferences(BoardReferences board)
+	{
+		_boardRef = board;
+	}
 
 	public void DrawStartingHand()
 	{
-		if (hand == null || creaturesDeck == null) return;
+		if (hand == null 
+		    || creaturesDeck == null) 
+			return;
 			
 		for(int i = 0; i < 4; i++)
 			DrawFrom(creaturesDeck);
 	}
 
-	public void DrawFrom(Deck d)
+	private void DrawFrom(Deck d)
 	{
-		if (d.type == GameTypes.DeckTypes.removed) return;
+		if (d.cardArray.Count == 0)
+		{
+			_boardRef._communicationLabel.NewHint("This deck is empty");
+			return;
+		}
+		
+		if (d.type == GameTypes.DeckTypes.removed)
+			return;
 
 		var cardToDraw = d.TakeFirst();
 		
-		if (cardToDraw.IsInGroup("P1")) 
+		if (cardToDraw.IsInGroup(_boardRef.assignedGroup)) 
 			cardToDraw.ShowBack(false);
 		
 		cardToDraw.TransferTo(hand);
 		
 		Mediator.Instance.StartSoundClip(GameTypes.AudioID.cardDrawn);
+	}
+
+	public void TurnDraw(Deck d)
+	{
+		if (!_boardRef.assignedGroup.Equals($"P{_boardRef.matchSystem.activePlayer}")
+		    || !d.IsInGroup(_boardRef.assignedGroup)) 
+			return;
+		
+		if (_boardRef.summonSystem.removedCreaturesQueue.Count != 0 
+		    || _boardRef.matchSystem.hasPlayerDrawn) 
+			return;
+		
+		DrawFrom(d);
+		
+		_boardRef.matchSystem.hasPlayerDrawn = true;
+		_boardRef._communicationLabel.NewHint("Select a card");
 	}
 
 	public void StartTurn()
@@ -220,17 +267,8 @@ public partial class PlayerReferences : Node
 
 	public void ResetDecks()
 	{
-		foreach (var c in slotsContainer.GetAllCreatures())
-		{
-			creaturesDeck.cardArray.Add(c);
-			c.TransferTo(creaturesDeck);
-		}
-
-		foreach (var c in removedDeck.cardArray)
-		{
-			creaturesDeck.cardArray.Add(c);
-			c.TransferTo(creaturesDeck);
-		}
+		creaturesDeck.cardArray.Clear();
+		Mediator.Instance.GetTutorialDeck(creaturesDeck);
 	}
 
 	public void SetCreaturesDeck(Deck d)
@@ -240,7 +278,7 @@ public partial class PlayerReferences : Node
 
 		foreach (var c in d.cardArray)
 		{
-			c.AddToGroup(creaturesDeck.GetParent().GetGroups()[0]);
+			c.AddToGroup(creaturesDeck.GetGroups()[0]);
 			creaturesDeck.cardArray.Add(c);
 			c.TransferTo(creaturesDeck);
 		}

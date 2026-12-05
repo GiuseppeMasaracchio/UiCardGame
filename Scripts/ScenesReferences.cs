@@ -14,53 +14,66 @@ public partial class ScenesReferences : Node
 
 	public void ChangeScene(GameTypes.ScenesID id)
 	{
-		if (currentScene == id) return;
+		if (currentScene == id) 
+			return;
 		
 		switch (id)
 		{
+			//MAIN MENU
 			case GameTypes.ScenesID.MainMenu:
 				var mainMenu = mainMenuPackedScene.Instantiate();
-				if(mainMenu == null) return;
+				if(mainMenu == null) 
+					return;
 				
 				Mediator.Instance.GetTree().ChangeSceneToNode(mainMenu);
 				break;
 			
+			//TUTORIAL
 			case GameTypes.ScenesID.Tutorial:
 				var tutorial = tutorialPackedScene.Instantiate();
-				if (tutorial == null) return;
+				if (tutorial == null) 
+					return;
 				
 				Mediator.Instance.GetTree().ChangeSceneToNode(tutorial);
 				break;
 			
+			//FIRST MATCH
 			case GameTypes.ScenesID.FirstMatch:
-				var scene = matchPackedScene.Instantiate<BoardReferences>();
-				if (scene == null) return;
+				var firstMatch = matchPackedScene.Instantiate<BoardReferences>();
+				if (firstMatch == null) 
+					return;
 				
-				Mediator.Instance.GetTutorialDeck(scene._p1.creaturesDeck); 
-				Mediator.Instance.GetTutorialDeck(scene._p2.creaturesDeck);
 				
-				Mediator.Instance.GetTree().ChangeSceneToNode(scene);
+				Mediator.Instance.GetTutorialDeck(firstMatch._playersRef.creaturesDeck); 
+				Mediator.Instance.GetTutorialDeck(firstMatch._opponentsRefs.creaturesDeck);
+				
+				Mediator.Instance.GetTree().ChangeSceneToNode(firstMatch);
 				break;
 			
+			//SINGLE PLAYER
 			case GameTypes.ScenesID.SinglePlayerMatch:
 				var match = matchPackedScene.Instantiate<BoardReferences>();
-				if (match == null) return;
+				if (match == null) 
+					return;
 				
-				Mediator.Instance.LoadPlayerDeck(match._p1.creaturesDeck);
-				
-				Mediator.Instance.GetTutorialDeck(match._p2.creaturesDeck);
+				Mediator.Instance.LoadPlayerDeck(match._playersRef.creaturesDeck);
+				Mediator.Instance.GetTutorialDeck(match._opponentsRefs.creaturesDeck);
 
 				match.isHardMode = true;
+				
 				Mediator.Instance.GetTree().ChangeSceneToNode(match);
 				break;
 			
+			//DECKBUILDER
 			case GameTypes.ScenesID.DeckBuilder:
 				var deckBuilder = deckBuilderPackedScene.Instantiate<DeckBuilder>();
-				if(deckBuilder == null) return;
+				if(deckBuilder == null) 
+					return;
+				
 				
 				Mediator.Instance.LoadPlayerDeck(deckBuilder.resultDeck);
 				
-				if(deckBuilder.resultDeck == null)
+				if(deckBuilder.resultDeck.GetChildCount() == 0)
 					Mediator.Instance.Debug(deckBuilder.resultDeck);
 				
 				Mediator.Instance.GetTree().ChangeSceneToNode(deckBuilder);
@@ -73,14 +86,14 @@ public partial class ScenesReferences : Node
 	public void SetMultiplayerMatch(Deck playersDeck, Deck opponentsDeck)
 	{
 		var match = matchPackedScene.Instantiate<BoardReferences>();
-		if (match == null) return;
+		if (match == null) 
+			return;
+
 
 		match.isMultiplayer = true;
 		
-		
-		match._p1.SetCreaturesDeck(playersDeck);
-		match._p2.SetCreaturesDeck(opponentsDeck);
-		
+		match._playersRef.SetCreaturesDeck(playersDeck);
+		match._opponentsRefs.SetCreaturesDeck(opponentsDeck);
 		
 		Mediator.Instance.GetTree().ChangeSceneToNode(match);
 	}

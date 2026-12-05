@@ -1,12 +1,19 @@
 [gd_scene format=3 uid="uid://c5lyd3a2mrp3b"]
 
-[ext_resource type="Script" path="res://Scripts/Board/MultiplayerBoard.cs" id="1_w6xb7"]
+[ext_resource type="Script" uid="uid://r1vgm8x0xu6d" path="res://Scripts/Board/MultiplayerBoard.cs" id="1_w6xb7"]
 [ext_resource type="PackedScene" uid="uid://bjnuwqt2n1qwo" path="res://Scenes/Match/player_1_side.tscn" id="2_gt11e"]
 [ext_resource type="PackedScene" uid="uid://batvq4m2q3461" path="res://Scenes/Match/player_2_side.tscn" id="3_jo8b4"]
 [ext_resource type="Script" uid="uid://ci6h082sybk0j" path="res://Scripts/UI/Board/CommunicationLabel.cs" id="4_vtxrk"]
 [ext_resource type="PackedScene" uid="uid://dkllkriu7a04u" path="res://Scenes/UI/Board/healthbar.tscn" id="5_h854d"]
 [ext_resource type="PackedScene" uid="uid://nvoqrdqtt5ch" path="res://Scenes/UI/Board/pass_button.tscn" id="6_cpd7w"]
 [ext_resource type="PackedScene" uid="uid://dx02utbwot7ke" path="res://Scenes/UI/Board/selection_arrow.tscn" id="7_egokg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qlllu"]
+bg_color = Color(0.20990813, 0.20990813, 0.20990801, 1)
+corner_radius_top_left = 500
+corner_radius_top_right = 500
+corner_radius_bottom_right = 500
+corner_radius_bottom_left = 500
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u6c2y"]
 bg_color = Color(0.20990813, 0.20990813, 0.20990801, 1)
@@ -18,16 +25,9 @@ corner_detail = 6
 expand_margin_left = 40.0
 expand_margin_right = 40.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qlllu"]
-bg_color = Color(0.20990813, 0.20990813, 0.20990801, 1)
-corner_radius_top_left = 500
-corner_radius_top_right = 500
-corner_radius_bottom_right = 500
-corner_radius_bottom_left = 500
-
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_vb0yo"]
 
-[node name="MultiplayerBoard" type="Control" unique_id=1024507734]
+[node name="MultiplayerBoard" type="Control" unique_id=1024507734 node_paths=PackedStringArray("_playerRefs", "_opponentRefs", "_synchronizer", "_healthbar", "_passButton", "_communicationLabel", "_abilityDetailsLabel", "_selectionArrow")]
 z_index = -5
 custom_minimum_size = Vector2(1920, 1080)
 layout_mode = 3
@@ -36,39 +36,20 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
 script = ExtResource("1_w6xb7")
+_playerRefs = NodePath("PlayersSide")
+_opponentRefs = NodePath("OpponentsSide")
+_synchronizer = NodePath("MultiplayerSynchronizer")
+_healthbar = NodePath("UI/Healthbar")
+_passButton = NodePath("UI/PassButton")
+_communicationLabel = NodePath("UI/CommunicationLabel")
+_abilityDetailsLabel = NodePath("UI/AbilitiesDetailsLabel")
+_selectionArrow = NodePath("UI/SelectionArrow")
 
-[node name="Player1Side" parent="." unique_id=870676147 instance=ExtResource("2_gt11e")]
+[node name="PlayersSide" parent="." unique_id=870676147 instance=ExtResource("2_gt11e")]
 layout_mode = 0
 
-[node name="Player2Side" parent="." unique_id=1490984840 instance=ExtResource("3_jo8b4")]
+[node name="OpponentsSide" parent="." unique_id=1490984840 instance=ExtResource("3_jo8b4")]
 layout_mode = 1
-
-[node name="AbilitiesDetailsLabel" type="Control" parent="." unique_id=1192579595 node_paths=PackedStringArray("_label")]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(2, 2)
-mouse_filter = 2
-script = ExtResource("4_vtxrk")
-_label = NodePath("Label")
-
-[node name="Label" type="Label" parent="AbilitiesDetailsLabel" unique_id=589419780]
-layout_mode = 1
-anchors_preset = -1
-offset_right = 277.0
-offset_bottom = 137.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.1, 0.1)
-theme_override_font_sizes/font_size = 100
-theme_override_styles/normal = SubResource("StyleBoxFlat_u6c2y")
-horizontal_alignment = 1
-vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
 
 [node name="UI" type="Control" parent="." unique_id=1266989230]
 layout_mode = 1
@@ -115,6 +96,33 @@ scale = Vector2(0.1, 0.1)
 theme_override_font_sizes/font_size = 800
 theme_override_styles/normal = SubResource("StyleBoxFlat_qlllu")
 horizontal_alignment = 1
+
+[node name="AbilitiesDetailsLabel" type="Control" parent="UI" unique_id=1192579595 node_paths=PackedStringArray("_label")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+mouse_filter = 2
+script = ExtResource("4_vtxrk")
+_label = NodePath("Label")
+
+[node name="Label" type="Label" parent="UI/AbilitiesDetailsLabel" unique_id=589419780]
+layout_mode = 1
+anchors_preset = -1
+offset_right = 277.0
+offset_bottom = 137.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.1, 0.1)
+theme_override_font_sizes/font_size = 100
+theme_override_styles/normal = SubResource("StyleBoxFlat_u6c2y")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="SelectionArrow" parent="UI" unique_id=456333246 instance=ExtResource("7_egokg")]
 visible = false

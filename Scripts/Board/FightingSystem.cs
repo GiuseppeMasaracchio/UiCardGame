@@ -1,18 +1,27 @@
 using Godot;
-using Godot.Collections;
 using System.Threading.Tasks;
 
 public partial class FightingSystem (BoardReferences boardRef) : Node
 {
 	private Node attacker, defender;
-	private Vector2 startPosition, endPostion;
+	private Vector2 arrowStartPosition, arrowEndPostion;
 
-	public async Task P1Attacks()
+	public async Task Fight(int activePlayerID)
+	{
+		if (activePlayerID == 1)
+		{
+		    await P1Attacks();
+		    return;
+		}
+		
+		await P2Attacks();
+	}
+	private async Task P1Attacks()
 	{
 		for (int i = 0; i <= 4; i++)
 		{
-			attacker = boardRef._p1.slotsContainer.GetElementAtIndex(i);
-			defender = boardRef._p2.slotsContainer.GetElementAtIndex(i);
+			attacker = boardRef._playersRef.slotsContainer.GetElementAtIndex(i);
+			defender = boardRef._opponentsRefs.slotsContainer.GetElementAtIndex(i);
 
 
 			if (attacker is not Card a) 
@@ -31,7 +40,7 @@ public partial class FightingSystem (BoardReferences boardRef) : Node
 			int newHp = d.body.GetHealth() - a.body.GetAttack();
 			if (newHp <= 0)
 			{
-				d.TransferTo(boardRef._p2.removedDeck);
+				d.TransferTo(boardRef._opponentsRefs.removedDeck);
 				continue;
 			}
 			
@@ -39,12 +48,12 @@ public partial class FightingSystem (BoardReferences boardRef) : Node
 		}
 	}
 
-	public async Task P2Attacks()
+	private async Task P2Attacks()
 	{
 		for (int i = 0; i <= 4; i++)
 		{
-			attacker = boardRef._p2.slotsContainer.GetElementAtIndex(i);
-			defender = boardRef._p1.slotsContainer.GetElementAtIndex(i);
+			attacker = boardRef._opponentsRefs.slotsContainer.GetElementAtIndex(i);
+			defender = boardRef._playersRef.slotsContainer.GetElementAtIndex(i);
 			
 			if (attacker is not Card a) 
 				continue;
@@ -60,7 +69,7 @@ public partial class FightingSystem (BoardReferences boardRef) : Node
 			int newHp = d.body.GetHealth() - a.body.GetAttack();
 			if (newHp <= 0)
 			{
-				d.TransferTo(boardRef._p1.removedDeck);
+				d.TransferTo(boardRef._playersRef.removedDeck);
 				continue;
 			}
 			

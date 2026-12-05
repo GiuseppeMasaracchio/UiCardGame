@@ -4,7 +4,7 @@ using Godot.Collections;
 public partial class Deck : Control
 {
 	[Export] public GameTypes.DeckTypes type;
-	public Array<Card> cardArray = new ();
+	public Array<Card> cardArray = new();
 	public Array<Card> startingCards;
 	private int index = 0;
 	

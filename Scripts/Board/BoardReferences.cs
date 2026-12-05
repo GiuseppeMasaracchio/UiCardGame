@@ -4,7 +4,8 @@ using Godot.Collections;
 
 public partial class BoardReferences : Node
 {
-    [Export] public PlayerReferences _p1, _p2;
+    [Export] public PlayerReferences _playersRef, _opponentsRefs;
+    [Export] public MultiplayerSynchronizer _synchronizer;
 
     [ExportGroup("UI")] [Export] public Healthbar _healthbar;
     [Export] public PassButton _passButton;
@@ -14,32 +15,12 @@ public partial class BoardReferences : Node
 
     public bool isHardMode = false;
     public bool isMultiplayer = false;
+    public bool isServer;
 
-
-    private int _aP;
-
-    public int activePlayer
-    {
-        get => _aP;
-        set
-        {
-            if (_aP == value) return;
-            _aP = value;
-            Foo();
-        }
-    }
-
-    private async void Foo()
-    {
-        await matchSystem.OnActivePlayerChange();
-    }
-
-    public bool hasP1Drawn;
-    public bool canAttack;
+    public string assignedGroup = "P1";
 
     //AdditionalScripts
     public MatchSystem matchSystem;
-    private FightingSystem fightingSystem;
     public SummonSystem summonSystem;
 
     //Provvisorio
@@ -55,58 +36,43 @@ public partial class BoardReferences : Node
     public override void _Ready()
     {
         if (isMultiplayer)
-            InitSynchronizer();
+        {
+            isServer = Multiplayer.GetUniqueId() == 1;
 
-        Mediator.Instance.SetMatch(this);
+            if (!isServer)
+                assignedGroup = "P2";
+            
+            InitSynchronizer();
+        }
+
+        Mediator.Instance.SetBoardRefrences(this);
 
         matchSystem = new MatchSystem(this);
-        fightingSystem = new FightingSystem(this);
         summonSystem = new SummonSystem(this);
-
+        
+        _playersRef.SetBoardReferences(this);
+        _opponentsRefs.SetBoardReferences(this);
+        
         matchSystem.Start();
     }
+    
 
     private void InitSynchronizer()
     {
-        MultiplayerSynchronizer synchronizer = new();
         NodePath path;
-        
-        synchronizer.ReplicationConfig = new SceneReplicationConfig();
 
-        foreach (var c in _p1.creaturesDeck.cardArray)
+        foreach (var c in _playersRef.creaturesDeck.cardArray)
         {
             path = new($"{c.GetPath()}:position");
-            synchronizer.GetReplicationConfig().AddProperty(path);
+            _synchronizer.ReplicationConfig.AddProperty(path);
+        }
+
+        foreach (var c in _opponentsRefs.creaturesDeck.cardArray)
+        {
+            path = new($"{c.GetPath()}:position");
+            _synchronizer.ReplicationConfig.AddProperty(path);
         }
         
-        synchronizer.SetMultiplayerAuthority(1);
-        AddChild(synchronizer);
+        _synchronizer.SetMultiplayerAuthority(1);
     }
-    
-    public void DrawFormDeck(Deck d)
-    {
-        if (activePlayer != 1 || d.GetParent().IsInGroup("P2")) return;
-        if (summonSystem.removedCreaturesQueue.Count != 0 || hasP1Drawn) return;
-        if (d.cardArray.Count == 0)
-        {
-            _communicationLabel.NewHint("This deck is empty");
-            return;
-        }
-
-        _p1.DrawFrom(d);
-        hasP1Drawn = true;
-        _communicationLabel.NewHint("Select a card");
-    }
-
-    public async Task Fight()
-    {
-        if (activePlayer == 1)
-        {
-            await fightingSystem.P1Attacks();
-            return;
-        }
-
-        await fightingSystem.P2Attacks();
-    }
-
 }

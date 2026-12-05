@@ -12,7 +12,7 @@ corner_radius_top_right = 15
 corner_radius_bottom_right = 15
 corner_radius_bottom_left = 15
 
-[node name="Player2Side" type="Control" unique_id=1490984840 node_paths=PackedStringArray("hand", "slotsContainer", "manabar", "creaturesDeck", "tokensDeck", "removedDeck", "fusionsDeck") groups=["P2"]]
+[node name="Player2Side" type="Control" unique_id=1490984840 node_paths=PackedStringArray("hand", "slotsContainer", "manabar", "tokensDeck", "removedDeck", "fusionsDeck", "creaturesDeck") groups=["P2"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -29,10 +29,10 @@ script = ExtResource("1_iim2h")
 hand = NodePath("Hand")
 slotsContainer = NodePath("SlotsContainer")
 manabar = NodePath("Manabar")
-creaturesDeck = NodePath("CreaturesDeck")
 tokensDeck = NodePath("TokensDeck")
 removedDeck = NodePath("RemovedDeck")
 fusionsDeck = NodePath("FusionsDeck")
+creaturesDeck = NodePath("CreaturesDeck")
 
 [node name="Manabar" parent="." unique_id=599140721 instance=ExtResource("1_s8wrk")]
 layout_mode = 1
@@ -43,7 +43,7 @@ offset_bottom = 160.0
 scale = Vector2(3, 3)
 mouse_filter = 2
 
-[node name="SlotsContainer" parent="." unique_id=1921379132 instance=ExtResource("1_vt33v")]
+[node name="SlotsContainer" parent="." unique_id=1921379132 groups=["P2"] instance=ExtResource("1_vt33v")]
 layout_mode = 0
 anchors_preset = 0
 anchor_top = 0.0
@@ -55,23 +55,7 @@ offset_bottom = 752.0
 grow_horizontal = 1
 grow_vertical = 1
 
-[node name="CreaturesDeck" type="VBoxContainer" parent="." unique_id=1225680526]
-layout_mode = 0
-offset_left = 1732.0
-offset_top = 835.0
-offset_right = 1862.0
-offset_bottom = 1015.0
-mouse_filter = 2
-theme_override_constants/separation = -184
-script = ExtResource("2_ypfgn")
-
-[node name="background" type="Panel" parent="CreaturesDeck" unique_id=784804314]
-custom_minimum_size = Vector2(130, 180)
-layout_mode = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_4ersx")
-
-[node name="TokensDeck" type="VBoxContainer" parent="." unique_id=520591391]
+[node name="TokensDeck" type="VBoxContainer" parent="." unique_id=520591391 groups=["P2"]]
 layout_mode = 0
 offset_left = 1576.0
 offset_top = 835.0
@@ -88,7 +72,7 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_4ersx")
 
-[node name="RemovedDeck" type="HBoxContainer" parent="." unique_id=2102682003]
+[node name="RemovedDeck" type="HBoxContainer" parent="." unique_id=2102682003 groups=["P2"]]
 layout_mode = 0
 offset_left = 1885.0
 offset_top = 600.0
@@ -106,7 +90,7 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_4ersx")
 
-[node name="FusionsDeck" type="VBoxContainer" parent="." unique_id=401907105]
+[node name="FusionsDeck" type="VBoxContainer" parent="." unique_id=401907105 groups=["P2"]]
 layout_mode = 0
 offset_left = 47.0
 offset_top = 835.0
@@ -123,7 +107,23 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_4ersx")
 
-[node name="Hand" type="HBoxContainer" parent="." unique_id=1466773931]
+[node name="CreaturesDeck" type="VBoxContainer" parent="." unique_id=1225680526 groups=["P2"]]
+layout_mode = 0
+offset_left = 1732.0
+offset_top = 835.0
+offset_right = 1862.0
+offset_bottom = 1015.0
+mouse_filter = 2
+theme_override_constants/separation = -184
+script = ExtResource("2_ypfgn")
+
+[node name="background" type="Panel" parent="CreaturesDeck" unique_id=784804314]
+custom_minimum_size = Vector2(130, 180)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4ersx")
+
+[node name="Hand" type="HBoxContainer" parent="." unique_id=1466773931 groups=["P2"]]
 layout_mode = 0
 offset_left = 258.0
 offset_top = 875.0
