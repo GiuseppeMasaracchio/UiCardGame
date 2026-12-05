@@ -25,15 +25,13 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 	
 
     private FightingSystem fightingSystem;
-
-    public override void _Ready()
-    {
-	    fightingSystem = new(boardRef);
-    }
+    
     
 	
 	public void Start()
 	{
+	    fightingSystem = new FightingSystem(boardRef);
+		
 		if (!boardRef._playersRef.ready
 		    || !boardRef._opponentsRefs.ready)
 			return;
@@ -43,6 +41,7 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 			boardRef._playersRef.creaturesDeck.cardArray.Shuffle();
 			boardRef._opponentsRefs.creaturesDeck.cardArray.Shuffle();
 		}
+		
 		
 		boardRef._playersRef.DrawStartingHand();
 		boardRef._opponentsRefs.DrawStartingHand();
@@ -91,7 +90,7 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 				await boardRef._opponentsRefs.PlayEasyMode();
 			
 			boardRef._communicationLabel.NewHint("Player2 turn ended");
-			PassTurn();
+			await PassTurn();
 			return;
 		}
 					

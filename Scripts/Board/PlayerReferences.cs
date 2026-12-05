@@ -267,17 +267,8 @@ public partial class PlayerReferences : Node
 
 	public void ResetDecks()
 	{
-		foreach (var c in slotsContainer.GetAllCreatures())
-		{
-			creaturesDeck.cardArray.Add(c);
-			c.TransferTo(creaturesDeck);
-		}
-
-		foreach (var c in removedDeck.cardArray)
-		{
-			creaturesDeck.cardArray.Add(c);
-			c.TransferTo(creaturesDeck);
-		}
+		creaturesDeck.cardArray.Clear();
+		Mediator.Instance.GetTutorialDeck(creaturesDeck);
 	}
 
 	public void SetCreaturesDeck(Deck d)

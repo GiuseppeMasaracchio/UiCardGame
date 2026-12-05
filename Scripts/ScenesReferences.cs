@@ -39,17 +39,15 @@ public partial class ScenesReferences : Node
 			
 			//FIRST MATCH
 			case GameTypes.ScenesID.FirstMatch:
-				var scene = matchPackedScene.Instantiate<BoardReferences>();
-				if (scene == null) 
+				var firstMatch = matchPackedScene.Instantiate<BoardReferences>();
+				if (firstMatch == null) 
 					return;
 				
 				
-				Mediator.Instance.GetTutorialDeck(scene._playersRef.creaturesDeck); 
-				Mediator.Instance.GetTutorialDeck(scene._opponentsRefs.creaturesDeck);
+				Mediator.Instance.GetTutorialDeck(firstMatch._playersRef.creaturesDeck); 
+				Mediator.Instance.GetTutorialDeck(firstMatch._opponentsRefs.creaturesDeck);
 				
-				Mediator.Instance.GetTree().ChangeSceneToNode(scene);
-
-				scene.matchSystem.Start();
+				Mediator.Instance.GetTree().ChangeSceneToNode(firstMatch);
 				break;
 			
 			//SINGLE PLAYER
@@ -75,7 +73,7 @@ public partial class ScenesReferences : Node
 				
 				Mediator.Instance.LoadPlayerDeck(deckBuilder.resultDeck);
 				
-				if(deckBuilder.resultDeck == null)
+				if(deckBuilder.resultDeck.GetChildCount() == 0)
 					Mediator.Instance.Debug(deckBuilder.resultDeck);
 				
 				Mediator.Instance.GetTree().ChangeSceneToNode(deckBuilder);
