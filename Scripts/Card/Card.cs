@@ -1,3 +1,4 @@
+using System;
 using Godot;
 
 public partial class Card : Control
@@ -7,6 +8,7 @@ public partial class Card : Control
 
 	[ExportGroup("AdditionalScripts")]
 	[Export] public CardBody body;
+
 	
 	
 	private GameTypes.CardStates state;
@@ -89,11 +91,13 @@ public partial class Card : Control
 		{
 			case Hand:
 				SetState(GameTypes.CardStates.inHand);
+				Mediator.Instance.StartSoundClip(GameTypes.AudioID.cardDrawn);
 				break;
 			
 			case EmptySlot e:
 				SetState(GameTypes.CardStates.onBoard);
 				lastBoardIndex = e.GetIndex();
+				Mediator.Instance.StartSoundClip(GameTypes.AudioID.cardPlayed);
 				break;
 			
 			case Deck d:
@@ -102,6 +106,7 @@ public partial class Card : Control
 					body.Reset();
 					body.SetStats(body.currentStats.X,  body.currentStats.Y);
 					SetState(GameTypes.CardStates.removed);
+					Mediator.Instance.StartSoundClip(GameTypes.AudioID.cardRemoved);
 					break;
 				}
 				SetState(GameTypes.CardStates.inDeck);

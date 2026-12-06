@@ -71,10 +71,8 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 				
 		Mediator.Instance.StartHighlighting(c);
 		_creatureToSummon = c;
-		
-		if (remainingSacrifices <= 0)
-			boardRef._selectionArrow.StartFollowingCursor(_creatureToSummon);
 	}
+	
 	public void SetSlot(EmptySlot s)
 	{
 		if (!boardRef.assignedGroup.Equals($"P{boardRef.matchSystem.activePlayer}"))
@@ -88,12 +86,12 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 			return;
 				
 		Mediator.Instance.StopHighlighting();
-		_creatureToSummon.TransferTo(s);
 		
-		boardRef._selectionArrow.StopFollowingCursor();
+		if (!boardRef.isMultiplayer)
+			_creatureToSummon.TransferTo(s);
+		else
+			boardRef.Syncronize(_creatureToSummon, s);
 		
-		Mediator.Instance.StartSoundClip(GameTypes.AudioID.cardPlayed);
-				
 		_creatureToSummon = null;
 		removedCreaturesQueue.Clear();
 	}
@@ -112,10 +110,14 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 		if(remainingSacrifices == 0) return;
 		
 		removedCreaturesQueue.Add(c);
+
 		//se è un token rimettilo nel mazzo
-		c.TransferTo(c.isToken ? boardRef._playersRef.tokensDeck : boardRef._playersRef.removedDeck);
+		if (!boardRef.isMultiplayer)
+			c.TransferTo(c.isToken ? boardRef._playersRef.tokensDeck : boardRef._playersRef.removedDeck);
+		else
+			boardRef.Syncronize(c,
+				c.isToken ? boardRef._playersRef.tokensDeck : boardRef._playersRef.removedDeck);
 		
-		Mediator.Instance.StartSoundClip(GameTypes.AudioID.cardRemoved);
 				
 
 		hint = (remainingSacrifices <= 0) ? 
@@ -132,12 +134,16 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 				
 		Mediator.Instance.StopHighlighting();
 		
-		boardRef._selectionArrow.StopFollowingCursor();
-
 		foreach (Card c in removedCreaturesQueue)
 		{
-			if(c.isToken) c.ShowBack(false);
-			c.TransferTo(boardRef._playersRef.slotsContainer.GetChild(c.lastBoardIndex));
+			if(c.isToken) 
+				c.ShowBack(false);
+
+			if (!boardRef.isMultiplayer)
+				c.TransferTo(boardRef._playersRef.slotsContainer.GetChild(c.lastBoardIndex));
+			else
+				boardRef.Syncronize(c,
+					boardRef._playersRef.slotsContainer.GetChild(c.lastBoardIndex) as Control);
 		}
 				
 		_creatureToSummon = null;

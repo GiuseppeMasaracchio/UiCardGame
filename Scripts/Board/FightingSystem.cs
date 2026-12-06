@@ -40,7 +40,11 @@ public partial class FightingSystem (BoardReferences boardRef) : Node
 			int newHp = d.body.GetHealth() - a.body.GetAttack();
 			if (newHp <= 0)
 			{
-				d.TransferTo(boardRef._opponentsRefs.removedDeck);
+				if(!boardRef.isMultiplayer)
+					d.TransferTo(boardRef._opponentsRefs.removedDeck);
+				else
+					boardRef.Syncronize(d, boardRef._opponentsRefs.removedDeck);
+				
 				continue;
 			}
 			
@@ -69,7 +73,11 @@ public partial class FightingSystem (BoardReferences boardRef) : Node
 			int newHp = d.body.GetHealth() - a.body.GetAttack();
 			if (newHp <= 0)
 			{
-				d.TransferTo(boardRef._playersRef.removedDeck);
+				if (!boardRef.isMultiplayer)
+					d.TransferTo(boardRef._playersRef.removedDeck);
+				else
+					boardRef.Syncronize(d, boardRef._playersRef.removedDeck);
+				
 				continue;
 			}
 			

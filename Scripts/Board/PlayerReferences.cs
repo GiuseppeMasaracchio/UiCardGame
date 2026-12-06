@@ -230,8 +230,6 @@ public partial class PlayerReferences : Node
 			cardToDraw.ShowBack(false);
 		
 		cardToDraw.TransferTo(hand);
-		
-		Mediator.Instance.StartSoundClip(GameTypes.AudioID.cardDrawn);
 	}
 
 	public void TurnDraw(Deck d)

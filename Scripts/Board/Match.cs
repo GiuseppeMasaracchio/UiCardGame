@@ -51,9 +51,14 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 		
 		boardRef._playersRef.DrawStartingHand();
 		boardRef._opponentsRefs.DrawStartingHand();
-		
+
+		if (boardRef.isMultiplayer && !boardRef.isServer)
+			return;
 		
 		activePlayer = GD.RandRange(1, 2);
+		
+		if (boardRef.isMultiplayer && boardRef.isServer)
+			boardRef.Rpc(nameof(boardRef.SynchronizeGuestsTurn), activePlayer);
 	}
 
 	public async Task PassButtonPressed()
@@ -76,8 +81,13 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 		else 
 			canAttack = true;
 
+		if (boardRef.isMultiplayer && !boardRef.isServer)
+			return;
 		
 		activePlayer = (activePlayer == 1) ? 2 : 1;
+		
+		if (boardRef.isMultiplayer && boardRef.isServer)
+			boardRef.Rpc(nameof(boardRef.SynchronizeGuestsTurn), activePlayer);
 	}
 
 	private void ActivePlayerChangeVsGuest()
