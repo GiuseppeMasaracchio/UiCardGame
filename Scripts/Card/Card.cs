@@ -56,17 +56,25 @@ public partial class Card : Control
 		state =  newState;
 		switch (newState)
 		{
+			//Mazzi
 			case GameTypes.CardStates.removed
 				or GameTypes.CardStates.inDeck:
+				
 				MouseFilter = MouseFilterEnum.Pass;
 				body.currentAbility?.SetSelectable(false);
 				break;
 			
+			//Mano
 			case GameTypes.CardStates.inHand:
+				
 				MouseFilter = MouseFilterEnum.Stop;
 				break;
 			
+			//Terra
 			case GameTypes.CardStates.onBoard:
+				if(_cardBack.IsVisible())
+					ShowBack(false);
+				
 				MouseFilter = MouseFilterEnum.Stop;
 				body.currentAbility?.SetSelectable(true);
 				break;

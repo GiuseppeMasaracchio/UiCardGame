@@ -47,18 +47,19 @@ public partial class BoardReferences : Control
             {
                 //Swap with deconstruction (senza variabile aggiuntiva)
                 (_playersRef.creaturesDeck, _opponentsRefs.creaturesDeck) = (_opponentsRefs.creaturesDeck, _playersRef.creaturesDeck);
-                foreach (var c in _playersRef.creaturesDeck.cardArray)
-                {
-                    c.RemoveFromGroup("P2");
-                    c.AddToGroup("P1");
-                }
-
-                foreach (var c in _opponentsRefs.creaturesDeck.cardArray)
-                {
-                    c.RemoveFromGroup("P1");
-                    c.AddToGroup("P2");
-                }
+                
             }
+        }
+        foreach (var c in _playersRef.creaturesDeck.cardArray)
+        {
+            c.RemoveFromGroup("P2");
+            c.AddToGroup("P1");
+        }
+
+        foreach (var c in _opponentsRefs.creaturesDeck.cardArray)
+        {
+            c.RemoveFromGroup("P1");
+            c.AddToGroup("P2");
         }
 
         Mediator.Instance.SetBoardRefrences(this);
