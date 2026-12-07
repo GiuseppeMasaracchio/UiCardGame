@@ -90,12 +90,9 @@ public partial class BoardReferences : Control
        cardToMove.TransferTo(target);
     }
 
-    [Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+    [Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = false, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
     public void SynchronizeActivePlayer(int turnID)
     {
-        if (!isServer)
-            matchSystem.activePlayer = (turnID == 1) ? 2 : 1;
-        else
-            matchSystem.activePlayer = turnID;
+        matchSystem.activePlayer = (turnID == 1) ? 2 : 1;
     }
 }
