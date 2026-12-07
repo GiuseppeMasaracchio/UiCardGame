@@ -56,7 +56,7 @@ public partial class PlayerReferences : Node
 			if (currentHand[i].body.GetSacrifices() > slotsContainer.GetCreaturesCount())
 				continue;
 
-			for (int k = 0; k == currentHand[i].body.GetSacrifices(); k++)
+			for (int k = 0; k < currentHand[i].body.GetSacrifices(); k++)
 			{
 				slotsContainer.GetRandomCreature(-1).TransferTo(removedDeck);
 				await Task.Delay(1000);
@@ -133,7 +133,7 @@ public partial class PlayerReferences : Node
 		}
 
 		//Sacrifica per evocare roba grossa
-		for (int i = 0; i  == creatureToSummon.body.GetSacrifices(); i++)
+		for (int i = 0; i < creatureToSummon.body.GetSacrifices(); i++)
 		{
 			var sacrifice = slotsContainer.GetRandomCreature(oppIndex);
 			sacrifice.TransferTo(removedDeck);
@@ -180,7 +180,7 @@ public partial class PlayerReferences : Node
 		}
 
 		//Sacrifica per evocare roba grossa
-		for (int i = 0; i == creatureToSummon.body.GetSacrifices(); i++)
+		for (int i = 0; i < creatureToSummon.body.GetSacrifices(); i++)
 		{
 			var sacrifice = slotsContainer.GetRandomCreature(-1);
 			sacrifice.TransferTo(removedDeck);

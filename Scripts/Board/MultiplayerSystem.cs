@@ -8,38 +8,41 @@ public partial class MultiplayerSystem : Node
 
 	private int idx;
 
-	public void SetReferences(PlayerReferences player, PlayerReferences opponent)
+	public void SetReferences(PlayerReferences player, PlayerReferences opponent, bool isServer)
 	{
+		var bottomHalf = isServer ? opponent : player;
+		var topHalf = isServer ? player : opponent;
+		
 		idx = 0;
 		
-		foreach (var c in player.creaturesDeck.cardArray)
+		foreach (var c in bottomHalf.creaturesDeck.cardArray)
 			cards.Add(idx++, c);
 
-		foreach (var c in opponent.creaturesDeck.cardArray)
+		foreach (var c in topHalf.creaturesDeck.cardArray)
 			cards.Add(idx++, c);
 		
-		foreach (var c in player.tokensDeck.cardArray)
+		foreach (var c in bottomHalf.tokensDeck.cardArray)
 			cards.Add(idx++, c);
 		
-		foreach(var c in opponent.tokensDeck.cardArray)
+		foreach(var c in topHalf.tokensDeck.cardArray)
 			cards.Add(idx++, c);
 
 		idx = 0;
 		
-		//Fill with player board
-		destinations.Add(idx++, player.tokensDeck);
-		destinations.Add(idx++, player.creaturesDeck);
-		destinations.Add(idx++, player.removedDeck);
-		destinations.Add(idx++, player.fusionsDeck);
-		foreach(var s in player.slotsContainer.slots)
+		//Fill with bottom half board
+		destinations.Add(idx++, bottomHalf.tokensDeck);
+		destinations.Add(idx++, bottomHalf.creaturesDeck);
+		destinations.Add(idx++, bottomHalf.removedDeck);
+		destinations.Add(idx++, bottomHalf.fusionsDeck);
+		foreach(var s in bottomHalf.slotsContainer.slots)
 			destinations.Add(idx++, s);
 		
-		//Fill with opponents board
-		destinations.Add(idx++, opponent.tokensDeck);
-		destinations.Add(idx++, opponent.creaturesDeck);
-		destinations.Add(idx++, opponent.removedDeck);
-		destinations.Add(idx++, opponent.fusionsDeck);
-		foreach(var s in opponent.slotsContainer.slots)
+		//Fill with top half board
+		destinations.Add(idx++, topHalf.tokensDeck);
+		destinations.Add(idx++, topHalf.creaturesDeck);
+		destinations.Add(idx++, topHalf.removedDeck);
+		destinations.Add(idx++, topHalf.fusionsDeck);
+		foreach(var s in topHalf.slotsContainer.slots)
 			destinations.Add(idx++, s);
 	}
 

@@ -58,7 +58,7 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 		activePlayer = GD.RandRange(1, 2);
 		
 		if (boardRef.isMultiplayer && boardRef.isServer)
-			boardRef.Rpc(nameof(boardRef.SynchronizeGuestsTurn), activePlayer);
+			boardRef.Rpc(nameof(boardRef.SynchronizeActivePlayer), activePlayer);
 	}
 
 	public async Task PassButtonPressed()
@@ -87,7 +87,7 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 		activePlayer = (activePlayer == 1) ? 2 : 1;
 		
 		if (boardRef.isMultiplayer && boardRef.isServer)
-			boardRef.Rpc(nameof(boardRef.SynchronizeGuestsTurn), activePlayer);
+			boardRef.Rpc(nameof(boardRef.SynchronizeActivePlayer), activePlayer);
 	}
 
 	private void ActivePlayerChangeVsGuest()

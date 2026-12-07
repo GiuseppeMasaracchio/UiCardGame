@@ -41,15 +41,9 @@ public partial class BoardReferences : Control
             isServer = Multiplayer.GetUniqueId() == 1;
             multiplayerSystem = new MultiplayerSystem();
             
-            multiplayerSystem.SetReferences(_playersRef, _opponentsRefs);
-
-            if (!isServer)
-            {
-                //Swap with deconstruction (senza variabile aggiuntiva)
-                (_playersRef.creaturesDeck, _opponentsRefs.creaturesDeck) = (_opponentsRefs.creaturesDeck, _playersRef.creaturesDeck);
-                
-            }
+            multiplayerSystem.SetReferences(_playersRef, _opponentsRefs, isServer);
         }
+
         foreach (var c in _playersRef.creaturesDeck.cardArray)
         {
             c.RemoveFromGroup("P2");
@@ -96,9 +90,12 @@ public partial class BoardReferences : Control
        cardToMove.TransferTo(target);
     }
 
-    [Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = false, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
-    public void SynchronizeGuestsTurn(int turnID)
+    [Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+    public void SynchronizeActivePlayer(int turnID)
     {
-        matchSystem.activePlayer =  (turnID == 1) ? 2 : 1;
+        if (!isServer)
+            matchSystem.activePlayer = (turnID == 1) ? 2 : 1;
+        else
+            matchSystem.activePlayer = turnID;
     }
 }
