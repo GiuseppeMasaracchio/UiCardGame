@@ -51,10 +51,12 @@ public partial class PlayerReferences : Node
 		//Evoca le carte forti
 		for (int i = 0; i < currentHand.Count; i++)
 		{
-			if (currentHand[i].GetState() != GameTypes.CardStates.inHand) continue;
-			if (currentHand[i].body.GetSacrifices() > slotsContainer.GetCreaturesCount()) continue;
+			if (currentHand[i].GetState() != GameTypes.CardStates.inHand) 
+				continue;
+			if (currentHand[i].body.GetSacrifices() > slotsContainer.GetCreaturesCount())
+				continue;
 
-			for (int k = 0; k < currentHand[i].body.GetSacrifices(); k++)
+			for (int k = 0; k == currentHand[i].body.GetSacrifices(); k++)
 			{
 				slotsContainer.GetRandomCreature(-1).TransferTo(removedDeck);
 				await Task.Delay(1000);
@@ -150,8 +152,11 @@ public partial class PlayerReferences : Node
 			    || c.body._abilitiesContainer.GetChildCount() == 0) 
 				continue;
 			
-			if (c.body.currentAbility.currentAbilityInfo.manaCost - manabar.currentMana <= 0)
-				Mediator.Instance.OnAbilityIconClick(c.body.currentAbility.currentAbilityInfo, c);
+			if (c.body.currentAbility.currentAbilityInfo.manaCost > manabar.currentMana)
+				continue;
+			
+			c.body.currentAbility.currentAbilityInfo.Activate(c, _boardRef._playersRef, _boardRef._opponentsRefs);
+			manabar.SpendMana(c.body.currentAbility.currentAbilityInfo.manaCost);
 		}
 	}
 
@@ -191,9 +196,12 @@ public partial class PlayerReferences : Node
 			if (c.body.currentAbility == null
 			    || c.body._abilitiesContainer.GetChildCount() == 0) 
 				continue;
+
+			if (c.body.currentAbility.currentAbilityInfo.manaCost > manabar.currentMana)
+				continue;
 			
-			if (c.body.currentAbility.currentAbilityInfo.manaCost - manabar.currentMana <= 0)
-				Mediator.Instance.OnAbilityIconClick(c.body.currentAbility.currentAbilityInfo, c);
+			c.body.currentAbility.currentAbilityInfo.Activate(c, _boardRef._playersRef, _boardRef._opponentsRefs);
+			manabar.SpendMana(c.body.currentAbility.currentAbilityInfo.manaCost);
 		}
 	}
 	#endregion
@@ -234,7 +242,7 @@ public partial class PlayerReferences : Node
 
 	public void TurnDraw(Deck d)
 	{
-		if (!d.IsInGroup("P1"))
+		if (!d.IsInGroup("P1") || _boardRef.matchSystem.activePlayer != 1)
 			return;
 		
 		if (_boardRef.summonSystem.removedCreaturesQueue.Count != 0 
@@ -275,6 +283,9 @@ public partial class PlayerReferences : Node
 
 		foreach (var c in d.cardArray)
 		{
+			c.RemoveFromGroup("P1");
+			c.RemoveFromGroup("P2");
+			
 			c.AddToGroup(creaturesDeck.GetGroups()[0]);
 			creaturesDeck.cardArray.Add(c);
 			c.TransferTo(creaturesDeck);

@@ -77,7 +77,7 @@ public partial class BoardReferences : Control
         var cardIdx = multiplayerSystem.GetIndexFromCard(card);
         var destinationIdx = multiplayerSystem.GetIndexFromDestination(target);
 
-        if (cardIdx != -1 || destinationIdx != -1)
+        if (cardIdx == -1 || destinationIdx == -1)
             return;
         
         Rpc(nameof(SynchronizeFromIndex),  cardIdx, destinationIdx);

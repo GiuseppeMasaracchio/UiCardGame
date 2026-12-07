@@ -54,7 +54,6 @@ public partial class DataHandler : RefCounted
 			var tempCard = Mediator.Instance.GenerateCard(tempCardInfo);
 			
 			tempCard.TransferTo(deck);
-			tempCard.AddToGroup("P1");
 			deck.cardArray.Add(tempCard);
 		}
 
