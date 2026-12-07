@@ -17,7 +17,7 @@ public partial class BoardReferences : Control
     public bool isMultiplayer = false;
     public bool isServer;
 
-    public string assignedGroup = "P1";
+    //public string assignedGroup = "P1";
 
     //AdditionalScripts
     public MatchSystem matchSystem;
@@ -45,13 +45,19 @@ public partial class BoardReferences : Control
 
             if (!isServer)
             {
-                assignedGroup = "P2";
-                //Flip board
-                RotationDegrees += 180;
-                Position = Size;
-                //Flip UI
-              ((Control)_healthbar.GetParent()).RotationDegrees += 180;
-              ((Control)_healthbar.GetParent()).Position = ((Control)_healthbar.GetParent()).Size;
+                //Swap with deconstruction (senza variabile aggiuntiva)
+                (_playersRef.creaturesDeck, _opponentsRefs.creaturesDeck) = (_opponentsRefs.creaturesDeck, _playersRef.creaturesDeck);
+                foreach (var c in _playersRef.creaturesDeck.cardArray)
+                {
+                    c.RemoveFromGroup("P2");
+                    c.AddToGroup("P1");
+                }
+
+                foreach (var c in _opponentsRefs.creaturesDeck.cardArray)
+                {
+                    c.RemoveFromGroup("P1");
+                    c.AddToGroup("P2");
+                }
             }
         }
 
@@ -71,7 +77,7 @@ public partial class BoardReferences : Control
         var cardIdx = multiplayerSystem.GetIndexFromCard(card);
         var destinationIdx = multiplayerSystem.GetIndexFromDestination(target);
 
-        if (destinationIdx != -1 || cardIdx != -1)
+        if (cardIdx != -1 || destinationIdx != -1)
             return;
         
         Rpc(nameof(SynchronizeFromIndex),  cardIdx, destinationIdx);
@@ -92,6 +98,6 @@ public partial class BoardReferences : Control
     [Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = false, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
     public void SynchronizeGuestsTurn(int turnID)
     {
-        matchSystem.activePlayer = turnID;
+        matchSystem.activePlayer =  (turnID == 1) ? 2 : 1;
     }
 }

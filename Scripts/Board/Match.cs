@@ -17,7 +17,7 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
     
     private async void OnActivePlayerChange()
     {
-	    if(boardRef.assignedGroup.Equals($"P{activePlayer}"))
+	    if(activePlayer == 1)
 		    hasPlayerDrawn = false;
 	    
 		if(!boardRef.isMultiplayer)
@@ -72,7 +72,7 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 	{
 		if (boardRef.summonSystem._creatureToSummon != null) 
 			return;
-		if (boardRef.assignedGroup.Equals($"P{activePlayer}") && !hasPlayerDrawn) 
+		if (activePlayer == 1 && !hasPlayerDrawn) 
 			return;
 		
 		

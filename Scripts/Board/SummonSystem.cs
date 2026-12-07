@@ -45,13 +45,11 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 	}
 	public void SetCreature(Card c)
 	{
-		if(!boardRef.assignedGroup.Equals($"P{boardRef.matchSystem.activePlayer}"))
-			return;
 		if (_creatureToSummon != null) 
 			return;
 		if (!boardRef.matchSystem.hasPlayerDrawn) 
 			return;
-		if (!c.IsInGroup(boardRef.assignedGroup)) 
+		if (!c.IsInGroup("P1")) 
 			return;
 		
 				
@@ -75,9 +73,7 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 	
 	public void SetSlot(EmptySlot s)
 	{
-		if (!boardRef.assignedGroup.Equals($"P{boardRef.matchSystem.activePlayer}"))
-			return;
-		if(!s.IsInGroup(boardRef.assignedGroup)) 
+		if(!s.IsInGroup("P1")) 
 			return;
 		
 		if (_creatureToSummon == null) 
@@ -98,11 +94,9 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 
 	public void SacrificeCreature(Card c)
 	{
-		if(!boardRef.assignedGroup.Equals($"P{boardRef.matchSystem.activePlayer}"))
-			return;
 		if (!boardRef.matchSystem.hasPlayerDrawn) 
 			return;
-		if (!c.IsInGroup(boardRef.assignedGroup)) 
+		if (!c.IsInGroup("P1")) 
 			return;
 		
 		remainingSacrifices = _creatureToSummon.body.GetSacrifices() - removedCreaturesQueue.Count;

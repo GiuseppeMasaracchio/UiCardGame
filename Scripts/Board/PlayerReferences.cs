@@ -131,7 +131,7 @@ public partial class PlayerReferences : Node
 		}
 
 		//Sacrifica per evocare roba grossa
-		for (int i = 0; i - creatureToSummon.body.GetSacrifices() == 0; i++)
+		for (int i = 0; i  == creatureToSummon.body.GetSacrifices(); i++)
 		{
 			var sacrifice = slotsContainer.GetRandomCreature(oppIndex);
 			sacrifice.TransferTo(removedDeck);
@@ -175,7 +175,7 @@ public partial class PlayerReferences : Node
 		}
 
 		//Sacrifica per evocare roba grossa
-		for (int i = 0; i - creatureToSummon.body.GetSacrifices() == 0; i++)
+		for (int i = 0; i == creatureToSummon.body.GetSacrifices(); i++)
 		{
 			var sacrifice = slotsContainer.GetRandomCreature(-1);
 			sacrifice.TransferTo(removedDeck);
@@ -226,7 +226,7 @@ public partial class PlayerReferences : Node
 
 		var cardToDraw = d.TakeFirst();
 		
-		if (cardToDraw.IsInGroup(_boardRef.assignedGroup)) 
+		if (cardToDraw.IsInGroup("P1")) 
 			cardToDraw.ShowBack(false);
 		
 		cardToDraw.TransferTo(hand);
@@ -234,8 +234,7 @@ public partial class PlayerReferences : Node
 
 	public void TurnDraw(Deck d)
 	{
-		if (!_boardRef.assignedGroup.Equals($"P{_boardRef.matchSystem.activePlayer}")
-		    || !d.IsInGroup(_boardRef.assignedGroup)) 
+		if (!d.IsInGroup("P1"))
 			return;
 		
 		if (_boardRef.summonSystem.removedCreaturesQueue.Count != 0 
