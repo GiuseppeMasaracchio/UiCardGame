@@ -9,7 +9,8 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 	    get => _aP;
 	    set
 	    {
-		    if (_aP == value) return;
+		    if (!boardRef.isMultiplayer && _aP == value) 
+			    return;
 		    _aP = value;
 		    OnActivePlayerChange();
 	    }
@@ -55,10 +56,12 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 		if (boardRef.isMultiplayer && !boardRef.isServer)
 			return;
 		
-		activePlayer = GD.RandRange(1, 2);
+	
 		
-		if (boardRef.isMultiplayer && boardRef.isServer)
+		if (boardRef.isMultiplayer)
 			boardRef.Rpc(nameof(boardRef.SynchronizeActivePlayer), activePlayer);
+		else
+			activePlayer = GD.RandRange(1, 2);
 	}
 
 	public async Task PassButtonPressed()
@@ -72,7 +75,7 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 	{
 		if (boardRef.summonSystem._creatureToSummon != null) 
 			return;
-		if (activePlayer == 1 && !hasPlayerDrawn) 
+		if (activePlayer != 1 && !hasPlayerDrawn) 
 			return;
 		
 		
@@ -80,14 +83,11 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 			await fightingSystem.Fight(activePlayer);
 		else 
 			canAttack = true;
-
-		if (boardRef.isMultiplayer && !boardRef.isServer)
-			return;
 		
-		activePlayer = (activePlayer == 1) ? 2 : 1;
-		
-		if (boardRef.isMultiplayer && boardRef.isServer)
+		if (boardRef.isMultiplayer)
 			boardRef.Rpc(nameof(boardRef.SynchronizeActivePlayer), activePlayer);
+		else
+			activePlayer = (activePlayer == 1) ? 2 : 1;
 	}
 
 	private void ActivePlayerChangeVsGuest()
