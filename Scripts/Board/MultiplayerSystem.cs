@@ -90,21 +90,4 @@ public partial class MultiplayerSystem : Node
 
 		return result;
 	}
-	
-	private void ActivePlayerChangeVsGuest()
-	{
-		// if (activePlayer == 1)
-		// {
-		// 	boardRef._playersRef.StartTurn();
-		// 	boardRef._communicationLabel.NewHint("Host's turn");
-		// 	Mediator.Instance.StartHighlighting(boardRef._playersRef.creaturesDeck);
-		// 	boardRef._passButton.Reset();
-		// 	return;
-		// }
-		//
-		// boardRef._opponentsRefs.StartTurn();
-		// boardRef._communicationLabel.NewHint("Guest's turn");
-		// Mediator.Instance.StartHighlighting(boardRef._playersRef.creaturesDeck);
-		// boardRef._passButton.Reset();
-	}
 }

@@ -22,6 +22,7 @@ public partial class BoardReferences : Control
     public MatchSystem matchSystem;
     public SummonSystem summonSystem;
     public MultiplayerSystem multiplayerSystem;
+    public MultiplayerMatch multiplayerMatch;
 
     //Provvisorio
     public override void _Input(InputEvent @event)
@@ -49,7 +50,6 @@ public partial class BoardReferences : Control
 
         Mediator.Instance.SetBoardRefrences(this);
 
-        matchSystem = new MatchSystem(this);
         summonSystem = new SummonSystem(this);
         
         _playersRef.SetBoardReferences(this);
@@ -62,8 +62,13 @@ public partial class BoardReferences : Control
             multiplayerSystem = new MultiplayerSystem();
             
             multiplayerSystem.SetReferences(_playersRef, _opponentsRefs, isServer);
+            multiplayerMatch = new MultiplayerMatch(this);
+            
+            multiplayerMatch.Start();
             return;
         }
+        
+        matchSystem = new MatchSystem(this);
         matchSystem.Start();
     }
 
@@ -89,10 +94,20 @@ public partial class BoardReferences : Control
        
        cardToMove.TransferTo(target);
     }
-
-    [Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
-    public void SynchronizeActivePlayer(int turnID)
+    
+    //ActivePlayerSync
+    [Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = false, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+    public void ChangeTurnForGuest(int turnID)
     {
-        matchSystem.activePlayer = (turnID == 1) ? 2 : 1;
+        multiplayerMatch.activePlayer = (turnID == 1) ? 2 : 1;
+    }
+    
+    [Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+    public void ChangeTurnForHost(int turnID)
+    {
+        if (!isServer)
+            return;
+        
+        multiplayerMatch.activePlayer = (turnID == 1) ? 2 : 1;
     }
 }

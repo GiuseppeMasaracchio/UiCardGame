@@ -7,9 +7,8 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
     public int activePlayer
     {
 	    get => _aP;
-	    set
+	   private set
 	    {
-		    //!boardRef.isMultiplayer && 
 		    if (_aP == value) 
 			    return;
 		    _aP = value;
@@ -50,11 +49,7 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 		
 		boardRef._playersRef.DrawStartingHand();
 		boardRef._opponentsRefs.DrawStartingHand();
-
-		if (boardRef.isMultiplayer && !boardRef.isServer)
-			return;
 		
-	
 		activePlayer = GD.RandRange(1, 2);
 	}
 
@@ -64,13 +59,18 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 		if(!hasPlayerDrawn)
 			boardRef._passButton.Reset();
 	}
-			
+
+	private bool turnEnded = false;
 	private async Task PassTurn()
 	{
+		if (turnEnded || !hasPlayerDrawn)
+			return;
+
+		turnEnded = true;
+		
 		if (boardRef.summonSystem._creatureToSummon != null) 
 			return;
-		if (activePlayer != 1 && !hasPlayerDrawn) 
-			return;
+		
 		
 		//Attacca a partire dal 2° turno
 		if (canAttack) 
@@ -78,9 +78,9 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 		else 
 			canAttack = true;
 		
-		
-		
 		activePlayer = (activePlayer == 1) ? 2 : 1;
+		
+		turnEnded = false;
 	}
 	
 	private async Task ActivePlayerChangeVsCPU()
