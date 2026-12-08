@@ -60,17 +60,17 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 			boardRef._passButton.Reset();
 	}
 
-	private bool turnEnded = false;
+	private bool isTurnPassed = false;
 	private async Task PassTurn()
 	{
-		if (turnEnded || !hasPlayerDrawn)
+		if (isTurnPassed || !hasPlayerDrawn)
 			return;
 
-		turnEnded = true;
 		
 		if (boardRef.summonSystem._creatureToSummon != null) 
 			return;
 		
+		isTurnPassed = true;
 		
 		//Attacca a partire dal 2° turno
 		if (canAttack) 
@@ -80,7 +80,7 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 		
 		activePlayer = (activePlayer == 1) ? 2 : 1;
 		
-		turnEnded = false;
+		isTurnPassed = false;
 	}
 	
 	private async Task ActivePlayerChangeVsCPU()

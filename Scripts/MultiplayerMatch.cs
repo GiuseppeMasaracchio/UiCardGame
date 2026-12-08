@@ -44,7 +44,7 @@ public partial class MultiplayerMatch(BoardReferences boardRef) : Node
 			return;
 		
 		activePlayer = GD.RandRange(1, 2);
-		Rpc(nameof(boardRef.ChangeTurnForGuest), activePlayer);
+		boardRef.Rpc(nameof(boardRef.ChangeTurnForGuest), activePlayer);
 	}
 	
 	private void ActivePlayerChangeVsGuest()
@@ -60,7 +60,7 @@ public partial class MultiplayerMatch(BoardReferences boardRef) : Node
 		
 		boardRef._opponentsRefs.StartTurn();
 		boardRef._communicationLabel.NewHint("Guest's turn");
-		Mediator.Instance.StartHighlighting(boardRef._playersRef.creaturesDeck);
+		Mediator.Instance.StartHighlighting(boardRef._opponentsRefs.creaturesDeck);
 		boardRef._passButton.Reset();
 	}
 	
@@ -71,16 +71,16 @@ public partial class MultiplayerMatch(BoardReferences boardRef) : Node
 			boardRef._passButton.Reset();
 	}
 			
-	private bool turnEnded = false;
+	private bool isTurnPassed = false;
 	
 	private async Task PassTurn()
 	{
-		if (turnEnded 
+		if (isTurnPassed 
 		    || !hasPlayerDrawn
 		    || boardRef.summonSystem._creatureToSummon != null)
 			return;
 		
-		turnEnded = true;
+		isTurnPassed = true;
 
 		
 		//Attacca a partire dal 2° turno
@@ -99,7 +99,7 @@ public partial class MultiplayerMatch(BoardReferences boardRef) : Node
 		
 		boardRef.Rpc(methodToCall, activePlayer);
 		
-		turnEnded = false;
+		isTurnPassed = false;
 	}
 	
 	public async Task End(string winner)
