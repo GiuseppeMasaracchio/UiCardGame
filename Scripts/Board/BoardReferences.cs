@@ -19,10 +19,9 @@ public partial class BoardReferences : Control
 
 
     //AdditionalScripts
-    public MatchSystem matchSystem;
     public SummonSystem summonSystem;
     public MultiplayerSystem multiplayerSystem;
-    public MultiplayerMatch multiplayerMatch;
+    public IMatch match;
 
     //Provvisorio
     public override void _Input(InputEvent @event)
@@ -62,14 +61,14 @@ public partial class BoardReferences : Control
             multiplayerSystem = new MultiplayerSystem();
             
             multiplayerSystem.SetReferences(_playersRef, _opponentsRefs, isServer);
-            multiplayerMatch = new MultiplayerMatch(this);
+            match = new MultiplayerMatch(this);
             
-            multiplayerMatch.Start();
+            match.Start();
             return;
         }
         
-        matchSystem = new MatchSystem(this);
-        matchSystem.Start();
+        match = new SinglePlayerMatch(this);
+        match.Start();
     }
 
     public void Syncronize(Card card, Control target)
@@ -94,12 +93,15 @@ public partial class BoardReferences : Control
        
        cardToMove.TransferTo(target);
     }
-    
+
+    private string hint;
     //ActivePlayerSync
     [Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = false, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
     public void ChangeTurnForGuest(int turnID)
     {
-        multiplayerMatch.activePlayer = (turnID == 1) ? 2 : 1;
+        match.activePlayer = (turnID == 1) ? 2 : 1;
+        hint = match.activePlayer == 1 ? "Guest's turn" : "Host's turn";
+        _communicationLabel.NewHint(hint);
     }
     
     [Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
@@ -108,6 +110,8 @@ public partial class BoardReferences : Control
         if (!isServer)
             return;
         
-        multiplayerMatch.activePlayer = (turnID == 1) ? 2 : 1;
+        match.activePlayer = (turnID == 1) ? 2 : 1;
+        hint = match.activePlayer == 2 ? "Guest's turn" : "Host's turn";
+        _communicationLabel.NewHint(hint);
     }
 }

@@ -248,16 +248,16 @@ public partial class PlayerReferences : Node
 
 	public void TurnDraw(Deck d)
 	{
-		if (!d.IsInGroup("P1") || _boardRef.matchSystem.activePlayer != 1)
+		if (!d.IsInGroup("P1") || _boardRef.match.activePlayer != 1)
 			return;
 		
 		if (_boardRef.summonSystem.removedCreaturesQueue.Count != 0 
-		    || _boardRef.matchSystem.hasPlayerDrawn) 
+		    || _boardRef.match.hasPlayerDrawn) 
 			return;
 		
 		DrawFrom(d);
 		
-		_boardRef.matchSystem.hasPlayerDrawn = true;
+		_boardRef.match.hasPlayerDrawn = true;
 		_boardRef._communicationLabel.NewHint("Select a card");
 	}
 

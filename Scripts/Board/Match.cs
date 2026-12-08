@@ -1,13 +1,13 @@
 using Godot;
 using System.Threading.Tasks;
 
-public partial class MatchSystem (BoardReferences boardRef) : Node
+public partial class SinglePlayerMatch (BoardReferences boardRef) : Node , IMatch
 {
     private int _aP;
     public int activePlayer
     {
 	    get => _aP;
-	   private set
+	    set
 	    {
 		    if (_aP == value) 
 			    return;
@@ -25,7 +25,7 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
     }
    
     private bool canAttack;
-    public bool hasPlayerDrawn;
+    public bool hasPlayerDrawn { get; set; }
 	
 
     private FightingSystem fightingSystem;
@@ -53,7 +53,7 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 		activePlayer = GD.RandRange(1, 2);
 	}
 
-	public async Task PassButtonPressed()
+	public async Task OnPassButtonPress()
 	{
 		await PassTurn();
 		if(!hasPlayerDrawn)

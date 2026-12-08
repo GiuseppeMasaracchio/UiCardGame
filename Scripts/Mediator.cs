@@ -55,20 +55,13 @@ public partial class Mediator : Node2D
 
 		public void OnPassButtonClick()
 		{
-			if (_boardReferences.isMultiplayer)
-				_boardReferences.multiplayerMatch.PassButtonPressed();
-			else
-				_boardReferences.matchSystem.PassButtonPressed();
+			_boardReferences.match.OnPassButtonPress();
 		}
 
 		public void OnAbilityIconClick(GameTypes.AbilityInfo ab, Card owner)
 		{
-			if (_boardReferences.isMultiplayer
-			    && _boardReferences.multiplayerMatch.activePlayer != 1)
-				return;
-
 			if (!_boardReferences.isMultiplayer 
-			    && _boardReferences.matchSystem.activePlayer != 1)
+			    && _boardReferences.match.activePlayer != 1)
 				return;
 			
 			if(ActivateAbility(ab,  owner))
@@ -108,7 +101,7 @@ public partial class Mediator : Node2D
 	
 	private bool ActivateAbility(GameTypes.AbilityInfo ability, Card owner)
 	{
-		if (!_boardReferences.matchSystem.hasPlayerDrawn) 
+		if (!_boardReferences.match.hasPlayerDrawn) 
 			return false;
 		if (owner == null) 
 			return false;
@@ -157,10 +150,7 @@ public partial class Mediator : Node2D
 
 	public async void EndMatch(string winner)
 	{
-		if (_boardReferences.isMultiplayer)
-			_boardReferences.multiplayerMatch.End(winner);
-		else
-			await _boardReferences.matchSystem.End(winner);
+		await _boardReferences.match.End(winner);
 	}
 
 	public Godot.Collections.Dictionary<string, Variant> LoadSettingsData()

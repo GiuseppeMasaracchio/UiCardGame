@@ -1,7 +1,7 @@
 using Godot;
 using System.Threading.Tasks;
 
-public partial class MultiplayerMatch(BoardReferences boardRef) : Node
+public partial class MultiplayerMatch(BoardReferences boardRef) : Node , IMatch
 {
 	private int _aP;
 	public int activePlayer
@@ -18,7 +18,7 @@ public partial class MultiplayerMatch(BoardReferences boardRef) : Node
 	}
 	
 	private bool canAttack;
-	public bool hasPlayerDrawn;
+	public bool hasPlayerDrawn { get; set; }
 	
 
 	private FightingSystem fightingSystem;
@@ -59,12 +59,11 @@ public partial class MultiplayerMatch(BoardReferences boardRef) : Node
 		}
 		
 		boardRef._opponentsRefs.StartTurn();
-		boardRef._communicationLabel.NewHint("Guest's turn");
 		Mediator.Instance.StartHighlighting(boardRef._opponentsRefs.creaturesDeck);
 		boardRef._passButton.Reset();
 	}
-	
-	public async Task PassButtonPressed()
+
+	public async Task OnPassButtonPress()
 	{
 		await PassTurn();
 		if(!hasPlayerDrawn)
