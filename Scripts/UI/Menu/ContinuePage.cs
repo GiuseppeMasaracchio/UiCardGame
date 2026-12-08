@@ -8,8 +8,8 @@ public partial class ContinuePage : Control
 	[Export] private Button _singlePlayerButton;
 	[Export] private Button _multiplayerButton;
 
-	[Export] private VBoxContainer _thisPage;
-	[Export] private MultiplayerPage _multiplayerPage;
+	[Export] public VBoxContainer _firstPage;
+	[Export] public MultiplayerPage _multiplayerPage;
 	
 	
 	
@@ -23,7 +23,7 @@ public partial class ContinuePage : Control
 		_singlePlayerButton.Pressed += () => Mediator.Instance.NewScene(GameTypes.ScenesID.SinglePlayerMatch);
 		_multiplayerButton.Pressed += () =>
 		{
-			_thisPage.Hide();
+			_firstPage.Hide();
 			
 			_multiplayerPage.SetVisible(true);
 		};

@@ -24,7 +24,7 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
-[node name="ContinuePage" type="Control" unique_id=1088729483 node_paths=PackedStringArray("_deckBuilderButton", "_singlePlayerButton", "_multiplayerButton", "_thisPage", "_multiplayerPage")]
+[node name="ContinuePage" type="Control" unique_id=1088729483 node_paths=PackedStringArray("_deckBuilderButton", "_singlePlayerButton", "_multiplayerButton", "_firstPage", "_multiplayerPage")]
 layout_mode = 3
 anchors_preset = 0
 offset_top = 890.0
@@ -34,7 +34,7 @@ script = ExtResource("1_bltu0")
 _deckBuilderButton = NodePath("FirstPage/DeckBuilderButton")
 _singlePlayerButton = NodePath("FirstPage/SinglePlayerButton")
 _multiplayerButton = NodePath("FirstPage/MultiplayerButton")
-_thisPage = NodePath("FirstPage")
+_firstPage = NodePath("FirstPage")
 _multiplayerPage = NodePath("MultiplayerPage")
 
 [node name="FirstPage" type="VBoxContainer" parent="." unique_id=1069810621]

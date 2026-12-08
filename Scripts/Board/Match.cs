@@ -22,10 +22,7 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 	    if(activePlayer == 1)
 		    hasPlayerDrawn = false;
 	    
-		if(!boardRef.isMultiplayer)
-			await ActivePlayerChangeVsCPU();
-		else
-			ActivePlayerChangeVsGuest();
+		await ActivePlayerChangeVsCPU();
     }
    
     private bool canAttack;
@@ -59,9 +56,6 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 		
 	
 		activePlayer = GD.RandRange(1, 2);
-		
-		if (boardRef.isMultiplayer && boardRef.isServer)
-			boardRef.Rpc(nameof(boardRef.SynchronizeActivePlayer), activePlayer);
 	}
 
 	public async Task PassButtonPressed()
@@ -85,28 +79,10 @@ public partial class MatchSystem (BoardReferences boardRef) : Node
 			canAttack = true;
 		
 		
+		
 		activePlayer = (activePlayer == 1) ? 2 : 1;
-		
-		if (boardRef.isMultiplayer && boardRef.isServer)
-			boardRef.Rpc(nameof(boardRef.SynchronizeActivePlayer), activePlayer);
 	}
-
-	private void ActivePlayerChangeVsGuest()
-	{
-		if (activePlayer == 1)
-		{
-			boardRef._playersRef.StartTurn();
-			boardRef._communicationLabel.NewHint("Host's turn");
-			Mediator.Instance.StartHighlighting(boardRef._playersRef.creaturesDeck);
-			boardRef._passButton.Reset();
-			return;
-		}
-		
-		boardRef._opponentsRefs.StartTurn();
-		boardRef._communicationLabel.NewHint("Guest's turn");
-		Mediator.Instance.StartHighlighting(boardRef._playersRef.creaturesDeck);
-		boardRef._passButton.Reset();
-	}
+	
 	private async Task ActivePlayerChangeVsCPU()
 	{
 		if (activePlayer == 2)

@@ -17,7 +17,6 @@ public partial class BoardReferences : Control
     public bool isMultiplayer = false;
     public bool isServer;
 
-    //public string assignedGroup = "P1";
 
     //AdditionalScripts
     public MatchSystem matchSystem;
@@ -36,14 +35,6 @@ public partial class BoardReferences : Control
 
     public override void _Ready()
     {
-        if (isMultiplayer)
-        {
-            isServer = Multiplayer.GetUniqueId() == 1;
-            multiplayerSystem = new MultiplayerSystem();
-            
-            multiplayerSystem.SetReferences(_playersRef, _opponentsRefs, isServer);
-        }
-
         foreach (var c in _playersRef.creaturesDeck.cardArray)
         {
             c.RemoveFromGroup("P2");
@@ -64,6 +55,15 @@ public partial class BoardReferences : Control
         _playersRef.SetBoardReferences(this);
         _opponentsRefs.SetBoardReferences(this);
         
+        
+        if (isMultiplayer)
+        {
+            isServer = Multiplayer.GetUniqueId() == 1;
+            multiplayerSystem = new MultiplayerSystem();
+            
+            multiplayerSystem.SetReferences(_playersRef, _opponentsRefs, isServer);
+            return;
+        }
         matchSystem.Start();
     }
 
@@ -90,7 +90,7 @@ public partial class BoardReferences : Control
        cardToMove.TransferTo(target);
     }
 
-    [Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = false, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+    [Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
     public void SynchronizeActivePlayer(int turnID)
     {
         matchSystem.activePlayer = (turnID == 1) ? 2 : 1;

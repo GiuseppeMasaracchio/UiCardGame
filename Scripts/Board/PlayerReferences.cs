@@ -131,6 +131,9 @@ public partial class PlayerReferences : Node
 			c.ShowBack(false);
 			c.TransferTo(slotsContainer.GetRandomEmptySlot());
 		}
+		
+		if (creatureToSummon.body.GetSacrifices() > slotsContainer.GetCreaturesCount())
+			return;
 
 		//Sacrifica per evocare roba grossa
 		for (int i = 0; i < creatureToSummon.body.GetSacrifices(); i++)
@@ -179,6 +182,9 @@ public partial class PlayerReferences : Node
 			c.TransferTo(slotsContainer.GetRandomEmptySlot());
 		}
 
+		if (creatureToSummon.body.GetSacrifices() > slotsContainer.GetCreaturesCount())
+			return;
+		
 		//Sacrifica per evocare roba grossa
 		for (int i = 0; i < creatureToSummon.body.GetSacrifices(); i++)
 		{

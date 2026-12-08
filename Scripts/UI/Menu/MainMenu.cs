@@ -5,7 +5,7 @@ public partial class MainMenu : Control
 {
 	[Export] private MainMenuButtons _mainMenuButtons;
 	[Export] private ScrollContainer _settingsPage;
-	[Export] private Control _continuePage;
+	[Export] private ContinuePage _continuePage;
 	[Export] private Button _backButton;
 	
 	// Called when the node enters the scene tree for the first time.
@@ -33,6 +33,7 @@ public partial class MainMenu : Control
 				Mediator.Instance.SaveSettingsData();
 
 			_continuePage.Visible = false;
+			_continuePage._multiplayerPage.Visible = false;
 			_settingsPage.Visible = false;
 			_backButton.Visible = false;
 			_mainMenuButtons.Visible = true;
@@ -45,6 +46,7 @@ public partial class MainMenu : Control
 		_settingsPage.SetVisible(false);
 		
 		_continuePage.SetVisible(true);
+		_continuePage._firstPage.SetVisible(true);
 		_backButton.SetVisible(true);
 	}
 		

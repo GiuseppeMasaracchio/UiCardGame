@@ -30,6 +30,7 @@ public partial class MultiplayerSystem : Node
 		idx = 0;
 		
 		//Fill with bottom half board
+		destinations.Add(idx++, bottomHalf.hand);
 		destinations.Add(idx++, bottomHalf.tokensDeck);
 		destinations.Add(idx++, bottomHalf.creaturesDeck);
 		destinations.Add(idx++, bottomHalf.removedDeck);
@@ -38,6 +39,7 @@ public partial class MultiplayerSystem : Node
 			destinations.Add(idx++, s);
 		
 		//Fill with top half board
+		destinations.Add(idx++, topHalf.hand);
 		destinations.Add(idx++, topHalf.tokensDeck);
 		destinations.Add(idx++, topHalf.creaturesDeck);
 		destinations.Add(idx++, topHalf.removedDeck);
@@ -87,5 +89,22 @@ public partial class MultiplayerSystem : Node
 				result = kvp.Value;
 
 		return result;
+	}
+	
+	private void ActivePlayerChangeVsGuest()
+	{
+		// if (activePlayer == 1)
+		// {
+		// 	boardRef._playersRef.StartTurn();
+		// 	boardRef._communicationLabel.NewHint("Host's turn");
+		// 	Mediator.Instance.StartHighlighting(boardRef._playersRef.creaturesDeck);
+		// 	boardRef._passButton.Reset();
+		// 	return;
+		// }
+		//
+		// boardRef._opponentsRefs.StartTurn();
+		// boardRef._communicationLabel.NewHint("Guest's turn");
+		// Mediator.Instance.StartHighlighting(boardRef._playersRef.creaturesDeck);
+		// boardRef._passButton.Reset();
 	}
 }
