@@ -30,7 +30,7 @@ public partial class DataHandler : RefCounted
 			cardData.Add("Health", c.body.GetHealth());
 			cardData.Add("AbilityId", (int)c.body.GetAbilityId());
 			
-			serializedData.Add($"Card_{index}", cardData.Duplicate());
+			serializedData.Add($"Card_{index:D4}", cardData.Duplicate());
 			index++;
 			cardData.Clear();
 		}
