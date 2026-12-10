@@ -3,6 +3,12 @@ using System.Threading.Tasks;
 
 public partial class SinglePlayerMatch (BoardReferences boardRef) : Node , IMatch
 {
+	private FightingSystem fightingSystem;
+	
+	private bool canAttack;
+	public bool hasPlayerDrawn { get; set; }
+	
+
     private int _aP;
     public int activePlayer
     {
@@ -23,14 +29,11 @@ public partial class SinglePlayerMatch (BoardReferences boardRef) : Node , IMatc
     
     private async Task OnActivePlayerChange()
     {
-	    if(activePlayer == 1)
-		    hasPlayerDrawn = false;
-	    
-	    if (activePlayer == 0)
+	   if (activePlayer == 0)
 		    return;
 	    
-	    if (activePlayer == 2)
-	    {
+	   if (activePlayer == 2)
+	   {
 		    boardRef._communicationLabel.NewHint("Opponent is playing");
 		    boardRef._opponentsRefs.StartTurn();
 			
@@ -41,23 +44,16 @@ public partial class SinglePlayerMatch (BoardReferences boardRef) : Node , IMatc
 			
 		    boardRef._communicationLabel.NewHint("Opponent's turn ended");
 		    await PassTurn();
-		    return;
-	    }
+		    return; 
+	   }
 					
-	    boardRef._communicationLabel.NewHint("Your turn");
-	    boardRef._playersRef.StartTurn();
-	    boardRef._communicationLabel.NewHint("Select a deck to draw");
-	    Mediator.Instance.StartHighlighting(boardRef._playersRef.creaturesDeck);
-	    boardRef._passButton.Reset();
+	   hasPlayerDrawn = false;
+	   boardRef._communicationLabel.NewHint("Your turn");
+	   boardRef._playersRef.StartTurn();
+	   boardRef._communicationLabel.NewHint("Select a deck to draw");
+	   Mediator.Instance.StartHighlighting(boardRef._playersRef.creaturesDeck);
+	   boardRef._passButton.Reset();
     }
-   
-    private bool canAttack;
-    public bool hasPlayerDrawn { get; set; }
-	
-
-    private FightingSystem fightingSystem;
-    
-    
 	
 	public void Start()
 	{
@@ -79,6 +75,8 @@ public partial class SinglePlayerMatch (BoardReferences boardRef) : Node , IMatc
 		
 		activePlayer = GD.RandRange(1, 2);
 	}
+	
+	private bool isTurnPassed = false;
 
 	public async Task OnPassButtonPress()
 	{
@@ -92,7 +90,6 @@ public partial class SinglePlayerMatch (BoardReferences boardRef) : Node , IMatc
 			await PassTurn();
 	}
 
-	private bool isTurnPassed = false;
 	private async Task PassTurn()
 	{
 		isTurnPassed = true;
