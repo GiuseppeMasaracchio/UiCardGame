@@ -12,16 +12,43 @@ public partial class SinglePlayerMatch (BoardReferences boardRef) : Node , IMatc
 		    if (_aP == value) 
 			    return;
 		    _aP = value;
-		    OnActivePlayerChange();
+		    OnActivePlayerChangeWrap();
 	    }
     }
+
+    private async void OnActivePlayerChangeWrap()
+    {
+	    await OnActivePlayerChange();
+    }
     
-    private async void OnActivePlayerChange()
+    private async Task OnActivePlayerChange()
     {
 	    if(activePlayer == 1)
 		    hasPlayerDrawn = false;
 	    
-		await ActivePlayerChangeVsCPU();
+	    if (activePlayer == 0)
+		    return;
+	    
+	    if (activePlayer == 2)
+	    {
+		    boardRef._communicationLabel.NewHint("Opponent is playing");
+		    boardRef._opponentsRefs.StartTurn();
+			
+		    if (boardRef.isHardMode)
+			    await boardRef._opponentsRefs.PlayHardMode(boardRef._playersRef);
+		    else
+			    await boardRef._opponentsRefs.PlayEasyMode();
+			
+		    boardRef._communicationLabel.NewHint("Opponent's turn ended");
+		    await PassTurn();
+		    return;
+	    }
+					
+	    boardRef._communicationLabel.NewHint("Your turn");
+	    boardRef._playersRef.StartTurn();
+	    boardRef._communicationLabel.NewHint("Select a deck to draw");
+	    Mediator.Instance.StartHighlighting(boardRef._playersRef.creaturesDeck);
+	    boardRef._passButton.Reset();
     }
    
     private bool canAttack;
@@ -55,21 +82,19 @@ public partial class SinglePlayerMatch (BoardReferences boardRef) : Node , IMatc
 
 	public async Task OnPassButtonPress()
 	{
-		await PassTurn();
-		if(!hasPlayerDrawn)
+		if (activePlayer != 1 || isTurnPassed)
+			return;
+
+		
+		if (!hasPlayerDrawn)
 			boardRef._passButton.Reset();
+		else if (boardRef.summonSystem._creatureToSummon == null)
+			await PassTurn();
 	}
 
 	private bool isTurnPassed = false;
 	private async Task PassTurn()
 	{
-		if (isTurnPassed || !hasPlayerDrawn)
-			return;
-
-		
-		if (boardRef.summonSystem._creatureToSummon != null) 
-			return;
-		
 		isTurnPassed = true;
 		
 		//Attacca a partire dal 2° turno
@@ -81,29 +106,6 @@ public partial class SinglePlayerMatch (BoardReferences boardRef) : Node , IMatc
 		activePlayer = (activePlayer == 1) ? 2 : 1;
 		
 		isTurnPassed = false;
-	}
-	
-	private async Task ActivePlayerChangeVsCPU()
-	{
-		if (activePlayer == 2)
-		{
-			boardRef._communicationLabel.NewHint("Player2 is playing");
-			boardRef._opponentsRefs.StartTurn();
-			
-			if (boardRef.isHardMode)
-				await boardRef._opponentsRefs.PlayHardMode(boardRef._playersRef);
-			else
-				await boardRef._opponentsRefs.PlayEasyMode();
-			
-			boardRef._communicationLabel.NewHint("Player2 turn ended");
-			await PassTurn();
-			return;
-		}
-					
-		boardRef._playersRef.StartTurn();
-		boardRef._communicationLabel.NewHint("Select a deck to draw");
-		Mediator.Instance.StartHighlighting(boardRef._playersRef.creaturesDeck);
-		boardRef._passButton.Reset();
 	}
 
 	public async Task End(string winner)
