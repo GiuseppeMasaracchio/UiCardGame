@@ -3,6 +3,12 @@ using System.Threading.Tasks;
 
 public partial class MultiplayerMatch(BoardReferences boardRef) : Node , IMatch
 {
+	private FightingSystem fightingSystem;
+	
+	private bool isTurnPassed = false;
+	private string hint;
+	private bool canAttack;
+	public bool hasPlayerDrawn { get; set; }
 	private int _aP;
 	public int activePlayer
 	{
@@ -13,15 +19,37 @@ public partial class MultiplayerMatch(BoardReferences boardRef) : Node , IMatch
 				return;
 			
 			_aP = value;
-			ActivePlayerChangeVsGuest();
+			OnActivePlayerChange();
 		}
 	}
+	private void OnActivePlayerChange()
+	{
+		if (activePlayer == 0)
+			return;
+		
+		if(boardRef.isServer)
+			hint = activePlayer == 2 ? "Guest's turn" : "Host's turn";
+		else 
+			hint = activePlayer == 1 ? "Guest's turn" : "Host's turn";
+		
+		boardRef._communicationLabel.NewHint(hint);
+		
+		if (activePlayer == 1)
+		{
+			hasPlayerDrawn = false;
+			boardRef._playersRef.StartTurn();
+			Mediator.Instance.StartHighlighting(boardRef._playersRef.creaturesDeck);
+			boardRef._passButton.Reset();
+			return;
+		}
+		
+		boardRef._opponentsRefs.StartTurn();
+		Mediator.Instance.StartHighlighting(boardRef._opponentsRefs.creaturesDeck);
+		boardRef._passButton.Reset();
+	}
 	
-	private bool canAttack;
-	public bool hasPlayerDrawn { get; set; }
-	
-
-	private FightingSystem fightingSystem;
+	//Gli RPC funzionano solo se gli script dove vengono chiamati hanno lo stesso nome su tutti i dispositivi
+	public override void _Ready() => Name = "MultiplayerMatch";
 
 	public void Start()
 	{
@@ -33,70 +61,67 @@ public partial class MultiplayerMatch(BoardReferences boardRef) : Node , IMatch
 		
 		
 		boardRef._playersRef.creaturesDeck.cardArray.Shuffle();
-		boardRef._opponentsRefs.creaturesDeck.cardArray.Shuffle();
 	
 		
 		boardRef._playersRef.DrawStartingHand();
 		boardRef._opponentsRefs.DrawStartingHand();
 
 		if (!boardRef.isMultiplayer 
-		    || !boardRef.isServer)
+		    || boardRef.isServer)
 			return;
 		
-		activePlayer = GD.RandRange(1, 2);
-		boardRef.Rpc(nameof(boardRef.ChangeTurnForGuest), activePlayer);
+		//Guest chiede al server di cominciare per evitare Race Condition
+		RpcId(1, nameof(RequestFirstTurnFromServer));
 	}
 	
-	private void ActivePlayerChangeVsGuest()
+	[Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = false, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+	private void RequestFirstTurnFromServer()
 	{
-		if (activePlayer == 1)
-		{
-			boardRef._playersRef.StartTurn();
-			boardRef._communicationLabel.NewHint("Host's turn");
-			Mediator.Instance.StartHighlighting(boardRef._playersRef.creaturesDeck);
-			boardRef._passButton.Reset();
-			return;
-		}
-		
-		boardRef._opponentsRefs.StartTurn();
-		Mediator.Instance.StartHighlighting(boardRef._opponentsRefs.creaturesDeck);
-		boardRef._passButton.Reset();
+		activePlayer = GD.RandRange(1, 2);
+		Rpc(nameof(SynchronizeGuestsFirstTurn), activePlayer);
 	}
+	
+	//Inverti il turno per il guest
+	[Rpc(MultiplayerApi.RpcMode.Authority, CallLocal = false, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+	private void SynchronizeGuestsFirstTurn(int turn)
+	{
+		if (boardRef.isServer)
+			return;
+		
+		activePlayer = (turn == 1) ? 2 : 1;
+	} 
 
 	public async Task OnPassButtonPress()
 	{
-		await PassTurn();
-		if(!hasPlayerDrawn)
+		if (activePlayer != 1 || isTurnPassed)
+			return;
+
+		
+		if (!hasPlayerDrawn)
 			boardRef._passButton.Reset();
+		else if (boardRef.summonSystem._creatureToSummon == null)
+			Rpc(nameof(OnPassButtonPressWrap));
 	}
-			
-	private bool isTurnPassed = false;
+	
+	[Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+	public async void OnPassButtonPressWrap()
+	{
+		await PassTurn();
+	}
 	
 	private async Task PassTurn()
 	{
-		if (isTurnPassed 
-		    || !hasPlayerDrawn
-		    || boardRef.summonSystem._creatureToSummon != null)
-			return;
-		
 		isTurnPassed = true;
 
+		boardRef._passButton._timer.Stop();
 		
 		//Attacca a partire dal 2° turno
-		if (canAttack) 
+		if (canAttack)
 			await fightingSystem.Fight(activePlayer);
-		else 
+		else
 			canAttack = true;
 		
 		activePlayer = (activePlayer == 1) ? 2 : 1;
-		if (!boardRef.isMultiplayer)
-			return;
-
-		StringName methodToCall = boardRef.isServer ? 
-			nameof(boardRef.ChangeTurnForGuest) 
-			: nameof(boardRef.ChangeTurnForHost);
-		
-		boardRef.Rpc(methodToCall, activePlayer);
 		
 		isTurnPassed = false;
 	}

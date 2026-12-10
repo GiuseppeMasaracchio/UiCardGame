@@ -6,8 +6,7 @@ public partial class BoardReferences : Control
 {
     [Export] public PlayerReferences _playersRef, _opponentsRefs;
 
-    [ExportGroup("UI")] 
-    [Export] public Healthbar _healthbar;
+    [ExportGroup("UI")] [Export] public Healthbar _healthbar;
     [Export] public PassButton _passButton;
     [Export] public CommunicationLabel _communicationLabel, _abilityDetailsLabel;
     [Export] public SelectionArrow _selectionArrow;
@@ -50,68 +49,46 @@ public partial class BoardReferences : Control
         Mediator.Instance.SetBoardRefrences(this);
 
         summonSystem = new SummonSystem(this);
-        
+
         _playersRef.SetBoardReferences(this);
         _opponentsRefs.SetBoardReferences(this);
-        
-        
+
+
         if (isMultiplayer)
         {
-            isServer = Multiplayer.GetUniqueId() == 1;
+            isServer =  Multiplayer.IsServer();
             multiplayerSystem = new MultiplayerSystem();
-            
+
             multiplayerSystem.SetReferences(_playersRef, _opponentsRefs, isServer);
             match = new MultiplayerMatch(this);
-            
-            match.Start();
-            return;
+            AddChild(((MultiplayerMatch)match));
         }
+        else
+            match = new SinglePlayerMatch(this);
         
-        match = new SinglePlayerMatch(this);
         match.Start();
     }
 
-    public void Syncronize(Card card, Control target)
+    public void SyncronizeTransferTo(Card card, Control target)
     {
         var cardIdx = multiplayerSystem.GetIndexFromCard(card);
         var destinationIdx = multiplayerSystem.GetIndexFromDestination(target);
 
         if (cardIdx == -1 || destinationIdx == -1)
             return;
-        
-        Rpc(nameof(SynchronizeFromIndex),  cardIdx, destinationIdx);
+
+        Rpc(nameof(SynchronizeFromIndex), cardIdx, destinationIdx);
     }
     
     [Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
     private void SynchronizeFromIndex(int cardId, int targetId)
     {
-       var cardToMove = multiplayerSystem.GetCardFomIndex(cardId);
-       var target = multiplayerSystem.GetDestinationFromIndex(targetId);
+        var cardToMove = multiplayerSystem.GetCardFomIndex(cardId);
+        var target = multiplayerSystem.GetDestinationFromIndex(targetId);
 
-       if (cardToMove == null || target == null)
-           return;
-       
-       cardToMove.TransferTo(target);
-    }
-
-    private string hint;
-    //ActivePlayerSync
-    [Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = false, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
-    public void ChangeTurnForGuest(int turnID)
-    {
-        match.activePlayer = (turnID == 1) ? 2 : 1;
-        hint = match.activePlayer == 1 ? "Guest's turn" : "Host's turn";
-        _communicationLabel.NewHint(hint);
-    }
-    
-    [Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
-    public void ChangeTurnForHost(int turnID)
-    {
-        if (!isServer)
+        if (cardToMove == null || target == null)
             return;
-        
-        match.activePlayer = (turnID == 1) ? 2 : 1;
-        hint = match.activePlayer == 2 ? "Guest's turn" : "Host's turn";
-        _communicationLabel.NewHint(hint);
+
+        cardToMove.TransferTo(target);
     }
 }

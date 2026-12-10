@@ -43,7 +43,7 @@ public partial class FightingSystem (BoardReferences boardRef) : Node
 				if(!boardRef.isMultiplayer)
 					d.TransferTo(boardRef._opponentsRefs.removedDeck);
 				else
-					boardRef.Syncronize(d, boardRef._opponentsRefs.removedDeck);
+					boardRef.SyncronizeTransferTo(d, boardRef._opponentsRefs.removedDeck);
 				
 				continue;
 			}
@@ -76,7 +76,7 @@ public partial class FightingSystem (BoardReferences boardRef) : Node
 				if (!boardRef.isMultiplayer)
 					d.TransferTo(boardRef._playersRef.removedDeck);
 				else
-					boardRef.Syncronize(d, boardRef._playersRef.removedDeck);
+					boardRef.SyncronizeTransferTo(d, boardRef._playersRef.removedDeck);
 				
 				continue;
 			}

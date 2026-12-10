@@ -86,7 +86,7 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 		if (!boardRef.isMultiplayer)
 			_creatureToSummon.TransferTo(s);
 		else
-			boardRef.Syncronize(_creatureToSummon, s);
+			boardRef.SyncronizeTransferTo(_creatureToSummon, s);
 		
 		_creatureToSummon = null;
 		removedCreaturesQueue.Clear();
@@ -109,7 +109,7 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 		if (!boardRef.isMultiplayer)
 			c.TransferTo(c.isToken ? boardRef._playersRef.tokensDeck : boardRef._playersRef.removedDeck);
 		else
-			boardRef.Syncronize(c,
+			boardRef.SyncronizeTransferTo(c,
 				c.isToken ? boardRef._playersRef.tokensDeck : boardRef._playersRef.removedDeck);
 		
 				
@@ -136,7 +136,7 @@ public partial class SummonSystem (BoardReferences boardRef) : Node
 			if (!boardRef.isMultiplayer)
 				c.TransferTo(boardRef._playersRef.slotsContainer.GetChild(c.lastBoardIndex));
 			else
-				boardRef.Syncronize(c,
+				boardRef.SyncronizeTransferTo(c,
 					boardRef._playersRef.slotsContainer.GetChild(c.lastBoardIndex) as Control);
 		}
 				
